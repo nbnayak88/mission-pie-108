@@ -1,1 +1,16 @@
-# mission-pie-108
+# Mission PIE 108 — Principle Is Everything
+
+Sprint 1 · a single-file dashboard (`index.html`) for reading, reflecting and applying one verse at a time.
+
+- 5 books (BG, SB, CC, NOI, ISO), 26,374 verses indexed with Vedabase links
+- 16 personas, each with a Discovery · Understanding · Application journal per verse
+- Weekly theme and project roadmap (weekly, sprint, bootcamp, hackathon; individual or corporate)
+- Self-guided verse tour (31 steps, simulated screens, viewed vs understood tracking, resume/restart)
+- Verse numbering: BG 01.07, SB 01.02.13, CC Ādi 17.021 (3 digits when a chapter has 100+ verses)
+- No backend: notes live in the browser and can be sent to an embedding LMS via `postMessage`
+
+Live page: https://nbnayak88.github.io/mission-pie-108/ (enable Pages: Settings → Pages → Deploy from branch → `main` / root)
+
+Embed in an LMS: `<iframe src="https://nbnayak88.github.io/mission-pie-108/?learner=NAME"></iframe>`
+
+Only verse numbers, links and original context lines are included; translations and purports stay on Vedabase.
