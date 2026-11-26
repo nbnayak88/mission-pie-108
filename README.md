@@ -8,6 +8,9 @@ Sprint 1 · a single-file dashboard (`index.html`) for reading, reflecting and a
 - Self-guided verse tour (19 steps; Apply chapter follows one chosen persona through 3 application levels; simulated screens, viewed vs understood tracking, resume/restart)
 - Inline Vedabase reader (about 90% of the window, with an open-in-new-tab fallback)
 - Verse numbering: BG 01.07, SB 01.02.13, CC Ādi 17.021 (3 digits when a chapter has 100+ verses)
+- CHRO themes (Chanting, Hearing, Reading, OmniServices); Hearing and Reading link to the books, Book distribution is one of the OmniServices
+- Shared resources (images, PDF, PPT, DOC, XLS) listed from `resources/manifest.json` and shown inline to everyone; an admin publishes them from the ADMIN button using a GitHub token with Contents: write on this repo (the password is only a UI gate)
+- Footer: PIE · Preaching is the Essence — Śrīla Prabhupāda
 - No backend: notes live in the browser and can be sent to an embedding LMS via `postMessage`
 
 Live page: https://nbnayak88.github.io/mission-pie-108/ (enable Pages: Settings → Pages → Deploy from branch → `main` / root)

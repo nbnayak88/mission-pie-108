@@ -219,6 +219,20 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 .vb iframe{flex:1;border:0;width:100%;background:#fff}.vbn{font-size:11.5px;color:var(--mut);padding:5px 12px;border-top:1px solid var(--bd)}
 @media(max-width:700px){.vb{left:2vw;top:3vh;width:96vw;height:94vh}}
 .tpick{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}.tpick select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--panel);color:var(--ink)}
+.ftr{text-align:center;padding:22px 16px 30px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--bd);margin-top:18px}.ftr b{color:var(--deep);letter-spacing:.06em}
+.chro{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.chb{border:1px solid var(--bd);background:var(--panel);border-radius:16px;padding:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:var(--sh)}
+.chb b{font-size:34px;line-height:1;background:var(--gtxt);-webkit-background-clip:text;background-clip:text;color:transparent}.chb span{font-weight:700;font-size:14px}.chb i{font-style:normal;font-size:11px;color:var(--mut)}
+.chb:hover,.chb.on{border-color:var(--pri)}.chb.on{background:var(--panel2);outline:2px solid var(--pri)}
+.al{margin:8px 0 8px 20px;font-size:14px}.bks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.svg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:10px 0}
+.sv2{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer}.sv2 input{width:17px;height:17px;accent-color:hsl(350 89% 60%)}
+.bdist{border:1px dashed var(--pri);border-radius:12px;padding:10px 12px;margin:8px 0}.tools2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.rc{border:1px solid var(--bd);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}.rc small{color:var(--mut)}
+.rm{height:120px;border-radius:10px;overflow:hidden;background:var(--panel2);display:grid;place-items:center}.rm img{width:100%;height:100%;object-fit:cover}.rt{font-weight:800;color:var(--pri);letter-spacing:.1em;text-transform:uppercase}
+.ra{display:flex;gap:6px;flex-wrap:wrap}.ra .btn{padding:6px 12px;font-size:12px}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px}
+@media(max-width:700px){.chro{grid-template-columns:repeat(2,1fr)}}
 .tools{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}body.edit .tools{display:flex}
 @media(max-width:1100px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border:0;border-bottom:1px solid var(--bd)}.side.right{border-top:1px solid var(--bd)}main{padding:22px 18px 50px}.tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.top .logo small{display:none}}
 @media(max-width:640px){.grid,.board,.tcfg,.lms{grid-template-columns:1fr}.home{padding:10px 18px}}
@@ -231,6 +245,7 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
     <div><b>PIE 108</b><small>Principle Is Everything · 16 personas · 5 books · Discover · Understand · Apply</small></div></div>
   <button class="home" id="home">HOME</button>
   <div class="sp"></div>
+  <button class="ib" id="bAdm" title="Admin: shared resources">ADMIN</button>
   <button class="ib" id="bTour" title="Verse tour (T)">▶ TOUR</button>
   <button class="ib" id="bEdit" title="Edit mode (E)">✎ EDIT</button>
   <button class="ib" id="bDark" title="Light / dark (D)">◐</button>
@@ -244,6 +259,7 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
   <aside class="side right" id="R"></aside>
 </div>
 
+<footer class="ftr"><b>PIE</b> · Preaching is the Essence — Śrīla Prabhupāda<br>Principle Is Everything · SuccessLabs Academy</footer>
 <div class="modal" id="help"><div class="sheet"><h3>Keyboard shortcuts</h3><table>
   <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next verse</td></tr>
   <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>Previous / next persona</td></tr>
@@ -269,6 +285,7 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 <div class="vb" id="vb" role="dialog" aria-modal="true" aria-label="Vedabase reader"><div class="vbh"><b id="vbT"></b><a id="vbA" class="btn g" target="_blank" rel="noopener">Open in new tab ↗</a><button class="btn" id="vbX">✕ Close</button></div>
  <iframe id="vbF" title="Vedabase verse page" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>
  <div class="vbn">Page blank? Your browser or Vedabase may not allow embedding here. Use “Open in new tab”. Press Esc to close.</div></div>
+<div class="modal" id="adm" role="dialog" aria-modal="true" aria-label="Admin"><div class="sheet" style="max-width:640px"><h3>Admin · shared resources</h3><div id="admB"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -385,8 +402,8 @@ const qs=new URLSearchParams(location.search);
 const LMS_ORIGIN=qs.get("lms_origin")||"*";
 const EMBED=(()=>{try{return window.parent!==window}catch(e){return true}})();
 let uid=()=>Math.random().toString(36).slice(2,9);
-function freshBoard(f,a){return [...TPL[f],...EXTRA[a]].map(x=>({id:uid(),t:x[0],ph:x[1],col:0}))}
-let S={learner:qs.get("learner")||"",theme:"Work as worship",format:"weekly",audience:"individual",board:null,verse:{b:"bg",p:["1","1"]},v:{},e:{},dark:false,tour:{}};
+function freshBoard(f,a){return [...TPL[f],...EXTRA[a],...((S.chro&&CHRO.find(c=>c.id===S.chro)||{cards:[]}).cards)].map(x=>({id:uid(),t:x[0],ph:x[1],col:0}))}
+let S={learner:qs.get("learner")||"",theme:"Work as worship",format:"weekly",audience:"individual",board:null,verse:{b:"bg",p:["1","1"]},v:{},e:{},dark:false,tour:{},chro:"",omni:{}};
 S.board=freshBoard("weekly","individual");
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.verse){S={...S,...s};if(qs.get("learner"))S.learner=qs.get("learner")}}catch(e){}
 let view="dash",pid=null,edit=false,saveT=null;
@@ -493,6 +510,7 @@ function dash(){
   ${browseHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
+  ${chroHTML()}${resHTML()}
   <div class="sec">Weekly theme &amp; project roadmap</div>
   <div class="panel"><div class="tcfg"><div><label>Theme</label><input class="fld" id="th" value="${esc(S.theme)}"></div>
     <div><label>Format</label><select class="fld" id="fm">${Object.entries(FMT).map(([k,v])=>`<option value="${k}" ${S.format===k?"selected":""}>${v}</option>`).join("")}</select></div>
@@ -545,7 +563,7 @@ function journal(p){
 /* ============ EXPORT / LMS ============ */
 function rows(){return Object.keys(S.e).filter(k=>cnt(S.e[k])||S.e[k].w).sort().map(k=>{const [vk,id]=k.split("|"),p=PER.find(x=>x.id===id),o=S.e[k];return{verse:vk,persona:id,personaName:p?p.name:id,discovery:o.d,understanding:o.u,application:o.a,practice:o.w||"",pulse:o.p||0,updated:o.t?new Date(o.t).toISOString():""}})}
 function vLabel(vk){const t=vk.split("/");return lab(t[0],t.slice(1))}
-function mdFor(pairs){let out=`# PIE 108 — Reflection notes\n\nLearner: ${S.learner||"—"}\nTheme: ${S.theme} (${FMT[S.format]}, ${S.audience})\n`;
+function mdFor(pairs){let out=`# PIE 108 — Reflection notes\n\nLearner: ${S.learner||"—"}\nTheme: ${S.theme} (${FMT[S.format]}, ${S.audience})\n${chroMd()}`;
   const all=pairs||Object.keys(S.e).map(k=>k.split("|")).sort();const by={};all.forEach(([v,id])=>{(by[v]=by[v]||[]).push(id)});
   Object.keys(by).forEach(v=>{out+=`\n## ${vLabel(v)}\nVedabase: ${V(v)}\n`;if((S.v[v]||{}).my)out+=`In my words: ${S.v[v].my}\n`;
     by[v].forEach(id=>{const o=S.e[v+"|"+id];if(!o||!(cnt(o)||o.w))return;const p=PER.find(x=>x.id===id);out+=`\n### ${p.name}\n- **Discovery:** ${o.d||"—"}\n- **Understanding:** ${o.u||"—"}\n- **Application:** ${o.a||"—"}\n- **Practice this week:** ${o.w||"—"}\n- **Well-being pulse:** ${o.p||"—"}/5\n`})});
@@ -739,7 +757,7 @@ function renderTour(){
      ${st.done?`<p class="tsimn"><b>Finished.</b> Viewed ${v}/${N} · understood ${l}/${N}${l<N?` — ${N-l} step${N-l===1?"":"s"} not yet marked understood.`:" — learning complete."}</p>`:""}
      <div class="tact"><button class="tbtn pri" data-a="start">▶ Start Tour</button>${prev?`<button class="tbtn" data-a="resume">Resume · Step ${TOUR.flat[pos].si+1} of ${TOUR.flat[pos].c.steps.length} in ${TOUR.flat[pos].c.code}</button>`:""}${(prev||st.done)?`<button class="tbtn" data-a="restart">Restart</button>`:""}</div>
      <p class="tsimn">Screens in this tour are <b>simulated</b> illustrations of PIE 108. Anything labelled “simulated action” uses sample text and saves nothing.</p>
-     <div class="tframe">${renderScreen({k:"dash"},{label:"Preview of the PIE 108 dashboard"})}</div><div class="tfoot">SuccessLabs Academy · Architecting for a Better World</div></div></section>`}
+     <div class="tframe">${renderScreen({k:"dash"},{label:"Preview of the PIE 108 dashboard"})}</div><div class="tfoot">PIE · Preaching is the Essence — Śrīla Prabhupāda · SuccessLabs Academy · Architecting for a Better World</div></div></section>`}
   else if(st.mode==="done"){const un=N-l;
     h=`<div class="tl">${chNav(st.c,st)}</div><section class="tscr"><div class="tov"><div class="eb">Tour finished</div><h2>${un===0?"Learning complete ✓":"You reached the end"}</h2>
      <ul class="tstats"><li><b>${v}/${N}</b>steps viewed</li><li><b>${l}/${N}</b>steps understood</li></ul>
@@ -786,6 +804,105 @@ function vbClose(){$("#vb").classList.remove("on");$("#vbk").classList.remove("o
 const vbIsOpen=()=>$("#vb").classList.contains("on");
 $("#vbX").onclick=vbClose;$("#vbk").onclick=vbClose;
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#vbb,[data-vb]"))vbOpen()});
+/* ============ CHRO themes ============ */
+const SVC=[["bd","Book distribution"],["pr","Cooking & prasadam"],["dc","Temple decoration & flowers"],["dw","Deity worship assistance"],["cl","Cleaning & upkeep"],["mu","Kirtan & music"],["ed","Teaching & children's classes"],["me","Media, design & digital seva"],["fe","Festival & event volunteering"],["ho","Hospitality & guest care"],["go","Garden & cow care"],["ad","Administration & fundraising"]];
+const CHRO=[
+ {id:"c",L:"C",n:"Chanting",d:"Japa and kirtan: begin with the holy name so that reflection rests on a steady base.",acts:["Chant your daily rounds of japa","Join one kirtan this week","Chant for a few minutes before you open the verse"],cards:[["Chant my rounds every day this week","A"],["After chanting, write one Discovery line on the verse","D"]]},
+ {id:"h",L:"H",n:"Hearing",d:"Hear the verse recited and explained, from your guru, a class or a recording, then note what you discover. Choose the book you are hearing from.",books:"hear",cards:[["Hear one class or recitation on this verse","D"],["Write what I heard in my Discovery journal","D"]]},
+ {id:"r",L:"R",n:"Reading",d:"Read the verse, translation and purport slowly in the book itself, then write what you understood. Choose the book you are reading.",books:"read",cards:[["Read the verse and purport in the book","U"],["Write my Understanding in the journal","U"]]},
+ {id:"o",L:"O",n:"OmniServices",d:"Every service offered for the pleasure of Śrīla Prabhupāda, Śrīla Radhanātha Swami, Guru and Gaurāṅga, Kṛṣṇa. Book distribution connects directly to the books on the left.",services:true,cards:[["Offer one service this week","A"],["Distribute or gift one book","A"]]}
+];
+const chroCount=id=>id==="o"?Object.keys(S.omni||{}).filter(k=>S.omni[k]).length:0;
+function chroHTML(){const cur=CHRO.find(x=>x.id===S.chro);
+  const tiles=CHRO.map(c=>`<button class="chb ${c.id===S.chro?"on":""}" data-chro="${c.id}" aria-pressed="${c.id===S.chro}"><b>${c.L}</b><span>${c.n}</span>${c.id==="o"&&chroCount("o")?`<i>${chroCount("o")} selected</i>`:""}</button>`).join("");
+  let det=`<p class="note">Pick a CHRO theme (Chanting, Hearing, Reading, OmniServices) to focus the week. Hearing and Reading link to the books; Book distribution is one of the OmniServices.</p>`;
+  if(cur){const bkRow=mode=>`<div class="bks">${BOOKS.map(b=>`<button class="btn g" data-bk="${b.id}" title="${esc(b.title)}">${b.code}</button>`).join("")}</div><p class="note">${mode==="hear"?`Hear ${esc(curLab())} (or any verse of ${esc(bk(S.verse.b).title)}), then write your Discovery.`:`Read ${esc(curLab())} in ${esc(bk(S.verse.b).title)}, then write your Understanding.`} <button class="btn g" data-vb style="padding:3px 10px;font-size:12px">Read inline</button></p>`;
+    det=`<p>${esc(cur.d)}</p>`+(cur.acts?`<ul class="al">${cur.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:"")+(cur.books?bkRow(cur.books):"")+
+     (cur.services?`<div class="svg">${SVC.map(s=>`<label class="sv2"><input type="checkbox" data-svc="${s[0]}" ${S.omni["svc:"+s[0]]?"checked":""}> ${esc(s[1])}</label>`).join("")}</div>
+       <div class="bdist"><b>Book distribution · this week's books</b><div class="bks">${BOOKS.map(b=>`<label class="sv2"><input type="checkbox" data-bd="${b.id}" ${S.omni["bd:"+b.id]?"checked":""}> ${b.code}</label>`).join("")}</div></div>`:"")+
+     `<div class="tools2"><button class="btn" data-chrotheme="${cur.id}">Use as this week's theme</button><button class="btn g" data-chrocards="${cur.id}">Add ${cur.n} cards to the roadmap</button></div>`}
+  return `<div class="sec">CHRO · four themes for the week</div><div class="chro">${tiles}</div><div class="panel" id="chroD">${det}</div>`}
+function chroClick(e){const t=e.target.closest&&e.target.closest("[data-chro],[data-chrotheme],[data-chrocards],[data-bk]");if(!t||view!=="dash")return;
+  if(t.dataset.chro){S.chro=S.chro===t.dataset.chro?"":t.dataset.chro;save();render()}
+  else if(t.dataset.chrotheme){const c=CHRO.find(x=>x.id===t.dataset.chrotheme);S.theme="CHRO · "+c.n;save();render();toast("Theme set: "+S.theme)}
+  else if(t.dataset.chrocards){const c=CHRO.find(x=>x.id===t.dataset.chrocards);let n=0;c.cards.forEach(x=>{if(!S.board.some(b=>b.t===x[0])){S.board.push({id:uid(),t:x[0],ph:x[1],col:0});n++}});save();render();toast(n?n+" card"+(n>1?"s":"")+" added":"Already on the roadmap")}
+  else if(t.dataset.bk){const x=bk(t.dataset.bk);setVerse(x.id,x.def.slice(),false)}}
+document.addEventListener("click",chroClick);
+document.addEventListener("change",e=>{const d=e.target.dataset;if(!d||TOUR.open)return;if(d.svc!==undefined){S.omni["svc:"+d.svc]=e.target.checked;if(!e.target.checked)delete S.omni["svc:"+d.svc];save();render()}
+  else if(d.bd!==undefined){S.omni["bd:"+d.bd]=e.target.checked;if(!e.target.checked)delete S.omni["bd:"+d.bd];if(e.target.checked)S.omni["svc:bd"]=true;save();render()}});
+function chroMd(){const c=CHRO.find(x=>x.id===S.chro),sv=SVC.filter(s=>S.omni["svc:"+s[0]]).map(s=>s[1]),bd=BOOKS.filter(b=>S.omni["bd:"+b.id]).map(b=>b.code);
+  if(!c&&!sv.length)return "";return `CHRO focus: ${c?c.n:"—"}\n`+(sv.length?`Services this week: ${sv.join(", ")}${bd.length?` (book distribution: ${bd.join(", ")})`:""}\n`:"")}
+
+/* ============ RESOURCES + ADMIN ============
+   Shared files live in the repo folder resources/ and are listed in resources/manifest.json.
+   Everyone reads them; only an admin with a GitHub token can publish (the password is a UI gate only). */
+const GH={repo:"nbnayak88/mission-pie-108",branch:"main",dir:"resources"};
+const ADM_HASH="dd53b5fdee18e1bd88aa32bcbb31a62bacee9501de3abfd6a844172308fc2817";
+function sha256(str){const K=[],H=[];let p=2;const isP=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true},fr=n=>((n-Math.floor(n))*4294967296)|0;
+  for(let n=0;K.length<64;p++)if(isP(p)){K.push(fr(Math.cbrt(p)));if(H.length<8)H.push(fr(Math.sqrt(p)))}
+  const b=[...unescape(encodeURIComponent(str))].map(c=>c.charCodeAt(0)),l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+i*4]<<24)|(b[o+i*4+1]<<16)|(b[o+i*4+2]<<8)|b[o+i*4+3];
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=(w[i-16]+(((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3))+w[i-7]+(((c>>>17)|(c<<15))^((c>>>19)|(c<<13))^(c>>>10)))|0}
+    let [a,c,d,e,f,g,h,j]=H;for(let i=0;i<64;i++){const t1=(j+(((f>>>6)|(f<<26))^((f>>>11)|(f<<21))^((f>>>25)|(f<<7)))+((f&g)^(~f&h))+K[i]+w[i])|0,t2=((((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&c)^(a&d)^(c&d)))|0;j=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+j)|0}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+const RES={items:[],loaded:false,f:"all"},ADM={on:false,busy:false};
+const EXT={png:"img",jpg:"img",jpeg:"img",gif:"img",webp:"img",svg:"img",pdf:"pdf",ppt:"ppt",pptx:"ppt",doc:"doc",docx:"doc",xls:"xls",xlsx:"xls",csv:"xls"};
+const TLAB={img:"Image",pdf:"PDF",ppt:"Slides",doc:"Document",xls:"Workbook"};
+const TAGS=[["g","General"],["c","Chanting"],["h","Hearing"],["r","Reading"],["o","OmniServices"]];
+const extOf=n=>(String(n).split(".").pop()||"").toLowerCase();
+const absUrl=f=>{try{return new URL(GH.dir+"/"+f,location.href).href}catch(e){return GH.dir+"/"+f}};
+function viewUrl(it){const u=absUrl(it.file);return it.type==="pdf"||it.type==="img"?u:"https://view.officeapps.live.com/op/embed.aspx?src="+encodeURIComponent(u)}
+async function loadRes(){try{const r=await fetch(GH.dir+"/manifest.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();RES.items=Array.isArray(j.items)?j.items:[];RES.loaded=true}catch(e){RES.items=[];RES.loaded=false}if(view==="dash")render();if(ADM.on)admRender()}
+function resHTML(){if(!RES.loaded&&!ADM.on)return "";const f=RES.f,tg=x=>(!x.tag||x.tag==="all")?"g":x.tag,list=RES.items.filter(x=>f==="all"||tg(x)===f);
+  const chips=[["all","All"],...TAGS].map(t=>`<button class="chip ${f===t[0]?"ok":""}" data-resf="${t[0]}" style="border:0;cursor:pointer">${t[1]}</button>`).join(" ");
+  const cards=list.map(it=>`<div class="rc"><div class="rm">${it.type==="img"?`<img src="${esc(absUrl(it.file))}" alt="${esc(it.title)}" loading="lazy">`:`<div class="rt">${TLAB[it.type]||"File"}</div>`}</div><b>${esc(it.title)}</b><small>${TLAB[it.type]||""} · ${(TAGS.find(t=>t[0]===tg(it))||TAGS[0])[1]}</small><div class="ra"><button class="btn" data-resv="${esc(it.id)}">View inline</button><a class="btn g" href="${esc(absUrl(it.file))}" target="_blank" rel="noopener">Open ↗</a></div></div>`).join("");
+  return `<div class="sec">Shared resources</div><div class="panel"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${chips}</div><div class="rg">${cards||`<p class="note">No shared resources here yet.</p>`}</div></div>`}
+function readerOpen(title,url,newTab){$("#vbT").textContent=title;$("#vbA").href=newTab||url;$("#vbF").src=url;$("#vbk").classList.add("on");$("#vb").classList.add("on");$("#vbX").focus()}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-resf],[data-resv]");if(!t)return;
+  if(t.dataset.resf){RES.f=t.dataset.resf;render()}else{const it=RES.items.find(x=>x.id===t.dataset.resv);if(it)readerOpen(it.title,viewUrl(it),absUrl(it.file))}});
+/* ---- admin ---- */
+function admOpen(){$("#adm").classList.add("on");admRender()}
+function admClose(){$("#adm").classList.remove("on")}
+function admRender(){const b=$("#admB");if(!b)return;$("#bAdm").classList.toggle("on",ADM.on);
+  if(!ADM.on){b.innerHTML=`<p class="note">Admin only. Enter the password to manage shared resources.</p><input class="fld" id="admP" type="password" placeholder="Admin password" autocomplete="off"><div style="margin-top:10px;display:flex;gap:8px"><button class="btn" id="admGo">Unlock</button><button class="btn g" data-admx>Cancel</button></div><div class="note" id="admE" style="color:var(--pri)"></div>`;
+    $("#admGo").onclick=admUnlock;$("#admP").onkeydown=e=>{if(e.key==="Enter")admUnlock()};return}
+  b.innerHTML=`<p class="note"><b>Admin unlocked.</b> Files are saved into the repo folder <code>${GH.dir}/</code> and shown to everyone after the site redeploys (about 1–2 minutes). Allowed: images, PDF, PPT/PPTX, DOC/DOCX, XLS/XLSX/CSV, up to 25 MB each.</p>
+   <label class="lab">Files</label><input class="fld" id="admF" type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div><label class="lab">Title (optional)</label><input class="fld" id="admT" placeholder="Defaults to the file name"></div><div><label class="lab">Shown under</label><select class="fld" id="admG">${TAGS.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select></div></div>
+   <label class="lab" style="margin-top:8px;display:block">GitHub token (needs Contents: write on ${GH.repo}; kept in memory only)</label><input class="fld" id="admK" type="password" placeholder="github_pat_…" autocomplete="off" value="${esc(ADM.tok||"")}">
+   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="admPub" ${ADM.busy?"disabled":""}>Publish to everyone</button><button class="btn g" data-admx>Close</button><button class="btn g" id="admLock">Lock</button></div><div class="note" id="admE">${esc(ADM.msg||"")}</div>
+   <h4 style="margin-top:14px">Published (${RES.items.length})</h4>${RES.items.map(it=>`<div class="arow"><span>${esc(it.title)} <small>${TLAB[it.type]||""}</small></span><button class="btn g" data-admdel="${esc(it.id)}">Remove</button></div>`).join("")||`<p class="note">Nothing yet.</p>`}`;
+  $("#admK").oninput=e=>{ADM.tok=e.target.value};$("#admPub").onclick=admPublish;$("#admLock").onclick=()=>{ADM.on=false;ADM.tok="";ADM.msg="";admRender();render()}}
+function admUnlock(){const v=$("#admP").value;if(sha256(v)===ADM_HASH){ADM.on=true;admRender();render();toast("Admin unlocked")}else $("#admE").textContent="Wrong password."}
+const admMsg=t=>{ADM.msg=t;const e=$("#admE");if(e)e.textContent=t};
+const b64=buf=>{let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const b64s=str=>btoa(unescape(encodeURIComponent(str))),unb64s=b=>decodeURIComponent(escape(atob(String(b).replace(/\s/g,""))));
+async function ghc(tok,method,path,body){const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${path}`+(method==="GET"?`?ref=${GH.branch}&t=${Date.now()}`:""),{method,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  if(r.status===404)return null;if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error("GitHub "+r.status+(m?": "+m:""))}return r.json()}
+async function ghManifest(tok){const m=await ghc(tok,"GET",GH.dir+"/manifest.json");if(!m)return{sha:null,items:[]};try{const j=JSON.parse(unb64s(m.content));return{sha:m.sha,items:Array.isArray(j.items)?j.items:[]}}catch(e){return{sha:m.sha,items:[]}}}
+const putManifest=(tok,man,items,msg)=>ghc(tok,"PUT",GH.dir+"/manifest.json",{message:msg,content:b64s(JSON.stringify({items},null,2)+"\n"),branch:GH.branch,...(man.sha?{sha:man.sha}:{})});
+async function admPublish(){if(!ADM.on||ADM.busy)return;const tok=($("#admK").value||"").trim(),files=[...($("#admF").files||[])];
+  if(!files.length)return admMsg("Choose at least one file.");
+  for(const f of files){if(!EXT[extOf(f.name)])return admMsg(`“${f.name}” is not an allowed type.`);if(f.size>25*1024*1024)return admMsg(`“${f.name}” is over 25 MB.`)}
+  if(!tok)return admMsg("Paste a GitHub token with Contents: write access.");
+  ADM.busy=true;$("#admPub").disabled=true;const title=($("#admT").value||"").trim(),tag=$("#admG").value,added=[];ADM.tok=tok;
+  try{for(const f of files){admMsg(`Uploading ${f.name}…`);const name=Date.now().toString(36)+"-"+f.name.replace(/[^A-Za-z0-9._-]+/g,"_");
+      await ghc(tok,"PUT",GH.dir+"/"+name,{message:"Add resource "+f.name,content:b64(await f.arrayBuffer()),branch:GH.branch});
+      added.push({id:uid(),title:(files.length===1&&title)||f.name.replace(/\.[^.]+$/,""),tag,type:EXT[extOf(f.name)],file:name,added:new Date().toISOString()})}
+    admMsg("Updating the list…");const man=await ghManifest(tok);await putManifest(tok,man,[...man.items,...added],"Add "+added.length+" resource(s)");
+    RES.items=[...RES.items,...added];RES.loaded=true;admMsg(`Published ${added.length} file${added.length>1?"s":""}. Everyone sees it after the site redeploys (1–2 min).`);$("#admF").value="";render();
+  }catch(e){admMsg("Failed: "+e.message+(added.length?" (some files were uploaded; check the repo).":""))}
+  ADM.busy=false;admRender();}
+async function admDelete(id){const tok=($("#admK")||{}).value;if(!tok)return admMsg("Paste the GitHub token first.");const it=RES.items.find(x=>x.id===id);if(!it)return;
+  try{admMsg("Removing…");const man=await ghManifest(tok);await putManifest(tok,man,man.items.filter(x=>x.id!==id),"Remove resource "+it.title);
+    const fl=await ghc(tok,"GET",GH.dir+"/"+it.file);if(fl)await ghc(tok,"DELETE",GH.dir+"/"+it.file,{message:"Remove "+it.file,sha:fl.sha,branch:GH.branch});
+    RES.items=RES.items.filter(x=>x.id!==id);admRender();render();admMsg("Removed.")}catch(e){admMsg("Failed: "+e.message)}}
+$("#bAdm").onclick=admOpen;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-admx],[data-admdel]");if(!t)return;if(t.dataset.admx!==undefined)admClose();else admDelete(t.dataset.admdel)});
+$("#adm").addEventListener("click",e=>{if(e.target.id==="adm")admClose()});
+loadRes();
+
 /* ============ ROUTER & EVENTS ============ */
 function render(){
   document.body.classList.toggle("dark",!!S.dark);document.body.classList.toggle("edit",edit);$("#bEdit").classList.toggle("on",edit);
@@ -805,6 +922,7 @@ document.addEventListener("change",e=>{if(!TOUR.open||!e.target.dataset)return;i
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tourb"))tourOpen()});
 $("#lbP").onclick=()=>tImg(-1);$("#lbNx").onclick=()=>tImg(1);$("#lbC").onclick=()=>tLb(false);$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")tLb(false)});
 document.addEventListener("keydown",e=>{
+  if($("#adm").classList.contains("on")){if(e.key==="Escape")admClose();return}
   if(vbIsOpen()){if(e.key==="Escape"){vbClose();e.preventDefault()}return}
   if(TOUR.open){tourKey(e);return}
   const t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"){if(e.key==="Escape")e.target.blur();return}
