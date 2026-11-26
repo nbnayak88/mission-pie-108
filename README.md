@@ -5,7 +5,8 @@ Sprint 1 · a single-file dashboard (`index.html`) for reading, reflecting and a
 - 5 books (BG, SB, CC, NOI, ISO), 26,374 verses indexed with Vedabase links
 - 16 personas, each with a Discovery · Understanding · Application journal per verse
 - Weekly theme and project roadmap (weekly, sprint, bootcamp, hackathon; individual or corporate)
-- Self-guided verse tour (31 steps, simulated screens, viewed vs understood tracking, resume/restart)
+- Self-guided verse tour (19 steps; Apply chapter follows one chosen persona through 3 application levels; simulated screens, viewed vs understood tracking, resume/restart)
+- Inline Vedabase reader (about 90% of the window, with an open-in-new-tab fallback)
 - Verse numbering: BG 01.07, SB 01.02.13, CC Ādi 17.021 (3 digits when a chapter has 100+ verses)
 - No backend: notes live in the browser and can be sent to an embedding LMS via `postMessage`
 
