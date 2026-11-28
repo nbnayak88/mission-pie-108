@@ -269,6 +269,22 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 .tourcall h3{margin:2px 0 4px;font-size:20px}.tourcall p{margin:0;color:var(--mut);max-width:620px}
 .tourcall .tagx{display:block}
 @media(max-width:820px){.dstage{grid-template-columns:1fr}}
+
+.hchs{display:flex;flex-wrap:wrap;gap:6px}
+.hch{border:1px solid var(--bd);background:transparent;border-radius:12px;padding:6px 10px;cursor:pointer;display:grid;text-align:center;font:inherit;color:var(--ink);min-width:62px}
+.hch b{font-size:12px}.hch span{font-size:11px;color:var(--mut)}
+.hch.on{background:var(--pri);color:#fff;border-color:var(--pri)}.hch.on span{color:#fff}
+.hch:disabled{opacity:.35;cursor:default}
+.hlist{margin-top:10px;display:grid;gap:6px}
+.hrow{border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.hrow.op{border-color:var(--pri)}
+.hlb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 12px;align-items:center;width:100%;padding:9px 12px;cursor:pointer}
+.hlb:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
+.hlb b{white-space:nowrap}.hlb span{color:var(--mut);font-size:13px}.hlb em{font-style:normal;color:var(--pri);font-size:12px;font-weight:700}.hlb i{font-style:normal;font-size:12px;font-weight:700;color:var(--pri);white-space:nowrap}
+.hpn{padding:4px 14px 14px;border-top:1px solid var(--bd);display:grid;gap:6px}
+.hpn audio{width:100%;margin-top:8px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:820px){.hlb{grid-template-columns:1fr auto}.hlb span{grid-column:1/-1;order:3}}
 </style>
 </head>
 <body>
@@ -591,6 +607,70 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   else if(t.dataset&&t.dataset.copyj!==undefined)copy(actSheet(pid));
 });
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="actp"){S.lp=e.target.value;save();render()}});
+
+/* ============ HEARING LIBRARY (Bhagavad-gītā As It Is lectures) ============
+   Index of Śrīla Prabhupāda's Bhagavad-gītā lectures listed at prabhupadavani.org/transcriptions/type/bhagavad-gita/.
+   We store only the reference (verse range, date, place) and link to the audio and transcript on their site. */
+const PV_RAW="6602190~Introduction [Gītopaniṣad];6603020~2.7–11;6603040~2.11;6603070~2.12;6603090~2.12;6603110~2.13;6603250~2.44–45;6603280~2.46–47;6604010~2.48–49;6604050~2.49–51;6604060~2.51–55;6604080~2.55–56;6604130~2.55–58;6604150~2.58–59;6604180~2.59–69;6605200~3.8–13;6605230~3.13–16;6605250~3.16–17;6605270~3.17–20;6605300~3.21–25;6607110~4.1 and Review;6607130~4.3–6;6607150~4.6–8;6607180~4.7–9;6607200~4.9–11;6607220~4.11;6607250~4.11–12;6607270~4.12–13;6607290~4.13–14;6608010~4.14–19;6608030~4.19;6608050~4.19–22;6608080~4.20–24;6608100~4.24–34;6608120~4.34;6608150~4.34–38;6608170~4.37–40;6608190~4.39–5.3;6608240~5.3–7;6608260~5.7–13;6608290~5.14-22;6608310~5.22–29;6609020~6.1–4;6609050~6.4–12;6609070~6.11–21;6609140~6.21–27;6609160~6.32–40;6609190~6.40–43;6610030~7.8–14;6610050~7.11–16;6610070~7.15–18;6610100~7.18–20;6610210~7.28–8.6;6610230~8.5–8;6610260~8.12–14;6610280~8.14–15;6610310~8.15–20;6611020~8.20–22;6611040~8.21–22;6611070~8.22–27;6611090~8.28–9.2;6611110~9.2;6611160~9.2–4;6611180~9.4–7;6611210~9.7–10;6611230~9.11–14;6611250~9.13 [Partially Recorded];6611280~9.14–15;6611300~9.15;6612020~9.15–18;6612050~9.18–19;6612070~9.20–22;6612090~9.22–23;6612120~9.23–24;6612140~9.24–26;6612160~9.26–27;6612190~9.27–29;6612210~9.29–32;6612260~9.34;6612280~10.1;6612300~10.1–3;6701020~10.2–3;6701031~10.3;6701040~10.4;6701060~10.4–5;6701110~10.8;6703312~10.8 [Partial Recording];6803172~7.1;6803262~7.1;6805223~8.5–8;6806034~7.3;6806104~4.5;6806134~4.7;6806144~4.8;6806194~4.9;6807204~Lecture [Partially Recorded];6808244~4.1;6809102~7.1;6809112~7.2;6810145~2.19–25;6810254~13.6–7 [Distorted audio];6811236~As It Is;6811256~2.1–10 and Talk;6811276~2.8–12;6811296~2.13–17;6812026~7.1;6812066~2.26;6812116~2.27–38;6812136~2.40–45;6812166~2.46–62;6812196~2.62–72;6812206~3.1–5;6812236~3.6–10;6812276~3.11–19;6812306~3.18–30;6901016~3.31–43;6901036~4.1–6;6901066~4.7–10;6901086~4.11–18;6901096~4.19–25;6901116~4.31;6901126~4.34–39;6901136~4.26–30;6901146~4.39–42;6901226~5.1–2 [radio interference];6902086~5.17–25;6902126~5.26–29;6902136~6.1 [Sāṅkhya Yoga System];6902146~6.2–5 [Sāṅkhya Yoga System];6902156~6.6–12 [Sāṅkhya Yoga System];6902166~6.13–15 [Sāṅkhya Yoga System];6902176~6.16–24 [Sāṅkhya Yoga System];6902186~6.25–29 [Sāṅkhya Yoga System];6902196~6.30–34 [Sāṅkhya Yoga System];6902206~6.35–45 [Sāṅkhya Yoga System];6902226~7.1;6905097~4.1–2;7103288~7.1–2;7103298~7.3 Paṇḍāl Wedding and Initiations at Cross Maidan;7103308~7.4–5;7104018~7.7;7104058~7.11–13;7104078~7.16;7104088~16.2–7;7107179~6.41;7107189~6.40–46;710729a~7.1 University of Florida;710804b~7.1–3;710913c~2.13;710925d~13.2;711110e~4.1;720214f~7.1;720223g~16.5;720307g~9.2;720308g~9.2–3;720309g~9.4–6;7203198~;7203258~7.6;7203268~7.9;7203278~7.10;720328h~7.1 in Hindi;7203288~7.11–13;7203298~7.1 in Hindi;720405i~13.2;720415j~7.1 [Public Lecture];720513k~6.11–14;720629l~7.1;720702l~7.1;720801m~2.11;7208176~7.1 [Staged before Camera];720908n~2.13;721012o~2.13;721117p~2.12;721118p~2.13;721119p~2.13;721121p~2.15;721122p~2.17;721123p~2.18;721125p~2.20;721126p~2.22;721127p~2.23;721128p~2.24;721129p~2.25;721130p~2.26;721206q~2.1;721207q~2.1;721209q~18.67–69;721210q~18.67;721211q~2.2–6;721212q~6.47;721213q~7.1;721214q~7.1–3;7212198~7.4;7212298~13.1–2;7212308~13.3;7212318~13.2–4;7301018~7.13 Hindi;7301138~7.1;730127g~7.1;730211i~3.36–37;730216r~7.1 Engagement;730221s~2.9–13;730222j~2.13;730226t~2.12 [Hindi];730305g~2.12;730306g~10.1–3;7304080~4.13;7304110~2.13;730629g~9.10;730630g~9.11;730707b~1.1;730709b~1.2–3;730710b~1.4–5;730711b~1.6–7;730712b~1.8–10;730713b~1.11–12;730714b~1.13–14;730715b~1.15;730716b~1.16–19;730717b~1.20;730718b~1.21–22;730719b~1.23;730720b~1.24–25;730721b~1.26–27;730722b~1.28–29;730723b~1.30;730724b~1.31;730725b~1.32–35;730726b~1.36;730727b~1.37–39;730728b~1.40;730729b~1.41–42;730730b~1.43;730731b~1.44;730801b~1.45–46;730803b~2.2;730804b~2.3;730805b~2.4–5;730806b~2.6;730807b~2.7;730808b~2.8;730810u~13.1–2;730811u~13.3;730812u~13.4;730813u~13.5;730815b~2.9;730816b~2.10;730817b~2.11;730818b~2.12;730819b~2.13;730820b~2.14;730821b~2.15;730822b~2.16;730823b~2.17;730824b~2.18;730825b~2.19–20;730826b~2.21–22;730827b~2.23–24;730828b~2.25;730829b~2.26–27;730830b~2.28;730831b~2.30;730901b~2.31;730902b~2.32;730903b~2.33–35;730904b~2.36–37;730905b~18.5;730907v~18.41 Uppsala Student Assembly;730908v~7.1 At Uppsala University;730910v~7.1–3;730912b~2.39;730913b~2.40;7309248~13.1–2;7309258~13.1–2;7309268~13.3;7309278~13.4;7309288~13.5;7309298~13.6–7;7309308~13.8–12;7310028~13.8–12;7310038~13.8–12;7310058~13.8–12;7310068~13.13;7310078~13.14;7310098~13.15;7310108~13.16;7310118~13.17;7310128~13.18;7310138~13.19;7310148~13.20;7310158~13.21;7310208~13.22;7310228~13.23;7310238~13.24;7310258~13.26;7310268~7.1 [Hindi];731028w~15.1;731029w~7.1 Hindi;731030w~7.2 Hindi;731031x~7.3;731103e~3.9;740131y~7.1–5;740206z~3.9–14;740207z~4.1;740208z~4.2;740210z~4.3;740212z~4.4;740213z~4.5 – February 13, 1974, Vṛndāvana;7402188~7.3;7402198~7.4;7402208~7.5;7402228~7.7;7402238~7.8;7402248~7.9–10;7402258~7.11–12;740226g~15.1;7403218~4.1;7403228~4.2;7403238~4.3;7403248~4.4;7403258~4.5;7403268~4.6;7403278~4.7;7403288~4.8;7403298~4.9;7403308~4.10;7403318~4.11;7404018~4.12 Appearance Day of Lord Rāmacandra;7404028~4.13;7404038~4.14;7404048~4.15;7404058~4.16;7404068~4.17;7404078~4.18;7404088~4.19;7404098~4.20;7404108~4.21;7404118~4.22;7404128~4.23;7404138~4.24;7404148~4.25;7404158~4.26;7404168~4.27;7404178~4.28;740419p~13.3;740420p~13.4;740427p~7.1;740428p~7.2;7405128~12.13–14;74052510~4.10, Public Lecture;74053111~4.10 Festival at Maison de Faubourg;74060111~4.11;74060611~13.35;74060711~8.1;740613u~7.1–3;74061612~2.1–5;74061812~2.13;74062212~2.13 \"Life after Death\";74062312~2.14;740625i~13.22–24;740627i~3.27 at Town Hall;740629i~7.1;740630i~9.1–2;740703k~17.1–3;740802z~4.10;740803z~4.11;740804z~4.12;740805z~4.13;740806z~4.14;740809z~7.3;740810z~7.4;740811z~7.5;740812z~7.6;740813z~7.7;740815z~7.9;740816z~7.10;740922e~13.26;740923g~4.10;750125y~7.1;75012713~16.7;75012813~16.8;750129k~16.1–3;750130k~16.4;750131k~16.5;750202k~16.6;750203k~16.7;750204k~16.8;750205k~16.9;750206k~16.10;750207k~16.11–12;750208k~16.13–15;75021114~2.11 [with Spanish translator];75021214~2.12;75021414~2.14;75021514~2.15 [with Spanish translator];75021614~2.16 [with Spanish translator];75021714~2.17 [with Spanish translator];75022515~13.1–2;75022615~13.3;75022715~13.4;750309b~7.1;750310b~7.2;750311b~7.3;750417z~9.1;75052416~7.1;750826z~7.1 [Hindi];750829z~Lecture – [Hindi];750830z~7.3 and;750925q~7.1 in [Hindi];75100117~2.11;75100918~7.1;75101118~18.42–45;75101318~13.1–3;75101719~2.1–11;75101819~16.6;75101919~4.13;751027d~7.1;751028d~7.2;751029d~7.3;751031d~7.4;751101d~7.5;7512208~7.1;7512251a~7.1 [with Translator];7512261a~16.7 [with translator];7512271a~3.14 [with translator];7512281a~7.2 in [Hindi-final proofreading pending];760101f~3.27;760325e~2.11 Rotary Club Address at Hotel Imperial;760419i~9.1;760420i~9.2;760421i~9.3;760422i~9.4;760423i~9.4;760424i~9.5;760426i~9.10 – April 26, 1976, Melbourne;7606159~reading 2.1—2.12 Garden Conversation;7606201b~9.3;7606281c~16.17–19, Garden Conversation;7607120~Play;7607311d~10.8;7608031d~9.34;7608041d~4.24;7608051d~15.15;760817p~13.22;760822p~7.1;760825p~1.1 in Hindi;760903w~7.15, Arrival Address;7610151e~7.1 in Hindi [translated];7610161e~9.3 in Hindi [translated];7610181e~13.8–12 in Hindi [translated];761211p~7.6;761212p~2.12;761213p~16.6;761214p~16.7;761215p~16.7;761216p~16.8;761217p~3.25;7701221f~7.1;7701291f~7.1";
+const PV_PLS=["new-york", "ny", "san-francisco", "boston", "montreal", "seattle", "los-angeles", "columbus", "bombay", "detroit", "gainesville", "london", "mombasa", "nairobi", "delhi", "madras", "calcutta", "bom", "melbourne", "auckland", "honolulu", "san-diego", "glasgow", "pittsburgh", "manila", "hyderabad", "ahmedabad", "sydney", "auc", "jakarta", "paris", "stockholm", "vrindavan", "vrn", "hong-kong", "vrndavan", "rome", "geneva", "germany", "tokyo", "mexico-city", "miami", "fiji", "mauritius", "durban", "johannesburg", "sanand", "toronto", "new-vrindavan", "new-mayapur", "chandigarh", "bhubaneswar"];
+const PV_EX={"670103bg-ny": "", "710718bg-detroit": "", "720319bg-bombay": "", "720328bg-bom": "", "720329bg-bombay": "720329BG-BOMBAY-HINDI.mp3", "730101bg-bombay": "730101BG-BOMBAY-HINDI.mp3", "730221bg-auc": "730221BG-AUCLAND.mp3", "730222bg-auckland": "", "730226bg-jakarta": "730226BG-JAKARTA-HINDI.mp3", "731026bg-bombay": "731026BG-BOMBAY-HINDI.mp3", "731028bg-vrindavan": "731028BG-VRNDAVAN.mp3", "731029bg-vrindavan": "731029BG-VRNDAVAN-HINDI.mp3", "731030bg-vrindavan": "731030BG-VRNDAVAN-HINDI.mp3", "731031bg-vrn": "731031BG-VRNDAVAN.mp3", "750826bg-vrndavan": "750826BG-VRNDAVAN--HINDI.mp3", "750829bg-vrndavan": "750829BG-VRNDAVAN--HINDI.mp3", "750830bg-vrndavan": "750830BG-VRNDAVAN--HINDI.mp3", "750925bg-ahmedabad": "750925BG-AHMEDABAD--HINDI.mp3", "751228bg-sanand": "751228BG-SANAND--HINDI.mp3", "760825bg-hyderabad": "760825BG-HYDERABAD-HINDI.mp3", "760903bg-vrindavan": "760903BG-VRNDAVAN.mp3", "761015bg-chandigarh": "761015BG-CHANDIGARH-HINDI.mp3", "761016bg-chandigarh": "761016BG-CHANDIGARH-HINDI.mp3", "761018bg-chandigarh": "761018BG-CHANDIGARH-HINDI.mp3", "770122bg-bhubaneswar": "770122BG-BHUVANESWAR.mp3", "770129bg-bhubaneswar": ""};
+const PV_PRE={"681123bg-los-angeles": "Introduction to Bhagavad-gītā As It Is", "720319bg-bombay": "Pandal Lecture", "720513bg-honolulu": "Room Conversation", "730905bg-london": "Śrīmatī Rādhārāṇī's Appearance Day", "740805bg-vrndavan": "Conversation", "740811bg-vrndavan": "Janmāṣṭamī, Lord Śrī Kṛṣṇa's Appearance Day", "740923bg-calcutta": "Rādhāṣṭamī", "760712bg-new-york": "Comments on Play"};
+const PV_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PV_PN={ny:"New York","new-york":"New York","san-francisco":"San Francisco","los-angeles":"Los Angeles",bom:"Bombay",vrn:"Vṛndāvana",vrndavan:"Vṛndāvana",vrindavan:"Vṛndāvana",auc:"Auckland","new-vrindavan":"New Vrindaban","new-mayapur":"New Māyāpur","hong-kong":"Hong Kong","mexico-city":"Mexico City",bhubaneswar:"Bhubaneswar"};
+const pvPlace=x=>PV_PN[x]||x.replace(/(^|-)([a-z])/g,(m,a,b)=>(a?" ":"")+b.toUpperCase());
+const pad2=n=>String(n).padStart(2,"0");
+const HEAR=(()=>{const out=[];
+  PV_RAW.split(";").forEach(r=>{const k=r.indexOf("~"),h=r.slice(0,k),rest=r.slice(k+1),d=h.slice(0,6),pl=PV_PLS[parseInt(h.slice(6),36)],slug=d+"bg-"+pl,y="19"+d.slice(0,2);
+    const m=rest.match(/^(\d+)\.(\d+)(?:\s*[–—-]\s*(?:(\d+)\.)?(\d+))?/);let ch=0,v1=0,c2=0,v2=0,note=rest,title="";
+    if(m){ch=+m[1];v1=+m[2];c2=m[3]?+m[3]:ch;v2=m[4]?+m[4]:v1;note=rest.slice(m[0].length)}
+    note=note.replace(/[–-]\s*[A-Z][a-z]+ \d+, \d{4}.*$/,"").replace(/^[\s,–-]+/,"").replace(/\s+and$/,"").trim();
+    if(m){title="BG "+pad2(ch)+"."+pad2(v1)+(c2!==ch?"–"+pad2(c2)+"."+pad2(v2):v2!==v1?"–"+pad2(v2):"")}
+    else{title=PV_PRE[slug]||(note||"Lecture");if(PV_PRE[slug])note="";else note=""}
+    if(!m&&/^reading|^Lecture|^Play/.test(rest)){}
+    if(slug==="760615bg-detroit"){ch=2;v1=1;c2=2;v2=12;title="BG 02.01–12";note="Garden Conversation (reading)"}
+    if(slug==="750829bg-vrndavan"){title="Lecture";note="Hindi"}
+    if(slug==="680720bg-montreal"){title="Lecture";note="Partially recorded"}
+    const ex=PV_EX[slug];const audio=ex===""?null:`https://media2.prabhupadavani.org/audio/${y}/${ex||slug.toUpperCase()+".mp3"}`;
+    out.push({s:slug,d,y,date:(+d.slice(4,6))+" "+PV_MON[+d.slice(2,4)-1]+" "+y,pl:pvPlace(pl),ch,v1,c2,v2,note,title,audio,page:"https://prabhupadavani.org/transcriptions/"+slug+"/"})});
+  return out})();
+const HEARCH=n=>HEAR.filter(l=>l.ch===n);
+const hearCovers=(l,c,v)=>l.ch>0&&(c>l.ch||(c===l.ch&&v>=l.v1))&&(c<l.c2||(c===l.c2&&v<=l.v2));
+const hearOk=()=>Object.values(S.hear||{}).filter(x=>x&&x.ok).length;
+let HOPEN="";
+function bgId(c,v){try{const ids=chIds("bg",[String(c)]);const f=ids.find(i=>i===String(v)||(/^\d+-\d+$/.test(i)&&+i.split("-")[0]<=v&&v<=+i.split("-")[1]));return f||String(v)}catch(e){return String(v)}}
+function hearRows(){return HEAR.filter(l=>S.hear&&S.hear[l.s]&&(S.hear[l.s].ok||S.hear[l.s].h||S.hear[l.s].r)).map(l=>({lecture:l.title,date:l.date,place:l.pl,page:l.page,heard:!!S.hear[l.s].ok,whileHearing:S.hear[l.s].h||"",readingReflection:S.hear[l.s].r||""}))}
+function hearMd(){const r=hearRows();if(!r.length)return"";return "\n# Hearing notes (Bhagavad-gītā As It Is lectures)\n"+r.map(x=>`\n## ${x.lecture} — ${x.date}, ${x.place}\nTranscript and audio: ${x.page}\nHeard: ${x.heard?"yes":"not marked"}\n- **While hearing:** ${x.whileHearing||"—"}\n- **Same pattern for reading:** ${x.readingReflection||"—"}\n`).join("")}
+function hearHTML(){
+  const isBg=S.verse.b==="bg",cc=isBg?+S.verse.p[0]:0,vv=isBg?+S.verse.p[1]:0;
+  const ch=(S.hch===undefined||S.hch===null)?(isBg?cc:1):S.hch;
+  const onV=isBg?HEAR.filter(l=>hearCovers(l,cc,vv)).length:0;
+  const chips=[0,...Array.from({length:18},(_,i)=>i+1)].map(n=>{const L=HEARCH(n),k=L.filter(l=>S.hear&&S.hear[l.s]&&S.hear[l.s].ok).length;
+    return `<button class="hch ${n===ch?"on":""}" data-hch="${n}" aria-pressed="${n===ch}" ${L.length?"":"disabled"}><b>${n?"Ch"+pad2(n):"Intro"}</b><span>${L.length}${k?` · ${k}✓`:""}</span></button>`}).join("");
+  let list=HEARCH(ch);if(S.hv&&isBg)list=HEAR.filter(l=>hearCovers(l,cc,vv));
+  const rows=list.map(l=>{const st=(S.hear&&S.hear[l.s])||{},open=HOPEN===l.s;
+    const key=l.ch?`bg/${l.ch}/${bgId(l.ch,l.v1)}`:"";
+    return `<div class="hrow ${open?"op":""}"><button class="hlb" data-hopen="${l.s}" aria-expanded="${open}"><b>${esc(l.title)}</b><span>${l.date} · ${esc(l.pl)}${l.note?" · "+esc(l.note):""}</span><em class="hk">${st.ok?"✓ heard":""}</em><i>${l.audio?(open?"▾ Listening":"▶ Listen"):"No audio"}</i></button>
+    ${open?`<div class="hpn">${l.audio?`<audio controls autoplay preload="none" src="${l.audio}"></audio>`:`<p class="note">No audio is listed for this lecture. Open the transcript instead.</p>`}
+      <p class="note">If the player stays silent in this view, <a href="${l.audio||l.page}" target="_blank" rel="noopener">open it on Prabhupada Vani ↗</a>. Audio and transcripts belong to their site; this dashboard only links to them.</p>
+      <div class="row2"><a class="btn g" href="${l.page}" target="_blank" rel="noopener">Transcript ↗</a>${key?`<a class="btn g" href="${V(key)}" target="_blank" rel="noopener">Read the same verse ↗</a><button class="btn g" data-hread="${l.s}">Read inline</button>`:""}<label class="sv2"><input type="checkbox" data-hok="${l.s}" ${st.ok?"checked":""}> I have heard this lecture</label></div>
+      <label class="lab">While hearing — one phrase, story or point that stood out</label><textarea class="fld" data-hn="${l.s}" data-hf="h" placeholder="Write it in your own words…">${esc(st.h||"")}</textarea>
+      <label class="lab">Reflect — the same pattern for reading${l.ch?` (${esc(l.title)} in the book)`:""}</label><p class="note" style="margin:2px 0 6px">Open the verse and purport in the book. Where do you see the same idea in the written words? What did hearing show you that reading may have missed, and what will you read next?</p><textarea class="fld" data-hn="${l.s}" data-hf="r" placeholder="What I notice when I read it…">${esc(st.r||"")}</textarea></div>`:""}</div>`}).join("");
+  return `<div id="hear"><div class="sec">H · Hearing library · Bhagavad-gītā As It Is</div><div class="panel"><p style="margin:0 0 8px"><b>${HEAR.length} lectures</b> by Śrīla Prabhupāda on the Bhagavad-gītā (1966–1977), mapped chapter by chapter. Hear, write what stood out, then reflect on the same pattern in your reading.</p>
+   <div class="hchs" id="hchips">${chips}</div>
+   ${isBg?`<div class="row2" style="margin:10px 0 4px"><label class="sv2"><input type="checkbox" data-hv ${S.hv?"checked":""}> Only lectures on ${esc(curLab())} (${onV})</label></div>`:`<p class="note">Choose a Bhagavad-gītā verse on the left to see which lectures cover it.</p>`}
+   <div class="hlist">${rows||`<p class="note">No lectures listed here.</p>`}</div><p class="note">Source: <a href="https://prabhupadavani.org/transcriptions/type/bhagavad-gita/" target="_blank" rel="noopener">prabhupadavani.org</a>. Your hearing notes stay in this browser and go out with Copy / Send like the journals.</p></div></div>`}
+function hearRefresh(){const e=$("#hear");if(e){e.outerHTML=hearHTML()}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-hch],[data-hopen],[data-hread],[data-hjump]");if(!t||view!=="dash")return;
+  if(t.dataset.hch!==undefined){S.hch=+t.dataset.hch;HOPEN="";save();hearRefresh()}
+  else if(t.dataset.hopen){HOPEN=HOPEN===t.dataset.hopen?"":t.dataset.hopen;hearRefresh()}
+  else if(t.dataset.hread){const l=HEAR.find(x=>x.s===t.dataset.hread);if(l&&l.ch){HOPEN="";setVerse("bg",[String(l.ch),bgId(l.ch,l.v1)]);setTimeout(vbOpen,50)}}
+  else if(t.dataset.hjump!==undefined){const h=$("#hear");h&&h.scrollIntoView({behavior:"smooth",block:"start"})}});
+document.addEventListener("change",e=>{const d=e.target&&e.target.dataset;if(!d||TOUR.open)return;
+  if(d.hok!==undefined){(S.hear||(S.hear={}));(S.hear[d.hok]||(S.hear[d.hok]={})).ok=e.target.checked;save();const k=e.target.closest(".hrow").querySelector(".hk");k&&(k.textContent=e.target.checked?"✓ heard":"");
+    const l=HEAR.find(x=>x.s===d.hok);const ci=$("#hchips");if(ci){const tmp=document.createElement("div");tmp.innerHTML=hearHTML();const n=tmp.querySelector("#hchips");n&&(ci.innerHTML=n.innerHTML)}
+    const ct=document.querySelector('.chb[data-chro="h"]');ct&&(ct.innerHTML=chroTile(CHRO.find(x=>x.id==="h")))}
+  else if(d.hv!==undefined){S.hv=e.target.checked;save();hearRefresh()}});
+document.addEventListener("input",e=>{const d=e.target&&e.target.dataset;if(d&&d.hn&&d.hf){(S.hear||(S.hear={}));(S.hear[d.hn]||(S.hear[d.hn]={}))[d.hf]=e.target.value;save()}});
 function dash(){
   const b=S.verse.b,key=vkey(),f=(FEAT[b].find(x=>b+"/"+x[0]===key)||[])[1];
   const t=lab(b,S.verse.p).split(" ");
@@ -608,7 +688,7 @@ function dash(){
   ${demoHTML()}${actHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
-  ${chroHTML()}${resHTML()}
+  ${chroHTML()}${hearHTML()}${resHTML()}
   <div class="sec">Weekly theme &amp; project roadmap</div>
   <div class="panel"><div class="tcfg"><div><label>Theme</label><input class="fld" id="th" value="${esc(S.theme)}"></div>
     <div><label>Format</label><select class="fld" id="fm">${Object.entries(FMT).map(([k,v])=>`<option value="${k}" ${S.format===k?"selected":""}>${v}</option>`).join("")}</select></div>
@@ -667,8 +747,8 @@ function mdFor(pairs){let out=`# PIE 108 — Reflection notes\n\nLearner: ${S.le
   const all=pairs||Object.keys(S.e).map(k=>k.split("|")).sort();const by={};all.forEach(([v,id])=>{(by[v]=by[v]||[]).push(id)});
   Object.keys(by).forEach(v=>{out+=`\n## ${vLabel(v)}\nVedabase: ${V(v)}\n`;if((S.v[v]||{}).my)out+=`In my words: ${S.v[v].my}\n`;
     by[v].forEach(id=>{const o=S.e[v+"|"+id];if(!o||!(cnt(o)||o.w))return;const p=PER.find(x=>x.id===id);out+=`\n### ${p.name}\n- **Discovery:** ${o.d||"—"}\n- **Understanding:** ${o.u||"—"}\n- **Application:** ${o.a||"—"}\n- **Practice this week:** ${o.w||"—"}\n- **Well-being pulse:** ${o.p||"—"}/5\n`})});
-  return out}
-function payload(type){return{source:"PIE108",type,version:1,learner:S.learner,theme:{title:S.theme,format:S.format,audience:S.audience},roadmap:S.board,notes:rows(),state:S,sentAt:new Date().toISOString()}}
+  return out+hearMd()}
+function payload(type){return{source:"PIE108",type,version:1,learner:S.learner,theme:{title:S.theme,format:S.format,audience:S.audience},roadmap:S.board,notes:rows(),hearing:hearRows(),state:S,sentAt:new Date().toISOString()}}
 function send(type,quiet){if(!EMBED){if(!quiet)toast("Not embedded — notes copied instead"),copy(mdFor());return}
   try{window.parent.postMessage(payload(type),LMS_ORIGIN);if(!quiet)toast("Sent to LMS")}catch(e){if(!quiet)toast("Could not reach the LMS")}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy not allowed here")}}
@@ -912,12 +992,13 @@ const CHRO=[
  {id:"r",L:"R",n:"Reading",d:"Read the verse, translation and purport slowly in the book itself, then write what you understood. Choose the book you are reading.",books:"read",cards:[["Read the verse and purport in the book","U"],["Write my Understanding in the journal","U"]]},
  {id:"o",L:"O",n:"OmniServices",d:"Every service offered for the pleasure of Śrīla Prabhupāda, Śrīla Radhanātha Swami, Guru and Gaurāṅga, Kṛṣṇa. Book distribution connects directly to the books on the left.",services:true,cards:[["Offer one service this week","A"],["Distribute or gift one book","A"]]}
 ];
-const chroCount=id=>id==="o"?Object.keys(S.omni||{}).filter(k=>S.omni[k]).length:0;
+const chroCount=id=>id==="o"?Object.keys(S.omni||{}).filter(k=>S.omni[k]).length:id==="h"?(typeof hearOk==="function"?hearOk():0):0;
+const chroTile=c=>`<b>${c.L}</b><span>${c.n}</span>${c.id==="o"&&chroCount("o")?`<i>${chroCount("o")} selected</i>`:c.id==="h"&&chroCount("h")?`<i>${chroCount("h")} heard</i>`:""}`;
 function chroHTML(){const cur=CHRO.find(x=>x.id===S.chro);
-  const tiles=CHRO.map(c=>`<button class="chb ${c.id===S.chro?"on":""}" data-chro="${c.id}" aria-pressed="${c.id===S.chro}"><b>${c.L}</b><span>${c.n}</span>${c.id==="o"&&chroCount("o")?`<i>${chroCount("o")} selected</i>`:""}</button>`).join("");
+  const tiles=CHRO.map(c=>`<button class="chb ${c.id===S.chro?"on":""}" data-chro="${c.id}" aria-pressed="${c.id===S.chro}">${chroTile(c)}</button>`).join("");
   let det=`<p class="note">Pick a CHRO theme (Chanting, Hearing, Reading, OmniServices) to focus the week. Hearing and Reading link to the books; Book distribution is one of the OmniServices.</p>`;
   if(cur){const bkRow=mode=>`<div class="bks">${BOOKS.map(b=>`<button class="btn g" data-bk="${b.id}" title="${esc(b.title)}">${b.code}</button>`).join("")}</div><p class="note">${mode==="hear"?`Hear ${esc(curLab())} (or any verse of ${esc(bk(S.verse.b).title)}), then write your Discovery.`:`Read ${esc(curLab())} in ${esc(bk(S.verse.b).title)}, then write your Understanding.`} <button class="btn g" data-vb style="padding:3px 10px;font-size:12px">Read inline</button></p>`;
-    det=`<p>${esc(cur.d)}</p>`+(cur.acts?`<ul class="al">${cur.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:"")+(cur.books?bkRow(cur.books):"")+
+    det=`<p>${esc(cur.d)}</p>`+(cur.acts?`<ul class="al">${cur.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:"")+(cur.books?bkRow(cur.books):"")+(cur.id==="h"?`<p class="note"><b>${HEAR.length} Bhagavad-gītā lectures</b> by Śrīla Prabhupāda are mapped chapter by chapter below. <button class="btn g" data-hjump style="padding:3px 10px;font-size:12px">Jump to the hearing library</button></p>`:"")+
      (cur.services?`<div class="svg">${SVC.map(s=>`<label class="sv2"><input type="checkbox" data-svc="${s[0]}" ${S.omni["svc:"+s[0]]?"checked":""}> ${esc(s[1])}</label>`).join("")}</div>
        <div class="bdist"><b>Book distribution · this week's books</b><div class="bks">${BOOKS.map(b=>`<label class="sv2"><input type="checkbox" data-bd="${b.id}" ${S.omni["bd:"+b.id]?"checked":""}> ${b.code}</label>`).join("")}</div></div>`:"")+
      `<div class="tools2"><button class="btn" data-chrotheme="${cur.id}">Use as this week's theme</button><button class="btn g" data-chrocards="${cur.id}">Add ${cur.n} cards to the roadmap</button></div>`}
