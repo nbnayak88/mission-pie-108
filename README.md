@@ -20,4 +20,5 @@ Embed in an LMS: `<iframe src="https://nbnayak88.github.io/mission-pie-108/?lear
 Only verse numbers, links and original context lines are included; translations and purports stay on Vedabase.
 
 - Top of the dashboard: an animated example learner and an LMS-style activity card (scratch notes here, respond in the LMS; Copy activity sheet / Copy all notes). The 19-step guided tour is a highlighted first-time-user callout at the bottom.
-- Hearing (H) library: 459 Bhagavad-gītā lectures by Śrīla Prabhupāda (index from prabhupadavani.org) mapped chapter by chapter with inline audio, "while hearing" notes and a "same pattern for reading" reflection. Only references are stored; audio and transcripts stay on prabhupadavani.org.
+- Hearing (H) library: all 3,771 recordings indexed from prabhupadavani.org (BG 459, SB 964, CC 128, NOI 48, ISO 26, everything else under Misc 2,146). Books are mapped verse by verse with inline audio, "while hearing" notes and a "same pattern for reading" reflection; Misc is browsable by type and year. Only references are stored; audio and transcripts stay on prabhupadavani.org.
+- CHRO block in the left sidebar directly under Books: four icon tiles (Chanting, Hearing, Reading, OmniServices) with live counts and progress, same pattern as the 16 personas on the right.
