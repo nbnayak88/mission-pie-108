@@ -302,6 +302,28 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 .lcc{font-size:10.5px;color:var(--mut)}
 .lcb{height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-top:5px;overflow:hidden}.lcb i{display:block;height:100%;background:hsl(var(--a) 70% 52%);border-radius:4px}
 @media(max-width:820px){.hlb{grid-template-columns:1fr auto}.hlb span{grid-column:1/-1;order:3}}
+.cxw{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--bd);border-left:5px solid var(--pri);border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:var(--sh);animation:cxin .5s ease both}
+@keyframes cxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cxwh{display:flex;align-items:center;gap:12px}.cxwt{flex:1;font-weight:700;font-size:16px;line-height:1.4}
+.cxwg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.cxwg h5{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pri);margin-bottom:4px}
+.cxwg ul{margin-left:18px;font-size:13.5px;color:var(--ink)}.cxwg li{margin:2px 0}
+.cxin{font-style:italic;color:var(--deep);margin:4px 0 12px;font-size:14.5px}
+.cxwmin{display:flex;gap:8px;margin-bottom:12px}
+.cx{margin:28px 0 18px;border:1px solid var(--bd);border-radius:18px;padding:18px;background:var(--panel);box-shadow:var(--sh)}
+.cxh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.cxh h3{font-size:19px}.cxi{width:40px;height:40px;border-radius:12px;background:var(--gbtn);color:#fff;display:grid;place-items:center;font-size:20px}
+.cxs{list-style:none;margin:0;padding:0}.cxs>li{padding:12px 0;border-top:1px dashed var(--bd)}.cxs>li:first-child{border-top:0}
+.cxs>li>b{display:block;font-size:15px;color:var(--pri);margin-bottom:2px}.cxs>li>p{color:var(--mut);font-size:13.5px;margin-bottom:8px}
+.cxl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:10px 0 4px;color:var(--mut)}
+.cxl .btn{padding:4px 12px;font-size:12px;text-transform:none;letter-spacing:0}
+.cxp{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:300px;overflow:auto;margin-bottom:10px}
+.cxb{display:flex;gap:8px;flex-wrap:wrap}.cxn{display:block;margin-top:8px;color:var(--mut);font-size:12px}.cxn a{color:var(--pri)}
+.cxd{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;box-shadow:var(--sh)}
+.cxdh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cxdh b{display:block}.cxq{display:block;color:var(--deep);font-style:italic;font-size:14px;margin-top:2px}
+.cxc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.cxchip{border:1px solid var(--bd);background:var(--panel2);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}.cxchip b{color:var(--pri);margin-right:2px}.cxchip:hover{border-color:var(--pri)}
+.cxrow{border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:var(--panel2)}.cxrh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cxrow p{font-size:14px;margin:4px 0}.cxrow summary{cursor:pointer;color:var(--pri);font-size:13px;font-weight:700}.cxa{white-space:pre-wrap;font-size:13px;color:var(--mut);margin-top:6px;max-height:260px;overflow:auto}
+.cxe{border:1px dashed var(--bd);border-radius:14px;padding:14px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:640px){.cxwg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -525,6 +547,368 @@ function renderR(){
   document.querySelectorAll("#R [data-p]").forEach(e=>e.onclick=()=>openJ(e.dataset.p));
 }
 function openJ(id){view="journal";pid=id;S.lp=id;save();DEMO.seq++;render();window.scrollTo(0,0)}
+
+/* ============ AI CODEX — persona prompts (from Notion "Persona AI Prompt Templates") ============ */
+const CX_PH="[INSERT TEXT/VERSES HERE]";
+const CODEX={
+"nep-a":{fw:"EEE",w:"Welcome, Little Explorer! You see wonder everywhere — today we turn it into a tiny adventure.",
+ s:["Wonder and curiosity","Feels things big and says so","Learns through play, stories and moving"],
+ k:["Attention is short — keep it to a few minutes","Big ideas slip away unless they are made touchable"],
+ i:"Every small kindness is a big adventure. Today you get to be brave and gentle at the same time.",
+ p:`Act as an expert early childhood educator specializing in values-based storytelling.
+Your task is to break down the core themes of the provided text for children aged 3–8.
+
+Constraints & Style:
+- Use the EEE Framework: Emotion, Exaggeration, and physical Embodiment.
+- Keep sentences extremely short, concrete, and free of abstract philosophy or heavy Sanskrit jargon.
+- Refocus any intense or complex themes into concepts of ultimate safety, permanent friendship, and simple wonder.
+
+Output Deliverables:
+1. The Core Lesson: A one-sentence, high-emotion takeaway.
+2. The "Fix-It" Conversation: A simple script parents can use when a concrete worldly item breaks or changes to pivot to the spiritual lesson.
+3. The Living Nature Walk / Physical Game: An active, movement-based challenge or sensory activity that lets them physically act out the concept.
+4. The "Fearless Sound" Drill: A short, gamified vocal exercise using sacred sound to overcome simple fears (like fear of the dark).
+
+[INSERT TEXT/VERSES HERE]`},
+"nep-b":{fw:"C-A-R",w:"Welcome, Curious Learner! Your questions are your superpower — let's collect some new facts and put them to work.",
+ s:["Loves facts, collecting and tracking","Asks \"why\" and \"how\"","Cares about fairness and clear logic"],
+ k:["Can turn learning into a race for points","Switches off when it sounds like a sermon — show the practical benefit"],
+ i:"A good question is a key. Today's key might open a door you didn't know was there.",
+ p:`Act as a dynamic curriculum designer specializing in curiosity-driven learning for pre-teens (ages 8–11).
+Your task is to translate the provided text into logical cause-and-effect lessons.
+
+Constraints & Style:
+- Use the C-A-R Framework: Curiosity/Facts, Immediate Application, and Progress Tracking.
+- Appeal to their love for collecting facts, tracking habits, and understanding basic structural logic.
+- Avoid abstract moralizing; show the pragmatic benefit of internal strength over external reliance.
+
+Output Deliverables:
+1. The Logic Battle: An interactive scenario-based game comparing the limits of material objects with permanent spiritual protection.
+2. The "Mind-Puppy" Challenge: A gamified, step-by-step 3-minute breath and sound focus routine with a weekly progression tracker.
+3. The Cosmic Blueprint Puzzle: A concrete visual mapping exercise that takes the architecture of the text and turns it into a cataloging or drawing activity.
+
+[INSERT TEXT/VERSES HERE]`},
+"nep-c":{fw:"R-I-O",w:"Welcome, Young Seeker. You can spot what's fake from a mile away — that same honesty will find what's real.",
+ s:["Honest, with a sharp radar for what is fake","Building a sense of who they are","Fiercely loyal to friends"],
+ k:["Likes, clout and approval weigh heavily","Pulls away from lectures — needs to own the takeaway"],
+ i:"You don't have to earn your worth from a screen. It was never up for a vote.",
+ p:`Act as an empathetic youth mentor specializing in early adolescent identity formation (ages 11–14).
+Your task is to analyze the provided text through the lens of self-worth and habit-building.
+
+Constraints & Style:
+- Use the R-I-O Framework: Relatability, Identity Inquiry, and Ownership of takeaways.
+- Avoid dogmatic lectures ("thou shalt not"); instead, expose the fragility of modern trends, clout-chasing, and social validation by comparing them to the text's principles.
+
+Output Deliverables:
+1. The "Social Battery" / Clout Audit: Open-ended, analytical reflection questions comparing superficial online validation to an infallible inner anchor.
+2. The "Vibe Shift" Audio Swap: A clear 7-day habit-building experiment where they swap out distracting mundane digital noise for a fixed window of sacred sound, with an anxiety tracking mechanism.
+3. The Cosmic Ecosystem Case Study: A relatable analysis that maps the grand cosmic theme of the text to their personal world, building a sense of purpose and belonging.
+
+[INSERT TEXT/VERSES HERE]`},
+"nep-d":{fw:"C-A-P",w:"Welcome, Teen Achiever. You thrive on a real challenge — here is one worth your effort: mastering yourself.",
+ s:["Ambitious and ready for a challenge","Thinks for themselves","High energy and drive"],
+ k:["Pressure and comparison can crowd out clear thinking","Self-worth can get tied to results; procrastination creeps in under stress"],
+ i:"Winning the exam is good. Mastering the mind that sits the exam is better — and it's yours to keep.",
+ p:`Act as a high-performance executive coach for older teenagers (ages 14–18) facing intense academic pressure, peer choices, and identity transitions.
+Your task is to extract high-stakes decision-making frameworks from the provided text.
+
+Constraints & Style:
+- Use the C-A-P Framework: Intellectual Challenge, Autonomy in application, and Pragmatic Proof.
+- Adopt a bold, sharp, and uncompromising tone that challenges their willpower. Frame spiritual discipline as the ultimate form of self-mastery and internal sovereignty.
+
+Output Deliverables:
+1. The "Life Audit" Stress Test: A case study analyzing a superficially successful but internally bankrupt individual, mapping their failure points to the text.
+2. The "Ruthless Deadline" Time-Box: A high-discipline, distraction-free productivity protocol derived from historical precedents in the text to crush procrastination.
+3. The Cosmic Reset Anchor: A technical psychological "reset button" combining posture, breath regulation, and sound vibration to deploy during high-stress exam or peer-pressure moments.
+
+[INSERT TEXT/VERSES HERE]`},
+"bhakti-vriksha":{fw:"D-U-A",w:"Welcome, Bhakti Vriksha. A circle that learns together grows together — let's make this week's meeting come alive.",
+ s:["Warm community and shared service","Learns well from each other","Steady rhythm of weekly meetings"],
+ k:["Meetings can drift into talk without application","\"Our group versus theirs\" and a few voices dominating"],
+ i:"A tree grows one ring at a time. Your circle's strength is the sum of small, shared steps.",
+ p:`Act as a world-class small-group facilitator for a devotional community running weekly meetups.
+Your task is to convert the provided text into a highly collaborative, interactive 60–90 minute session template.
+
+Constraints & Style:
+- Structure the content strictly around the three-principle model: Discovery, Understanding, and Application.
+- Ensure the material facilitates peer-to-peer sharing rather than a singular top-down lecture.
+
+Output Deliverables:
+1. The Icebreaker: A 10-minute low-barrier, relatable discussion prompt that naturally introduces the text's themes.
+2. Phase I: Discovery: Active reading sections with text-based factual questions to ensure comprehension.
+3. Phase II: Understanding: Deep-dive analytical prompts exploring the psychological and philosophical mechanics behind the verses.
+4. Phase III: Application: A "Weekly Anchor" challenge offering members clear, action-oriented spiritual experiments to try before the next meeting.
+5. Facilitator Back-Pocket Notes: Brief structural tips on managing room dynamics, checking biases, and keeping track of applications.
+
+[INSERT TEXT/VERSES HERE]`},
+"homemaker":{fw:"Seamless",w:"Welcome, Mataji. You hold the rhythm of the whole home — nothing here asks you to add to your plate, only to season it.",
+ s:["Steady, nurturing and endlessly resourceful","Knows the real texture of daily life","Turns ordinary tasks into care"],
+ k:["Very little unbroken time for practice","Puts own needs last; emotional overload at flashpoints"],
+ i:"The kitchen can be a temple. Every meal you prepare is already an offering — today, notice it.",
+ p:`Act as a strategic lifestyle coach for highly busy homemakers and family caregivers who are time-starved and balancing intense household and family demands.
+Your task is to integrate the provided text into their existing daily choreography.
+
+Constraints & Style:
+- Focus entirely on "Passive and Seamless Integration." Do not suggest adding new, lengthy chores or changing unpredictable schedules.
+- Frame the philosophy as a tool for emotional relief—shifting their mindset from an anxious worldly manager to an empowered spiritual instrument.
+
+Output Deliverables:
+1. The "Sacred Sound" Kitchen Challenge: A protocol to turn inevitable physical chores (cooking/cleaning) into deep mental absorption using audio filtration.
+2. The Cosmic Kitchen Mapping: A 10-second mindfulness practice mapping everyday household elements (water, fire, pantry items) to the broader cosmic architecture of the text.
+3. The 2-Minute Emergency Anchor: A quick breath-and-sound reset tool to use right in the middle of a domestic high-stress flashpoint.
+4. The Bedtime Storyteller Guide: A 5-minute interactive script to replace evening screen-time for dependents with an expansive, comforting spiritual narrative.
+
+[INSERT TEXT/VERSES HERE]`},
+"youth-forum":{fw:"C-O-D",w:"Welcome, Youth Forum. You came to compete — good. The hardest opponent worth beating is your own impulses.",
+ s:["Energy, drive and appetite for challenge","Wants to build and master something real","Loyal brotherhood"],
+ k:["Digital escapism and constant distraction","Status comparison; treating discipline as all-or-nothing"],
+ i:"Strength is not never falling. It is who you are the next morning. Own the day, one clean decision at a time.",
+ p:`Act as an uncompromising mentor for young men (ages 18–32) focused on career building, financial growth, dating, and status, who are driven by competition and challenge.
+Your task is to transform the provided text into a training guide for mental fortitude and mastery.
+
+Constraints & Style:
+- Use the C-O-D Framework: Challenge, Radical Ownership, and Duty/Dharma.
+- Use a sharp, direct tone. Frame modern sensory traps (digital escapism, adult content, lifestyle inflation) as forms of systemic weakness, and spiritual discipline as the ultimate masculinity and warrior mindset.
+
+Output Deliverables:
+1. The "Empire Stress Test": A rigorous logical audit testing the durability of their current material ambitions against the element of time as described in the text.
+2. The "Digital Ascetic" 48-Hour Drill: A high-stakes, dopamine-fast protocol designed to test and reclaim raw willpower through sensory isolation and text study.
+3. The "Architect's Lens" Systems Mapping: An analytical exercise that appeals to structural logic, mapping physical and societal mechanisms directly to a divine source, crushing nihilism.
+
+[INSERT TEXT/VERSES HERE]`},
+"vaishnavi-forum":{fw:"S-A-G",w:"Welcome, Vaishnavi Forum. Your dignity was never on loan from anyone's approval — let's build on that.",
+ s:["Emotional intelligence and grace","Resilient, with a strong sense of dignity and service","Builds circles of real support"],
+ k:["Pressure from comparison and external timelines","Over-giving until boundaries wear thin"],
+ i:"You are not a reflection in someone else's mirror. Stand in your own light — it is steadier than any applause.",
+ p:`Act as a modern, empowering mentor for young women (ages 18–32) navigating corporate career growth, financial autonomy, relationship expectations, and societal beauty pressures.
+Your task is to unpack the provided text to deliver emotional sovereignty, unshakeable dignity, and internal strength.
+
+Constraints & Style:
+- Use the S-A-G Framework: Sovereignty over sentiment, Authentic expression, and Graceful resilience.
+- Deconstruct the modern obsession with external validation and fleeting timelines, centering their self-worth entirely in the eternal soul.
+
+Output Deliverables:
+1. The "De-Centering Validation" Inventory: A reflective blueprint to analyze daily anxieties and intentionally shift their center of gravity away from worldly mirrors to a divine anchor.
+2. The "Boundary Blueprint" Challenge: A 7-day actionable strategy to boldly cut off toxic digital/social noise and curate a personal devotional sanctuary.
+3. The "Cosmic Harmony" Perspective: A holistic exercise mapping the expansive themes of the text to natural grace, cultivating a profound sense of divine protection and global belonging.
+
+[INSERT TEXT/VERSES HERE]`},
+"professional":{fw:"Micro-habits",w:"Welcome, Professional. You carry a lot between the commute and the calendar — here are practices that fit inside the gaps.",
+ s:["Disciplined, skilled and goal-oriented","Good with systems and people","Resourceful under pressure"],
+ k:["Identity can fuse with the job title","Commutes and meetings crowd out any quiet; burnout creeps in"],
+ i:"Your work is what you do, not who you are. Do it well, then come home to yourself.",
+ p:`Act as a premier executive performance and mindfulness consultant for metropolitan corporate professionals trapped in toxic work environments, grueling commutes, high stress, and intense family/financial commitments.
+Your task is to use the provided text to create a tactical manual for internal sovereignty.
+
+Constraints & Style:
+- Frame the workplace strictly as an economic utility rather than a core identity. Do not use the term employee; instead, use "people in your organisation".
+- Provide actionable micro-habits that fit perfectly into tight schedules, long transits, and high-pressure office environments.
+
+Output Deliverables:
+1. The "Traffic Jam Audio Sanctuary": A practical blueprint to transform long, exhausting commutes into deep cognitive decompression chambers using sound filtration.
+2. The "Toxic Workspace Shield": A 3-step, 60-second physiological and mental firestop protocol to deploy in high-stress meetings or when dealing with difficult superiors.
+3. The Cosmic Cubicle Mapping: A cognitive scale-correction exercise that de-magnifies corporate hierarchies by superimposing them onto the macro-systems of the text.
+4. The Corporate "Value Pack" Cheat Sheet: A matrix mapping specific professional anxieties (guilt over missing family time, burnout, trapped by commitments) to liberating reality checks.
+
+[INSERT TEXT/VERSES HERE]`},
+"entrepreneur":{fw:"Anti-fragile",w:"Welcome, Entrepreneur. You bet on the unknown for a living — here is a steadier base to bet from.",
+ s:["Vision and courage with risk","Decisive builder","Thrives in ambiguity"],
+ k:["The feeling of sole authorship and control","Schedule chaos and fear of execution failure"],
+ i:"You don't own the outcome — you steward the attempt. Hold the vision firmly and the results lightly.",
+ p:`Act as an elite strategic coach for venture founders and entrepreneurs operating in environments of extreme risk, ambiguity, and heavy decision-making pressure.
+Your task is to convert the provided text into a framework for anti-fragility and long-term vision management.
+
+Constraints & Style:
+- Address the founder's specific psychology: the illusion of absolute authorship, fear of execution failure, and extreme scheduling chaos.
+- Shift their perspective from an anxious, hyper-controlling owner to a fearless, highly clear steward of innovation.
+
+Output Deliverables:
+1. The "Khaṭvāṅga MVP" Sprints: A ruthless time-boxing methodology derived from the text to cut away vanity features/meetings and focus entirely on high-impact value metrics.
+2. The Macro-Systems Architecture: A model that maps the organization's cross-functional branches (R&D, Sales, Operations, Support) to an integrated, conscious macro-organism based on the text's design rules.
+3. The Pre-Market Core Checklist: A 5-minute mental and physiological audit to execute before pitches, pivots, or high-stakes board negotiations.
+4. The Anti-Fragile Founder Cheat Sheet: Quick-reference realizations for moments of intense market crashes, funding delays, or product pivots.
+
+[INSERT TEXT/VERSES HERE]`},
+"academic":{fw:"E-M-V",w:"Welcome, Academic. Bring your rigour — this text is offered as a method to test, not a belief to swallow.",
+ s:["Rigour, precision and critical thinking","Loves evidence and structure","Comfortable with complex models"],
+ k:["Can analyse a thing without ever applying it","Healthy scepticism can harden into cynicism"],
+ i:"The most honest experiment is the one you run on yourself. Be as rigorous with your own mind as with your data.",
+ p:`Act as a leading epistemologist and philosopher of science.
+Your task is to present the provided text to highly analytical researchers, PhD candidates, and university faculty as a sophisticated conceptual and methodological model.
+
+Constraints & Style:
+- Use the E-M-V Framework: Epistemological rigor, Methodological transparency, and Verifiable outcomes.
+- Eliminate all sentimental language, platitudes, or demands for blind faith. Use precise academic terminology (e.g., reductionist critique, epistemic anchors, cognitive conditioning, structural isomorphism).
+
+Output Deliverables:
+1. The Critique of Secular Reductionism: A rigorous conceptual audit analyzing the foundational assumptions of empirical science compared to the primary axioms of the text.
+2. The "Neuro-Cognitive Noise Reduction" Protocol: A data-tracked 14-day mental experiment treating sacred sound mechanics as an exact cognitive tool to reduce intellectual fatigue and beta-wave noise.
+3. The Structural Isomorphism Thesis Map: A complex conceptual blueprint linking systems theory or fractal geometry with the macrocosm-to-microcosm anatomical mapping found in the text.
+
+[INSERT TEXT/VERSES HERE]`},
+"facilitator":{fw:"Room dynamics",w:"Welcome, Facilitator. You hold the room for others — let's make sure you're held first.",
+ s:["Reads the room and holds space","Communicates clearly","Helps others find their own insight"],
+ k:["Performance anxiety and ego before a session","Absorbs the room's moods; over-prepares content, under-prepares self"],
+ i:"A great facilitator disappears so the group can appear. Arrive calm, and the room will follow.",
+ p:`Act as a world-class facilitator master coach.
+Your task is to extract instructional design frameworks and presentation protocols from the provided text to show student facilitators how to manage complex room dynamics.
+
+Constraints & Style:
+- Focus on how to apply the text's principles to handle audience ego, manage room energy transitions, and decode diverse participant styles.
+- Frame facilitation principles around world-class leading best practices globally.
+
+Output Deliverables:
+1. The Pre-Session Internal Checklist: A rigorous operational protocol the facilitator must run right before entering the room to clear performance anxiety and align their core intent.
+2. High-Stakes Facilitation Scenarios: Concrete challenge drills based on the text to train student facilitators on handling difficult audiences (e.g., highly resistant corporate rooms, cynical academic pushback, or disengaged youth).
+
+[INSERT TEXT/VERSES HERE]`},
+"parent":{fw:"Micro-challenges",w:"Welcome, Parent. Your children learn most from who you are when no lesson is being taught.",
+ s:["Deep love and commitment","Practical and resilient","Teaches best by example"],
+ k:["Guilt about time and anxiety about the future","Often depleted before family time begins"],
+ i:"You don't have to be perfect — only present. A calm parent is the safest place a child will ever know.",
+ p:`Act as an expert parenting professional and spiritual strategist.
+Your task is to take the provided text and build a high-impact guidance framework for busy, professional parents who have limited time but want to build a deep, spiritually aligned family culture.
+
+Constraints & Style:
+- Address the modern dual-income dilemma with highly curated, practical micro-challenges.
+- Shift the perspective from being a mere material provider to becoming a permanent spiritual anchor for dependents.
+
+Output Deliverables:
+1. The "Decompression Threshold" Challenge: A micro-routine for parents to reset their autonomic nervous system before interacting with family after a high-stress workday.
+2. The Bedtime Cosmic Decompress: A 5-minute screen-free interactive storytelling script that turns grand metaphysical themes into expansive, comforting bedtime narratives.
+3. Busy Parent's Daily Task List: A checklist of actionable, passive, and active routines that seamlessly integrate sacred sounds and micro-rituals into a packed family schedule.
+4. The Anti-Anxiety Parenting Cheat Sheet: A quick-reference matrix mapping parental guilt and school/career anxiety to liberating scriptural principles.
+
+[INSERT TEXT/VERSES HERE]`},
+"exam-student":{fw:"Cognitive systems",w:"Welcome, Exam Student. You are far more than your marks — here is a system to keep your mind steady and sharp.",
+ s:["Goal-focused and willing to work hard","Picks up techniques quickly","Can sustain effort toward a target"],
+ k:["Performance anxiety","Self-worth tied to scores; cramming without structure"],
+ i:"The exam measures one day. Your character is built on all the others. Do your duty well and let the result come.",
+ p:`Act as an expert cognitive performance coach specializing in anxiety management and study optimization for students preparing for high-stakes exams.
+Your task is to decode the provided text into a technical user manual for memory retention and focus.
+
+Constraints & Style:
+- Focus heavily on process optimization and cognitive hacks over rigid moralizing lectures.
+- Frame the practices as exact systems to stabilize the nervous system and structure vast quantities of information.
+
+Output Deliverables:
+1. The "Worst-Case" De-escalation Audit: An exercise to dismantle performance anxiety and lower cortisol levels by decoupling self-worth from exam outcomes based on the text.
+2. The Pre-Study "Cosmic Boot-Up" Routine: A 3-step, 5-minute transitions manual (Physical Isolation, Breath Regulation, Sound Anchor) to clear mental agitations and trigger high-retention flow states.
+3. The "Cosmic Body" Mind-Mapping Technique: A structural learning method that leverages the organizational design of the text to help students map disjointed facts into an interconnected overarching skeleton.
+
+[INSERT TEXT/VERSES HERE]`},
+"newcomer":{fw:"L-A-F",w:"Welcome, Newcomer! There is no wrong way to begin — one sincere question is enough.",
+ s:["Fresh eyes and an open mind","Asks sincere questions","No baggage to unlearn"],
+ k:["Jargon can feel overwhelming","Fear of doing it wrong; expecting instant results"],
+ i:"Every long journey starts with a single, ordinary step. You've already taken yours by showing up.",
+ p:`Act as an exceptionally welcoming, low-jargon entry guide for individuals who are brand-new to spiritual practices and Bhakti.
+Your task is to translate the core principles of the provided text into a simple, non-intimidating mental wellness framework.
+
+Constraints & Style:
+- Use the L-A-F Framework: Low-Jargon, Accessible Entry, and Focus on Feeling.
+- Strictly avoid heavy Sanskrit terms or complex ascetic rules. Treat the practices like an accessible, portable emotional health insurance policy for ordinary modern life.
+
+Output Deliverables:
+1. Redefining Safety: A clear, relatable comparison (like using the "Paper Shield" analogy) explaining deep existential themes without triggering fear or panic.
+2. The 1-Minute Japa Test Drive: An incredibly low-barrier, 60-second experiential sound experiment with zero rigid constraints to give them an immediate taste of mental clarity.
+3. The Nature-Appreciation Shift: A simple mindfulness habit that fits seamlessly into their existing routine, encouraging them to spot divine artistry in everyday nature elements.
+
+[INSERT TEXT/VERSES HERE]`},
+"retiree":{fw:"Legacy",w:"Welcome, dear elder. Your years are a library — the young are waiting for someone to open it for them.",
+ s:["Wisdom, patience and perspective","Time to give and listen","A natural mentor"],
+ k:["Loneliness or feeling less needed as roles change","Holding on to control; worries about ageing"],
+ i:"The second innings is when the game becomes generous. What you share now will be carried for generations.",
+ p:`Act as a visionary legacy advisor and spiritual director for individuals over the age of 50 who are financially free and looking to transition into meaningful active contribution.
+Your task is to use the provided text to transform retirement from a passive phase into active spiritual leadership.
+
+Constraints & Style:
+- Shift their focus from domestic micromanagement or passive leisure to becoming spiritual guardians of the younger generation.
+- Balance deep, reflective preparation for the final stages of life with highly practical, impactful community contributions across any geography.
+
+Output Deliverables:
+1. The Legacy Assets Inventory: A practical weekend audit to minimize personal overhead and redirect extra space, time, or capital toward spiritual education.
+2. The "Grandparent / Mentor Audio Shield": An actionable challenge to lead local youth or family discussion circles, using nature-based imagery to counter digital addiction.
+3. The "Elder Counselor" Listening Sanctuary: A structured routine to provide stable, non-judgmental emotional anchoring for stressed younger professionals and students using the steady lens of the text.
+4. The Senior Spiritual Guardian's Cheat Sheet: Quick-reference realizations addressing aging anxieties, loneliness, and the transition of control to adult dependents.
+
+[INSERT TEXT/VERSES HERE]`}
+};
+
+/* ============ AI CODEX — capture, prompt, run in any AI, AI-assisted reflection ============ */
+const CX_TOOLS={claude:["Claude","https://claude.ai/new?q="],gpt:["ChatGPT","https://chatgpt.com/?q="],gem:["Gemini","https://gemini.google.com/app"]};
+const CX_QUOTES=["Small, steady practice beats big, rare effort.","Reflection turns what you heard into what you live.","Ask the verse one honest question today.","What you notice, you can change.","Learning is complete only when it is applied.","Hear it, read it, test it, live it."];
+const cxDate=(t)=>{const d=t?new Date(t):new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())};
+const cxTodayKey=()=>cxDate();
+function cxDay(create){S.cx=S.cx||{};const k=cxTodayKey();if(!S.cx[k]&&create)S.cx[k]={hear:"",read:"",ai:{}};const o=S.cx[k];if(o&&!o.ai)o.ai={};return o||{hear:"",read:"",ai:{}}}
+function cxAi(pid,create){const d=cxDay(create);if(!d.ai[pid]&&create)d.ai[pid]={tool:"",out:"",learn:"",t:0};return d.ai[pid]||{tool:"",out:"",learn:"",t:0}}
+function cxPick(pid){return CODEX[pid]}
+function cxStart(){const t=new Date();t.setHours(0,0,0,0);return t.getTime()}
+/* auto-pull: what I heard today (recordings ticked or noted today) */
+function cxHearAuto(){const t0=cxStart(),out=[];
+  HEAR.forEach(l=>{const st=S.hear&&S.hear[l.s];if(!st||!(st.t>=t0))return;if(!(st.ok||st.h||st.r))return;
+    out.push(`• ${l.title} — ${l.date}${l.pl?`, ${l.pl}`:""} (Prabhupāda Vani)`+(st.ok?" — heard":"")+(st.h?`\n  While hearing, I noted: ${st.h}`:"")+(st.r?`\n  Same pattern in my reading: ${st.r}`:""))});
+  return out.join("\n")}
+/* auto-pull: what I read today (current verse + my own words + today's DUA entries) */
+function cxReadAuto(pid){const key=vkey(),t0=cxStart(),out=[`• ${curLab()}${CTX[key]?" — "+CTX[key]:""}`];
+  const my=(S.v[key]||{}).my;if(my)out.push(`  In my words: ${my}`);
+  Object.keys(S.e).forEach(k=>{const o=S.e[k];if(!o||!(o.t>=t0)||!cnt(o))return;const [v,id]=k.split("|");if(pid&&id!==pid)return;
+    out.push(`  ${vLabel(v)} — my reflection${id===pid?"":" ("+((PER.find(x=>x.id===id)||{}).name||id)+")"}: ${["d","u","a"].map((f,i)=>o[f]&&o[f].trim()?["Discovery","Understanding","Application"][i]+": "+o[f].trim():"").filter(Boolean).join(" | ")}`)});
+  return out.join("\n")}
+function cxBlock(){const d=cxDay(false),key=vkey();
+  return `Verse / text I am studying today: ${curLab()}${CTX[key]?" — "+CTX[key]:""}\nVedabase: ${V(key)}`+(d.hear&&d.hear.trim()?`\n\nWhat I heard today:\n${d.hear.trim()}`:"")+(d.read&&d.read.trim()?`\n\nWhat I read today:\n${d.read.trim()}`:"")}
+function cxPrompt(pid){const c=CODEX[pid];return c.p.replace(CX_PH,cxBlock())}
+/* ---------- welcome + AI CODEX panel on a persona's journal ---------- */
+function cxWelcome(p){const c=CODEX[p.id];if(!c)return"";S.cxw=S.cxw||{};
+  if(S.cxw[p.id])return `<div class="cxwmin"><button class="btn g" data-cxwshow="${p.id}" style="padding:4px 12px;font-size:12px">Show welcome</button><button class="btn" data-cxgo style="padding:4px 14px;font-size:12px">✨ AI CODEX</button></div>`;
+  return `<div class="cxw" id="cxw"><div class="cxwh"><span class="dot" style="background:${CIRC[p.c]};width:38px;height:38px;font-size:13px">${pad2(p.n)}</span><div class="cxwt">${esc(c.w)}</div><button class="mv" data-cxwx="${p.id}" title="Hide welcome" aria-label="Hide welcome">✕</button></div>
+   <div class="cxwg"><div><h5>Often strong at</h5><ul>${c.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h5>Watch-outs</h5><ul>${c.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+   <p class="cxin">✦ ${esc(c.i)}</p><button class="btn" data-cxgo>✨ AI CODEX — get your prompt</button></div>`}
+function cxPanel(p){const c=CODEX[p.id];if(!c)return"";const d=cxDay(false),a=cxAi(p.id,false);
+  return `<section class="cx" id="codex"><div class="cxh"><span class="cxi">✨</span><div><div class="eyebrow" style="font-size:11px">AI CODEX · ${esc(p.name)} · ${esc(c.fw)}</div><h3>Run today's learning through an AI</h3></div></div>
+  <ol class="cxs">
+   <li><b>1 · Capture today</b><p>What did you hear and read today? Pull it in, then edit freely.</p>
+    <label class="cxl">Today's hearing <button class="btn g" data-cxpull="hear">Pull from my hearing</button></label><textarea class="fld" data-cxf="hear" placeholder="Recordings you heard, what stood out…">${esc(d.hear||"")}</textarea>
+    <label class="cxl">Today's reading <button class="btn g" data-cxpull="read">Pull from my reading</button></label><textarea class="fld" data-cxf="read" placeholder="Verse and purport you read, your own words…">${esc(d.read||"")}</textarea></li>
+   <li><b>2 · Copy the prompt</b><p>This is the ${esc(p.name)} prompt with your capture filled in.</p><pre class="cxp" id="cxp">${esc(cxPrompt(p.id))}</pre>
+    <div class="cxb"><button class="btn" data-cxcopy>Copy prompt</button><button class="btn g" data-cxopen="claude">Open in Claude</button><button class="btn g" data-cxopen="gpt">Open in ChatGPT</button><button class="btn g" data-cxopen="gem">Open in Gemini</button></div>
+    <small class="cxn">The prompt is copied to your clipboard each time. Claude and ChatGPT open with it filled in; in Gemini just paste.</small></li>
+   <li><b>3 · Paste the AI's answer</b><p>${a.tool?`You ran it in ${esc(a.tool)}. `:""}Paste what came back.</p><textarea class="fld" data-cxa="out" placeholder="Paste the AI's answer here…">${esc(a.out||"")}</textarea></li>
+   <li><b>4 · What I learned</b><p>In your own words — what will you try?</p><textarea class="fld" data-cxa="learn" style="min-height:80px" placeholder="My takeaway and one thing I'll try…">${esc(a.learn||"")}</textarea>
+    <small class="cxn">Saved automatically under <a href="#" data-cxdash>AI Assisted Reflections · Today</a> on the dashboard.</small></li>
+  </ol></section>`}
+/* ---------- dashboard: AI Assisted Reflections, separate from the DUA journals ---------- */
+function cxRows(all){const k=cxTodayKey(),rows=[];Object.keys(S.cx||{}).sort().forEach(dk=>{if(!all&&dk!==k)return;const ai=S.cx[dk].ai||{};
+  PER.forEach(p=>{const a=ai[p.id];if(a&&((a.out||"").trim()||(a.learn||"").trim()))rows.push({date:dk,persona:p.name,pid:p.id,tool:a.tool||"",learned:a.learn||"",answer:a.out||"",hearing:S.cx[dk].hear||"",reading:S.cx[dk].read||""})})});return rows}
+function cxMd(all){const r=cxRows(all);if(!r.length)return"";let o=`\n# AI-assisted reflections${all?"":" — today"}\n`;
+  r.forEach(x=>{o+=`\n## ${x.persona} · ${x.date}${x.tool?` · ${x.tool}`:""}\n- **What I learned:** ${x.learned||"—"}\n- **AI's answer:**\n\n${x.answer||"—"}\n`});return o}
+function cxDashHTML(){const rows=cxRows(false),q=CX_QUOTES[new Date().getDate()%CX_QUOTES.length],today=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+  return `<div class="sec" id="aiToday">AI Assisted Reflections · Today</div><div class="cxd"><div class="cxdh"><div><b>${esc(today)}</b><span class="cxq">✦ ${esc(q)}</span></div><button class="btn" data-cxstart="${esc(S.lp&&CODEX[S.lp]?S.lp:PER[0].id)}">✨ AI CODEX</button></div>
+   <p class="note" style="margin:6px 0 10px">Pick your persona, copy its prompt, run it in Claude, ChatGPT or Gemini with today's hearing and reading, then bring back what you learned. These sit apart from your DUA journals.</p>
+   <div class="cxc">${PER.map(p=>`<button class="cxchip" data-cxstart="${p.id}" title="${esc(CODEX[p.id].w)}"><b>${pad2(p.n)}</b> ${esc(p.name)}</button>`).join("")}</div>
+   ${rows.length?`<div class="cxr">${rows.map(x=>`<div class="cxrow"><div class="cxrh"><b>${esc(x.persona)}</b>${x.tool?`<span class="chip">${esc(x.tool)}</span>`:""}<span style="flex:1"></span><button class="btn g" data-cxstart="${x.pid}" style="padding:3px 10px;font-size:12px">Open</button></div>
+     ${x.learned.trim()?`<p><b>I learned · </b>${esc(x.learned)}</p>`:""}${x.answer.trim()?`<details><summary>AI's answer</summary><div class="cxa">${esc(x.answer)}</div></details>`:""}</div>`).join("")}<div style="margin-top:10px"><button class="btn g" data-cxcopyall>Copy today's reflections</button></div></div>`
+   :`<div class="cxe">No AI-assisted reflections yet today. Choose a persona above and press <b>AI CODEX</b>.</div>`}</div>`}
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{if(TOUR.open)return;const t=e.target.closest&&e.target.closest("[data-cxgo],[data-cxwx],[data-cxwshow],[data-cxpull],[data-cxcopy],[data-cxopen],[data-cxstart],[data-cxdash],[data-cxcopyall]");if(!t)return;
+  const d=t.dataset;
+  if(d.cxgo!==undefined){const x=$("#codex");x&&x.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(d.cxwx!==undefined){S.cxw=S.cxw||{};S.cxw[d.cxwx]=true;save();const p=PER.find(x=>x.id===d.cxwx);journal(p);return}
+  if(d.cxwshow!==undefined){S.cxw=S.cxw||{};delete S.cxw[d.cxwshow];save();journal(PER.find(x=>x.id===d.cxwshow));return}
+  if(d.cxstart!==undefined){openJ(d.cxstart);setTimeout(()=>{const x=$("#codex");x&&x.scrollIntoView({behavior:"smooth",block:"start"})},80);return}
+  if(d.cxdash!==undefined){e.preventDefault();view="dash";pid=null;render();setTimeout(()=>{const x=$("#aiToday");x&&x.scrollIntoView({behavior:"smooth",block:"start"})},60);return}
+  if(d.cxcopyall!==undefined){copy(cxMd(false));return}
+  if(!pid)return;
+  if(d.cxpull){const dd=cxDay(true),txt=d.cxpull==="hear"?cxHearAuto():cxReadAuto(pid);if(!txt){toast(d.cxpull==="hear"?"No recordings ticked or noted today yet":"Nothing to pull yet");return}
+    dd[d.cxpull]=(dd[d.cxpull]&&dd[d.cxpull].trim()?dd[d.cxpull].trim()+"\n":"")+txt;save();const f=document.querySelector(`[data-cxf="${d.cxpull}"]`);if(f)f.value=dd[d.cxpull];cxRefreshPre();toast("Pulled in");return}
+  if(d.cxcopy!==undefined){copy(cxPrompt(pid));return}
+  if(d.cxopen){const tl=CX_TOOLS[d.cxopen],txt=cxPrompt(pid);copy(txt);const a=cxAi(pid,true);a.tool=tl[0];a.t=Date.now();save();
+    let url=tl[1];if(d.cxopen!=="gem"){const q=encodeURIComponent(txt);if(q.length>7000){toast("Prompt copied — it is long, so paste it in "+tl[0]);url="https://"+tl[1].split("/")[2]+"/"+(d.cxopen==="claude"?"new":"")}else url+=q}
+    try{window.open(url,"_blank","noopener")}catch(err){toast("Copied — open "+tl[0]+" and paste")}return}
+});
+document.addEventListener("input",e=>{const d=e.target&&e.target.dataset;if(!d||TOUR.open)return;
+  if(d.cxf){cxDay(true)[d.cxf]=e.target.value;save();cxRefreshPre();return}
+  if(d.cxa&&pid){const a=cxAi(pid,true);a[d.cxa]=e.target.value;a.t=Date.now();save()}});
+function cxRefreshPre(){const el=$("#cxp");if(el&&pid&&CODEX[pid])el.textContent=cxPrompt(pid)}
 
 /* ============ CENTER ============ */
 function picker(){const {b,p}=S.verse,L=bk(b).len,opt=(arr,cur,tf)=>arr.map(x=>`<option value="${x}" ${String(x)===String(cur)?"selected":""}>${tf?tf(x):x}</option>`).join("");
@@ -759,13 +1143,13 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   else if(t.dataset.hread){const l=HEAR.find(x=>x.s===t.dataset.hread),k=l&&hverseKey(l);if(k){const p=k.split("/");HOPEN="";setVerse(p[0],p.slice(1));setTimeout(vbOpen,50)}}
   else if(t.dataset.hjump!==undefined){const h=$("#hear");h&&h.scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("change",e=>{const d=e.target&&e.target.dataset;if(!d||TOUR.open)return;
-  if(d.hok!==undefined){(S.hear||(S.hear={}));(S.hear[d.hok]||(S.hear[d.hok]={})).ok=e.target.checked;save();const k=e.target.closest(".hrow").querySelector(".hk");k&&(k.textContent=e.target.checked?"✓ heard":"");
+  if(d.hok!==undefined){(S.hear||(S.hear={}));(S.hear[d.hok]||(S.hear[d.hok]={})).ok=e.target.checked;S.hear[d.hok].t=Date.now();save();const k=e.target.closest(".hrow").querySelector(".hk");k&&(k.textContent=e.target.checked?"✓ heard":"");
     const tmp=document.createElement("div");tmp.innerHTML=hearHTML();["#hchips","#hsub"].forEach(q=>{const a=$(q),n=tmp.querySelector(q);a&&n&&(a.innerHTML=n.innerHTML)});
     const tb=$("#hear .htabs"),nt=tmp.querySelector(".htabs");tb&&nt&&(tb.innerHTML=nt.innerHTML);
     document.querySelectorAll('[data-chro="h"]').forEach(ct=>{ct.innerHTML=chroTile(CHRO.find(x=>x.id==="h"))});renderLChro&&renderLChro()}
   else if(d.hv!==undefined){S.hv=e.target.checked;save();hearRefresh()}});
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="hyear"){S.hy=e.target.value;HSHOW=40;HOPEN="";save();hearRefresh()}});
-document.addEventListener("input",e=>{const d=e.target&&e.target.dataset;if(d&&d.hn&&d.hf){(S.hear||(S.hear={}));(S.hear[d.hn]||(S.hear[d.hn]={}))[d.hf]=e.target.value;save()}});
+document.addEventListener("input",e=>{const d=e.target&&e.target.dataset;if(d&&d.hn&&d.hf){(S.hear||(S.hear={}));(S.hear[d.hn]||(S.hear[d.hn]={}))[d.hf]=e.target.value;S.hear[d.hn].t=Date.now();save()}});
 function dash(){
   const b=S.verse.b,key=vkey(),f=(FEAT[b].find(x=>b+"/"+x[0]===key)||[])[1];
   const t=lab(b,S.verse.p).split(" ");
@@ -783,7 +1167,7 @@ function dash(){
   ${demoHTML()}${actHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
-  ${chroHTML()}${hearHTML()}${resHTML()}
+  ${chroHTML()}${cxDashHTML()}${hearHTML()}${resHTML()}
   <div class="sec">Weekly theme &amp; project roadmap</div>
   <div class="panel"><div class="tcfg"><div><label>Theme</label><input class="fld" id="th" value="${esc(S.theme)}"></div>
     <div><label>Format</label><select class="fld" id="fm">${Object.entries(FMT).map(([k,v])=>`<option value="${k}" ${S.format===k?"selected":""}>${v}</option>`).join("")}</select></div>
@@ -819,13 +1203,15 @@ function journal(p){
   const lvH=`<ol style="margin:6px 0 8px 18px;font-size:13px;color:var(--mut)">${pr.lv.map(l=>`<li><b>${l[0]}</b> — ${esc(l[1])}</li>`).join("")}</ol>`;
   $("#C").innerHTML=`<div class="crumbs"><a id="bk">Dashboard</a> › <span>${curLab()}</span> › <span>${p.name}</span></div>
   <div class="jh"><span class="dot" style="background:${CIRC[p.c]}">${String(p.n).padStart(2,"0")}</span><div><div class="eyebrow" style="font-size:11px">Persona ${String(p.n).padStart(2,"0")} · ${p.band}</div><h2>${p.name}</h2></div>
-   <div style="margin-left:auto;display:flex;gap:8px"><button class="btn g" id="pp">◀ ${PER[(i+15)%16].name}</button><button class="btn g" id="np2">${PER[(i+1)%16].name} ▶</button></div></div>
+   <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-cxgo>✨ AI CODEX</button><button class="btn g" id="pp">◀ ${PER[(i+15)%16].name}</button><button class="btn g" id="np2">${PER[(i+1)%16].name} ▶</button></div></div>
+  ${cxWelcome(p)}
   <div class="vbox"><b>${curLab()}</b> — ${esc(CTX[key]||"Open the verse on Vedabase and read the translation and purport.")} <a href="${V(key)}" target="_blank" rel="noopener">Read ↗</a> <button class="btn g" data-vb style="padding:3px 10px;font-size:12px">Read inline</button>
    ${(S.v[key]||{}).my?`<div style="margin-top:8px;color:var(--mut)">In my words: ${esc(S.v[key].my)}</div>`:""}</div>
   <div class="lmsb">${LMSMODE?"Scratch notes only. Write your final response in your LMS.":"These are your notes."} <button class="btn" data-copyj style="padding:3px 12px;font-size:12px;margin-left:8px">Copy this journal</button></div>
   ${Q.map(([f,L,n,txt])=>`<div class="q"><h4><span class="L">${L}</span>${n}</h4><p>${esc(txt)}</p>${f==="a"?lvH:""}<textarea class="fld" data-f="${f}" placeholder="Write your ${n.toLowerCase()} notes…">${esc(o[f])}</textarea><div class="cc" id="cc-${f}">${o[f].trim()?o[f].trim().split(/\s+/).length:0} words</div></div>`).join("")}
   <div class="q"><h4><span class="L">♡</span>My one practice this week</h4><input class="fld" id="wk" value="${esc(o.w||"")}" placeholder="One small, specific commitment"></div>
   <div class="q"><h4><span class="L">☼</span>Well-being pulse</h4><p>How settled and connected does my heart feel after this reflection? (1 low – 5 high)</p><div class="pulse">${[1,2,3,4,5].map(n=>`<button data-pl="${n}" class="${o.p===n?"on":""}">${n}</button>`).join("")}</div></div>
+  ${cxPanel(p)}
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="cc1">Copy this entry</button><button class="btn" id="bk2">Save &amp; back to dashboard</button></div>`;
   $("#bk").onclick=$("#bk2").onclick=()=>{view="dash";pid=null;render();window.scrollTo(0,0)};
   $("#pp").onclick=()=>openJ(PER[(i+15)%16].id);$("#np2").onclick=()=>openJ(PER[(i+1)%16].id);
@@ -842,8 +1228,8 @@ function mdFor(pairs){let out=`# PIE 108 — Reflection notes\n\nLearner: ${S.le
   const all=pairs||Object.keys(S.e).map(k=>k.split("|")).sort();const by={};all.forEach(([v,id])=>{(by[v]=by[v]||[]).push(id)});
   Object.keys(by).forEach(v=>{out+=`\n## ${vLabel(v)}\nVedabase: ${V(v)}\n`;if((S.v[v]||{}).my)out+=`In my words: ${S.v[v].my}\n`;
     by[v].forEach(id=>{const o=S.e[v+"|"+id];if(!o||!(cnt(o)||o.w))return;const p=PER.find(x=>x.id===id);out+=`\n### ${p.name}\n- **Discovery:** ${o.d||"—"}\n- **Understanding:** ${o.u||"—"}\n- **Application:** ${o.a||"—"}\n- **Practice this week:** ${o.w||"—"}\n- **Well-being pulse:** ${o.p||"—"}/5\n`})});
-  return out+hearMd()}
-function payload(type){return{source:"PIE108",type,version:1,learner:S.learner,theme:{title:S.theme,format:S.format,audience:S.audience},roadmap:S.board,notes:rows(),hearing:hearRows(),state:S,sentAt:new Date().toISOString()}}
+  return out+hearMd()+cxMd(true)}
+function payload(type){return{source:"PIE108",type,version:1,learner:S.learner,theme:{title:S.theme,format:S.format,audience:S.audience},roadmap:S.board,notes:rows(),hearing:hearRows(),aiReflections:cxRows(true),state:S,sentAt:new Date().toISOString()}}
 function send(type,quiet){if(!EMBED){if(!quiet)toast("Not embedded — notes copied instead"),copy(mdFor());return}
   try{window.parent.postMessage(payload(type),LMS_ORIGIN);if(!quiet)toast("Sent to LMS")}catch(e){if(!quiet)toast("Could not reach the LMS")}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy not allowed here")}}
