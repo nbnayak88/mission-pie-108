@@ -18,3 +18,5 @@ Live page: https://nbnayak88.github.io/mission-pie-108/ (enable Pages: Settings 
 Embed in an LMS: `<iframe src="https://nbnayak88.github.io/mission-pie-108/?learner=NAME"></iframe>`
 
 Only verse numbers, links and original context lines are included; translations and purports stay on Vedabase.
+
+- Top of the dashboard: an animated example learner and an LMS-style activity card (scratch notes here, respond in the LMS; Copy activity sheet / Copy all notes). The 19-step guided tour is a highlighted first-time-user callout at the bottom.

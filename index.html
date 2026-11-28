@@ -236,6 +236,39 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 .tools{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}body.edit .tools{display:flex}
 @media(max-width:1100px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border:0;border-bottom:1px solid var(--bd)}.side.right{border-top:1px solid var(--bd)}main{padding:22px 18px 50px}.tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.top .logo small{display:none}}
 @media(max-width:640px){.grid,.board,.tcfg,.lms{grid-template-columns:1fr}.home{padding:10px 18px}}
+
+.demo,.act{margin:22px 0 0;border:1px solid var(--bd);border-radius:20px;background:var(--panel);box-shadow:var(--sh);padding:18px 20px}
+.demo .dh,.act .dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo .dh h3,.act .dh h3{margin:0;font-size:18px}
+.tagx{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pri)}
+.demo .dh .sp{margin-left:auto;display:flex;gap:8px}
+.dstage{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.dwin{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg,#fff)}
+.dwin>.bar2{display:flex;gap:6px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--mut)}
+.dwin>.bar2 i{width:9px;height:9px;border-radius:50%;background:var(--bd);display:inline-block}
+.dwin .bd2{padding:12px 14px;display:grid;gap:8px}
+.dchip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;width:max-content;transition:.3s}
+.dchip.hl,.dbtn.hl{outline:3px solid var(--pri);outline-offset:2px}
+.dbtn{display:inline-block;border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;width:max-content;transition:.3s}
+.dbtn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dbx{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-height:54px;font-size:13px;line-height:1.45;transition:.3s}
+.dbx.hl{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.dbx small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);font-weight:700;margin-bottom:2px}
+.dbx .tx{color:var(--ink)}.dbx .ph{color:var(--mut)}
+.dcur{position:absolute;width:22px;height:22px;pointer-events:none;transition:left .7s ease,top .7s ease;z-index:3;left:12px;top:12px}
+.dcur svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.dcap{margin-top:12px;font-size:15px;min-height:24px}
+.ddots{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ddots button{border:1px solid var(--bd);background:transparent;border-radius:999px;padding:3px 10px;font-size:11px;color:var(--mut);cursor:pointer}
+.ddots button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dsim{font-size:12px;color:var(--mut);margin-top:6px}
+.act ol{margin:12px 0 4px 20px;padding:0;display:grid;gap:6px}
+.act .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lmsb{margin-top:12px;border:1px solid var(--pri);border-left-width:6px;border-radius:12px;padding:10px 14px;font-size:14px;background:color-mix(in srgb,var(--pri) 8%,transparent)}
+.tourcall{margin:36px 0 8px;border:2px dashed var(--pri);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--pri) 7%,var(--panel));display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tourcall h3{margin:2px 0 4px;font-size:20px}.tourcall p{margin:0;color:var(--mut);max-width:620px}
+.tourcall .tagx{display:block}
+@media(max-width:820px){.dstage{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -458,7 +491,7 @@ function renderR(){
    return `<button class="it ${view==="journal"&&pid===p.id?"on":""}" data-p="${p.id}"><span class="dot" style="background:${CIRC[p.c]}">${String(p.n).padStart(2,"0")}</span><span>${p.name}<small>${p.band}</small></span><span class="dua"><i class="${o.d.trim()?"f":""}"></i><i class="${o.u.trim()?"f":""}"></i><i class="${o.a.trim()?"f":""}"></i></span></button>`}).join("");
   document.querySelectorAll("#R [data-p]").forEach(e=>e.onclick=()=>openJ(e.dataset.p));
 }
-function openJ(id){view="journal";pid=id;render();window.scrollTo(0,0)}
+function openJ(id){view="journal";pid=id;S.lp=id;save();DEMO.seq++;render();window.scrollTo(0,0)}
 
 /* ============ CENTER ============ */
 function picker(){const {b,p}=S.verse,L=bk(b).len,opt=(arr,cur,tf)=>arr.map(x=>`<option value="${x}" ${String(x)===String(cur)?"selected":""}>${tf?tf(x):x}</option>`).join("");
@@ -494,6 +527,70 @@ function stats(){
 function boardHTML(){return `<div class="board">${COLS.map((c,ci)=>{const cs=S.board.filter(k=>k.col===ci);return `<div class="col"><h5>${c}<span>${cs.length}</span></h5>${cs.map(k=>`<div class="k">${esc(k.t)}<div class="r"><span class="ph ${k.ph}">${{D:"Discover",U:"Understand",A:"Apply"}[k.ph]}</span>${ci>0?`<button class="mv" data-mv="${k.id}" data-d="-1">◀</button>`:""}${ci<2?`<button class="mv" data-mv="${k.id}" data-d="1">▶</button>`:""}<button class="mv rm" data-rm="${k.id}">✕</button></div></div>`).join("")}</div>`}).join("")}</div>
   <div class="addk"><input class="fld" id="nk" placeholder="Add an activity to the roadmap…"><select class="fld" id="np" style="width:150px"><option value="D">Discover</option><option value="U">Understand</option><option value="A" selected>Apply</option></select><button class="btn" id="ak">Add</button></div>`}
 
+
+const LMSMODE=EMBED||qs.get("mode")==="lms";
+const DEMO={i:0,t:null,playing:true,seq:0};
+const DSC=[["Asha opens today’s verse","read"],["She picks her persona","per"],["Discovery — she writes what she noticed","d"],["Understanding — she says it in her own words","u"],["Application — she commits to one practice","a"],["She copies her notes (Copy button)","copy"],["She pastes them into the LMS and submits there","lms"]];
+const demoText=()=>{const lb=curLab();return{d:`One line in ${lb} slowed me down. I first read it quickly, then noticed it describes exactly what I avoid when I am busy.`,u:`In my words: act sincerely without clinging to the result. It matters because most of my week is measured by results.`,a:`Before my first meeting each day I will pause for two minutes and offer the day’s work. Starting Monday 8:45; I will review on Friday.`}};
+function demoHTML(){
+  if(S.demoHide)return `<div class="demo" style="padding:12px 20px"><div class="dh"><span class="tagx">Example</span><b>See an example learner do this activity</b><span class="sp"><button class="btn" id="dmshow">▶ Watch the example</button></span></div></div>`;
+  const per=PER[0];
+  return `<div class="demo" id="demo"><div class="dh"><span class="tagx">Example · simulated learner</span><h3>Watch Asha do the activity</h3><span class="sp"><button class="btn g" id="dmplay" aria-pressed="true">⏸ Pause</button><button class="btn g" id="dmre">↻ Replay</button><button class="btn g" id="dmhide">Hide</button></span></div>
+  <div class="dstage" id="dstage"><div class="dwin"><div class="bar2"><i></i><i></i><i></i>&nbsp;PIE 108 · scratch notes · ${esc(curLab())}</div><div class="bd2">
+    <div><span class="dbtn" id="dmRead">Read inline</span></div>
+    <div><span class="dchip" id="dmPer"><b>${String(per.n).padStart(2,"0")}</b> ${esc(per.name)}</span></div>
+    ${["d","u","a"].map(f=>`<div class="dbx" id="dmF-${f}"><small>${{d:"Discovery",u:"Understanding",a:"Application"}[f]}</small><span class="tx"></span><span class="ph">…</span></div>`).join("")}
+    <div><span class="dbtn pri" id="dmCopy">Copy notes</span> <span class="dsim" id="dmMsg"></span></div></div></div>
+   <div class="dwin"><div class="bar2"><i></i><i></i><i></i>&nbsp;Your LMS · where you respond</div><div class="bd2"><div style="font-weight:700;font-size:14px">Activity: reflect on ${esc(curLab())}</div><div class="dbx" id="dmLms" style="min-height:150px"><small>Your response</small><span class="tx"></span><span class="ph">Paste your response here…</span></div><div><span class="dbtn pri" id="dmSub">Submit</span></div></div></div>
+   <div class="dcur" id="dcur"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l15 8-6.5 1.6L8.6 18z" fill="#111" stroke="#fff" stroke-width="1.4"/></svg></div></div>
+  <div class="dcap" id="dcap" aria-live="polite"></div><div class="ddots" id="ddots">${DSC.map((x,i)=>`<button data-di="${i}">${i+1}</button>`).join("")}</div>
+  <div class="dsim">Asha is a made-up example. Nothing she writes is saved, and nothing is sent anywhere.</div></div>`}
+function demoStop(){clearTimeout(DEMO.t);DEMO.seq++}
+function demoCur(sel){const st=$("#dstage"),el=sel&&$(sel),c=$("#dcur");if(!st||!el||!c)return;const a=st.getBoundingClientRect(),b=el.getBoundingClientRect();c.style.left=(b.left-a.left+Math.min(b.width-10,40))+"px";c.style.top=(b.top-a.top+b.height-6)+"px"}
+function demoPaint(i,full){const T=demoText();DEMO.i=i;
+  document.querySelectorAll("#ddots button").forEach(b=>b.classList.toggle("on",+b.dataset.di===i));
+  const cap=$("#dcap");if(cap)cap.textContent=(i+1)+" / "+DSC.length+" · "+DSC[i][0];
+  ["dmRead","dmPer","dmCopy","dmSub"].forEach(id=>{const e=$("#"+id);e&&e.classList.remove("hl")});
+  ["d","u","a"].forEach(f=>{const b=$("#dmF-"+f);if(!b)return;b.classList.remove("hl");const done=full||"dua".indexOf(f)+2<i||(i>=5);const cur=(DSC[i][1]===f);
+    if(done&&!cur){b.querySelector(".tx").textContent=T[f];b.querySelector(".ph").style.display="none"}else if(!cur){b.querySelector(".tx").textContent="";b.querySelector(".ph").style.display=""}});
+  const L=$("#dmLms");if(L&&i<6){L.querySelector(".tx").textContent="";L.querySelector(".ph").style.display=""}
+  const m=$("#dmMsg");if(m)m.textContent="";
+  const k=DSC[i][1];
+  if(k==="read"){$("#dmRead").classList.add("hl");demoCur("#dmRead")}
+  if(k==="per"){$("#dmPer").classList.add("hl");demoCur("#dmPer")}
+  if(k==="copy"){$("#dmCopy").classList.add("hl");demoCur("#dmCopy");if(m)m.textContent="✓ copied"}
+  if(k==="lms"){const t=["d","u","a"].map(f=>T[f]).join("\n");L.querySelector(".tx").style.whiteSpace="pre-wrap";L.querySelector(".tx").textContent=t;L.querySelector(".ph").style.display="none";$("#dmSub").classList.add("hl");demoCur("#dmSub")}
+  return k}
+function demoPlay(i){demoStop();const my=DEMO.seq;if(!$("#dstage"))return;
+  const k=demoPaint(i,false);if(!DEMO.playing)return;
+  const next=()=>{if(my!==DEMO.seq)return;DEMO.t=setTimeout(()=>{if(my===DEMO.seq)demoPlay((i+1)%DSC.length)},k==="lms"?3500:1600)};
+  if(["d","u","a"].includes(k)){const box=$("#dmF-"+k),tx=box.querySelector(".tx"),T=demoText()[k];box.classList.add("hl");box.querySelector(".ph").style.display="none";demoCur("#dmF-"+k);tx.textContent="";let n=0;
+    const tick=()=>{if(my!==DEMO.seq)return;n+=2;tx.textContent=T.slice(0,n);if(n<T.length)DEMO.t=setTimeout(tick,30);else next()};DEMO.t=setTimeout(tick,700)}
+  else next()}
+function demoStart(){demoStop();if(!$("#dstage"))return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){DEMO.playing=false;const pb=$("#dmplay");if(pb){pb.textContent="▶ Play";pb.setAttribute("aria-pressed","false")}demoPaint(6,true);return}
+  demoPlay(DEMO.i)}
+function actSheet(pid2){const p=PER.find(x=>x.id===pid2)||PER[0],pr=personaPrompts(p),o=getE(p.id),key=vkey();
+  return `# PIE 108 activity — ${curLab()}\nLearner: ${S.learner||"—"}\nPersona: ${p.name}\nVedabase: ${V(key)}\n\n## Discovery\n${pr.d}\n\n**My response:**\n${o.d||""}\n\n## Understanding\n${pr.u}\n\n**My response:**\n${o.u||""}\n\n## Application\n${pr.a}\n\n**My response:**\n${o.a||""}\n\n**My one practice this week:** ${o.w||""}\n`}
+function actHTML(){const pid2=S.lp||PER[0].id,p=PER.find(x=>x.id===pid2)||PER[0],c=cnt(getE(p.id));
+  return `<div class="act" id="act"><div class="dh"><span class="tagx">Your activity</span><h3>Reflect on ${esc(curLab())}, then respond in your LMS</h3></div>
+  ${LMSMODE?`<div class="lmsb"><b>You are in an LMS activity.</b> Write your final response in the LMS, not here. Use this dashboard to read the verse and make scratch notes, then press <b>Copy</b> and paste into the LMS response box.</div>`:`<div class="lmsb">Using this inside an LMS? Your final response is written there. Notes here are scratch notes you copy across.</div>`}
+  <ol><li><b>Read</b> the verse (inline or on Vedabase).</li><li><b>Choose one persona</b> that fits you right now: <select class="fld" id="actp" style="display:inline-block;width:auto;padding:4px 8px">${PER.map(x=>`<option value="${x.id}" ${x.id===pid2?"selected":""}>${String(x.n).padStart(2,"0")} ${esc(x.name)}</option>`).join("")}</select></li>
+  <li><b>Jot</b> Discovery, Understanding and Application notes (<span class="chip ${c===3?"ok":c?"wip":""}">${c}/3 written</span>).</li><li><b>Copy</b> the activity sheet and <b>paste it into your LMS</b> response.</li></ol>
+  <div class="row"><button class="btn g" id="actread" data-vb>Read inline</button><button class="btn g" id="actopen">Open this persona’s journal</button><button class="btn" id="actcp">Copy activity sheet</button><button class="btn g" id="actall">Copy all my notes</button></div></div>`}
+function tourCallHTML(){return `<div class="tourcall" id="tourcall"><div><span class="tagx">First time here?</span><h3>This is the guided tour if you are a first-time user</h3><p>A 19-step walkthrough of every screen. You only need it once, so it lives down here and stays out of the way on later visits. You can also open it any time from the TOUR button above or by pressing T.</p></div><button class="btn" id="tourb" style="margin-left:auto">▶ Start the guided tour</button></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#dmplay,#dmre,#dmhide,#dmshow,#ddots button,#actopen,#actcp,#actall,[data-copyj]");if(!t)return;
+  if(t.id==="dmplay"){DEMO.playing=!DEMO.playing;t.textContent=DEMO.playing?"⏸ Pause":"▶ Play";t.setAttribute("aria-pressed",String(DEMO.playing));DEMO.playing?demoPlay(DEMO.i):demoStop()}
+  else if(t.id==="dmre"){DEMO.playing=true;const b=$("#dmplay");if(b){b.textContent="⏸ Pause";b.setAttribute("aria-pressed","true")}demoPlay(0)}
+  else if(t.id==="dmhide"){demoStop();S.demoHide=true;save();render()}
+  else if(t.id==="dmshow"){S.demoHide=false;save();render()}
+  else if(t.dataset&&t.dataset.di!==undefined){DEMO.playing=false;const b=$("#dmplay");if(b){b.textContent="▶ Play";b.setAttribute("aria-pressed","false")}demoStop();demoPaint(+t.dataset.di,false)}
+  else if(t.id==="actopen")openJ($("#actp").value);
+  else if(t.id==="actcp")copy(actSheet($("#actp").value));
+  else if(t.id==="actall")copy(mdFor());
+  else if(t.dataset&&t.dataset.copyj!==undefined)copy(actSheet(pid));
+});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="actp"){S.lp=e.target.value;save();render()}});
 function dash(){
   const b=S.verse.b,key=vkey(),f=(FEAT[b].find(x=>b+"/"+x[0]===key)||[])[1];
   const t=lab(b,S.verse.p).split(" ");
@@ -506,8 +603,9 @@ function dash(){
   <div class="eyebrow">Read · Reflect · Apply — Discovery · Understanding · Application</div>
   <h1><span>${t[0]}</span> <span class="grad">${t.slice(1).join(" ")}</span></h1>
   <div class="vt">${f||bk(b).title}</div><p class="ctx">${esc(CTX[key]||"Open the verse on Vedabase, read the translation and purport, then write what you discover in the journals of the 16 personas.")}</p>
-  <div class="vbar"><button class="btn g" id="pvb">◀ Prev</button><div class="pick">${picker()}</div><button class="btn g" id="nxb">Next ▶</button><a class="btn" href="${V(key)}" target="_blank" rel="noopener">Read on Vedabase ↗</a><button class="btn g" id="vbb">Read inline</button><button class="btn g" id="tourb">▶ Take the tour</button></div>
+  <div class="vbar"><button class="btn g" id="pvb">◀ Prev</button><div class="pick">${picker()}</div><button class="btn g" id="nxb">Next ▶</button><a class="btn" href="${V(key)}" target="_blank" rel="noopener">Read on Vedabase ↗</a><button class="btn g" id="vbb">Read inline</button></div>
   ${browseHTML()}
+  ${demoHTML()}${actHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
   ${chroHTML()}${resHTML()}
@@ -520,12 +618,13 @@ function dash(){
     ${boardHTML()}</div>
   <div class="sec">16 personas · one verse · sixteen applications</div>
   <div class="grid">${cards}</div>
-  <div class="sec">Notes &amp; LMS</div>
+  <div class="sec">Notes &amp; export</div>
   <div class="panel"><div class="lms"><div><label style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">Learner name or ID</label><input class="fld" id="ln" value="${esc(S.learner)}" placeholder="Passed by the LMS as ?learner=… or typed here"></div>
-   <div class="bt"><button class="btn" id="sl">Send to LMS</button><button class="btn g" id="cm">Copy notes</button><button class="btn g" id="dm">Download .md</button><button class="btn g" id="dj">Download .json</button></div></div>
-   <p class="note">Nothing is stored on a server. Notes live in this browser and are sent to the LMS page that embeds this dashboard (postMessage). ${EMBED?"Embedded mode detected — changes are also sent automatically.":"Not embedded here — use Copy or Download."}</p>
-   <div class="tools"><button class="btn g" id="cj">Copy JSON</button><button class="btn g" id="ij">Import JSON</button><button class="btn g" id="rs">Reset everything</button></div></div>`;
-  bindPicker();
+   <div class="bt"><button class="btn" id="cm">Copy notes</button><button class="btn g" id="sl">Send to LMS${LMSMODE?" (optional)":""}</button><button class="btn g" id="dm">Download .md</button><button class="btn g" id="dj">Download .json</button></div></div>
+   <p class="note">Nothing is stored on a server. Notes live in this browser and are sent to the LMS page that embeds this dashboard (postMessage). ${EMBED?"Embedded in an LMS — write your response there. Copy your notes and paste them in; changes are also sent automatically if your LMS listens.":"Not embedded here — use Copy or Download."}</p>
+   <div class="tools"><button class="btn g" id="cj">Copy JSON</button><button class="btn g" id="ij">Import JSON</button><button class="btn g" id="rs">Reset everything</button></div></div>
+  ${tourCallHTML()}`;
+  bindPicker();demoStart();
   document.querySelectorAll(".vc").forEach(e=>e.onclick=()=>setVerse(b,[...S.verse.p.slice(0,bk(b).len-1),e.dataset.v]));
   $("#pvb").onclick=()=>stepVerse(-1);$("#nxb").onclick=()=>stepVerse(1);
   $("#my").oninput=e=>{(S.v[key]||(S.v[key]={})).my=e.target.value;save()};
@@ -548,6 +647,7 @@ function journal(p){
    <div style="margin-left:auto;display:flex;gap:8px"><button class="btn g" id="pp">◀ ${PER[(i+15)%16].name}</button><button class="btn g" id="np2">${PER[(i+1)%16].name} ▶</button></div></div>
   <div class="vbox"><b>${curLab()}</b> — ${esc(CTX[key]||"Open the verse on Vedabase and read the translation and purport.")} <a href="${V(key)}" target="_blank" rel="noopener">Read ↗</a> <button class="btn g" data-vb style="padding:3px 10px;font-size:12px">Read inline</button>
    ${(S.v[key]||{}).my?`<div style="margin-top:8px;color:var(--mut)">In my words: ${esc(S.v[key].my)}</div>`:""}</div>
+  <div class="lmsb">${LMSMODE?"Scratch notes only. Write your final response in your LMS.":"These are your notes."} <button class="btn" data-copyj style="padding:3px 12px;font-size:12px;margin-left:8px">Copy this journal</button></div>
   ${Q.map(([f,L,n,txt])=>`<div class="q"><h4><span class="L">${L}</span>${n}</h4><p>${esc(txt)}</p>${f==="a"?lvH:""}<textarea class="fld" data-f="${f}" placeholder="Write your ${n.toLowerCase()} notes…">${esc(o[f])}</textarea><div class="cc" id="cc-${f}">${o[f].trim()?o[f].trim().split(/\s+/).length:0} words</div></div>`).join("")}
   <div class="q"><h4><span class="L">♡</span>My one practice this week</h4><input class="fld" id="wk" value="${esc(o.w||"")}" placeholder="One small, specific commitment"></div>
   <div class="q"><h4><span class="L">☼</span>Well-being pulse</h4><p>How settled and connected does my heart feel after this reflection? (1 low – 5 high)</p><div class="pulse">${[1,2,3,4,5].map(n=>`<button data-pl="${n}" class="${o.p===n?"on":""}">${n}</button>`).join("")}</div></div>
