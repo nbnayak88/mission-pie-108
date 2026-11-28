@@ -854,9 +854,28 @@ function cxReadAuto(pid){const key=vkey(),t0=cxStart(),out=[`• ${curLab()}${CT
   Object.keys(S.e).forEach(k=>{const o=S.e[k];if(!o||!(o.t>=t0)||!cnt(o))return;const [v,id]=k.split("|");if(pid&&id!==pid)return;
     out.push(`  ${vLabel(v)} — my reflection${id===pid?"":" ("+((PER.find(x=>x.id===id)||{}).name||id)+")"}: ${["d","u","a"].map((f,i)=>o[f]&&o[f].trim()?["Discovery","Understanding","Application"][i]+": "+o[f].trim():"").filter(Boolean).join(" | ")}`)});
   return out.join("\n")}
-function cxBlock(){const d=cxDay(false),key=vkey();
-  return `Verse / text I am studying today: ${curLab()}${CTX[key]?" — "+CTX[key]:""}\nVedabase: ${V(key)}`+(d.hear&&d.hear.trim()?`\n\nWhat I heard today:\n${d.hear.trim()}`:"")+(d.read&&d.read.trim()?`\n\nWhat I read today:\n${d.read.trim()}`:"")}
-function cxPrompt(pid){const c=CODEX[pid];return c.p.replace(CX_PH,cxBlock())}
+const CX_BGT=["Observing the Armies on the Battlefield of Kurukṣetra","Contents of the Gītā Summarized","Karma-yoga","Transcendental Knowledge","Karma-yoga — Action in Kṛṣṇa Consciousness","Dhyāna-yoga","Knowledge of the Absolute","Attaining the Supreme","The Most Confidential Knowledge","The Opulence of the Absolute","The Universal Form","Devotional Service","Nature, the Enjoyer and Consciousness","The Three Modes of Material Nature","The Yoga of the Supreme Person","The Divine and Demoniac Natures","The Divisions of Faith","Conclusion — The Perfection of Renunciation"];
+const CX_SBT=["Creation","The Cosmic Manifestation","The Status Quo","The Creation of the Fourth Order","The Creative Impetus","Prescribed Duties for Mankind","The Science of God","Withdrawal of the Cosmic Creations","Liberation","The Summum Bonum","General History","The Age of Deterioration"];
+function cxWhere(){const {b,p}=S.verse,n=x=>parseInt(x)||0;
+  if(b==="bg")return `Bhagavad-gītā As It Is, Chapter ${n(p[0])} — ${CX_BGT[n(p[0])-1]||""}`;
+  if(b==="sb")return `Śrīmad-Bhāgavatam, Canto ${n(p[0])} (${CX_SBT[n(p[0])-1]||""}), Chapter ${n(p[1])}`;
+  if(b==="cc")return `Śrī Caitanya-caritāmṛta, ${CC_L[p[0]]?CC_L[p[0]][0]+"-līlā":p[0]}, Chapter ${n(p[1])}`;
+  if(b==="noi")return `The Nectar of Instruction, Text ${n(p[0])}`;
+  return `Śrī Īśopaniṣad, Mantra ${n(p[0])}`}
+function cxNeighbours(){const {b,p}=S.verse,L=bk(b).len;let pre=p.slice(0,L-1),ids=chIds(b,pre),i=ids.indexOf(p[L-1]);if(i<0)return"";
+  const f=id=>lab(b,[...pre,id]),o=[];if(i>0)o.push("previous verse "+f(ids[i-1]));if(i<ids.length-1)o.push("next verse "+f(ids[i+1]));return o.join(", ")}
+function cxRecs(){try{return HBYB[S.verse.b].filter(hcover).slice(0,6).map(l=>`- ${l.title}, ${l.date}${l.pl?", "+l.pl:""} — ${l.page}`).join("\n")}catch(e){return""}}
+function cxVerseText(){return ((S.v[vkey()]||{}).vt||"").trim()}
+function cxBlock(pid){const d=cxDay(false),key=vkey(),c=CODEX[pid],p=PER.find(x=>x.id===pid),vt=cxVerseText(),rc=cxRecs(),nb=cxNeighbours();
+  let o=`=== THIS VERSE — make everything about THIS verse, not the book in general ===\nVerse: ${curLab()} — ${cxWhere()}\n`+(nb?`In the same chapter: ${nb}\n`:"")+(CTX[key]?`Context note: ${CTX[key]}\n`:"")+`Read it on Vedabase: ${V(key)}\n`+
+   `Verse text, translation and purport (my copy): `+(vt?`\n${vt}\n`:`not pasted. Please open the Vedabase link above and use the actual text. If you cannot open it, say so and ask me to paste it; do not guess or invent the wording.\n`)+
+   (rc?`Śrīla Prabhupāda's recordings on this verse (for context):\n${rc}\n`:"");
+  o+=`\n=== ABOUT ME ===\nPersona: ${p.name} (${p.band}). Their world: ${p.ctx}.\nOften strong at: ${c.s.join("; ")}.\nWatch-outs: ${c.k.join("; ")}.\n`;
+  if(d.hear&&d.hear.trim())o+=`\n=== WHAT I HEARD TODAY ===\n${d.hear.trim()}\n`;
+  if(d.read&&d.read.trim())o+=`\n=== WHAT I READ TODAY ===\n${d.read.trim()}\n`;
+  o+=`\n=== HOW TO TAILOR (follow strictly) ===\n1. Open with two lines: who speaks to whom in ${curLab()}, in what situation, and its one main teaching, in plain words the ${p.name} would grasp.\n2. Build every deliverable above from this verse. Name the specific word, image or idea of the verse that each one uses. Nothing may be a generic spiritual tip that would fit any other verse.\n3. Use examples from the ${p.name}'s real world (${p.ctx}) and aim each deliverable at one of the watch-outs above where it fits.\n4. Keep the template's framework (${c.fw}), its format and its number of deliverables.\n5. Quote the original sparingly (under 15 words at a time); paraphrase the rest.\n6. End with "Verse anchors:" — one line per deliverable naming the verse word or idea it rests on, so I can check it is not generic.`;
+  return o}
+function cxPrompt(pid){const c=CODEX[pid];return c.p.replace(CX_PH,cxBlock(pid))}
 /* ---------- welcome + AI CODEX panel on a persona's journal ---------- */
 function cxWelcome(p){const c=CODEX[p.id];if(!c)return"";S.cxw=S.cxw||{};
   if(S.cxw[p.id])return `<div class="cxwmin"><button class="btn g" data-cxwshow="${p.id}" style="padding:4px 12px;font-size:12px">Show welcome</button><button class="btn" data-cxgo style="padding:4px 14px;font-size:12px">✨ AI CODEX</button></div>`;
@@ -866,7 +885,8 @@ function cxWelcome(p){const c=CODEX[p.id];if(!c)return"";S.cxw=S.cxw||{};
 function cxPanel(p){const c=CODEX[p.id];if(!c)return"";const d=cxDay(false),a=cxAi(p.id,false);
   return `<section class="cx" id="codex"><div class="cxh"><span class="cxi">✨</span><div><div class="eyebrow" style="font-size:11px">AI CODEX · ${esc(p.name)} · ${esc(c.fw)}</div><h3>Run today's learning through an AI</h3></div></div>
   <ol class="cxs">
-   <li><b>1 · Capture today</b><p>What did you hear and read today? Pull it in, then edit freely.</p>
+   <li><b>1 · Capture today</b><p>The prompt is built for <b>${esc(curLab())}</b> and the ${esc(p.name)} persona. Paste the verse text, then pull in what you heard and read today.</p>
+    <label class="cxl">Verse text — ${esc(curLab())} <a class="btn g" href="${V(vkey())}" target="_blank" rel="noopener" style="padding:4px 12px;font-size:12px;text-transform:none;letter-spacing:0;text-decoration:none">Open on Vedabase ↗</a></label><textarea class="fld" data-cxv placeholder="Paste the verse, translation and purport from Vedabase so the AI works from the real text (kept only in this browser)…" style="min-height:90px">${esc(cxVerseText())}</textarea>
     <label class="cxl">Today's hearing <button class="btn g" data-cxpull="hear">Pull from my hearing</button></label><textarea class="fld" data-cxf="hear" placeholder="Recordings you heard, what stood out…">${esc(d.hear||"")}</textarea>
     <label class="cxl">Today's reading <button class="btn g" data-cxpull="read">Pull from my reading</button></label><textarea class="fld" data-cxf="read" placeholder="Verse and purport you read, your own words…">${esc(d.read||"")}</textarea></li>
    <li><b>2 · Copy the prompt</b><p>This is the ${esc(p.name)} prompt with your capture filled in.</p><pre class="cxp" id="cxp">${esc(cxPrompt(p.id))}</pre>
@@ -906,6 +926,7 @@ document.addEventListener("click",e=>{if(TOUR.open)return;const t=e.target.close
     try{window.open(url,"_blank","noopener")}catch(err){toast("Copied — open "+tl[0]+" and paste")}return}
 });
 document.addEventListener("input",e=>{const d=e.target&&e.target.dataset;if(!d||TOUR.open)return;
+  if(d.cxv!==undefined){const k=vkey();(S.v[k]||(S.v[k]={})).vt=e.target.value;save();cxRefreshPre();return}
   if(d.cxf){cxDay(true)[d.cxf]=e.target.value;save();cxRefreshPre();return}
   if(d.cxa&&pid){const a=cxAi(pid,true);a[d.cxa]=e.target.value;a.t=Date.now();save()}});
 function cxRefreshPre(){const el=$("#cxp");if(el&&pid&&CODEX[pid])el.textContent=cxPrompt(pid)}
