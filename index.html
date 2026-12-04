@@ -386,7 +386,7 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 <div class="modal" id="adm" role="dialog" aria-modal="true" aria-label="Admin"><div class="sheet" style="max-width:640px"><h3>Admin · shared resources</h3><div id="admB"></div></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="six-sages.js"></script>
+<script src="six-sages.js?v=product-tour"></script>
 <script>
 /* ============ CONSTANTS ============ */
 const VB="https://vedabase.io/en/library/",V=k=>VB+k+"/";
@@ -1196,7 +1196,7 @@ function dash(){
   <div class="vt">${f||bk(b).title}</div><p class="ctx">${esc(CTX[key]||"Open the verse on Vedabase, read the translation and purport, then write what you discover in the journals of the 16 personas.")}</p>
   <div class="vbar"><button class="btn g" id="pvb">◀ Prev</button><div class="pick">${picker()}</div><button class="btn g" id="nxb">Next ▶</button><a class="btn" href="${V(key)}" target="_blank" rel="noopener">Read on Vedabase ↗</a><button class="btn g" id="vbb">Read inline</button></div>
   ${browseHTML()}
-  ${key==="sb/1/1/1" ? PIE_SAGES.html(PER) : ""}
+  ${key==="sb/1/1/1" ? PIE_SAGES.html() : ""}
   ${demoHTML()}${actHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
@@ -1217,7 +1217,7 @@ function dash(){
    <div class="tools"><button class="btn g" id="cj">Copy JSON</button><button class="btn g" id="ij">Import JSON</button><button class="btn g" id="rs">Reset everything</button></div></div>
   ${tourCallHTML()}`;
   const sages=$("#sages-module");
-  if(sages) PIE_SAGES.bind(sages,openJ);
+  if(sages) PIE_SAGES.bind(sages,openJ,PER);
   bindPicker();demoStart();
   document.querySelectorAll(".vc").forEach(e=>e.onclick=()=>setVerse(b,[...S.verse.p.slice(0,bk(b).len-1),e.dataset.v]));
   $("#pvb").onclick=()=>stepVerse(-1);$("#nxb").onclick=()=>stepVerse(1);
