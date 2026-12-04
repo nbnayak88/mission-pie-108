@@ -57,54 +57,188 @@ const PIE_SAGES = (() => {
     retiree:"Share one way reading or hearing the Bhagavatam has guided a daily decision."
   };
 
-  function lesson(index) {
-    const words = languages[index];
-    const verses = questions.map(([, , , readings]) => readings[index]);
-    return `<div lang="${words.code}">
-      <h2>${words.title}</h2>
-      <p>${words.intro}</p>
-      <h3>${words.memory}</h3>
-      <ol class="sages-memory">${verses.map(([word, image]) => `<li><b>${word}</b> · ${image}</li>`).join("")}</ol>
-      <p>${words.instruction}</p>
-      <div class="sages-cards">${questions.map(([verse, reference, path], i) => {
-        const [word, , question, answer, simulation] = verses[i];
-        return `<article class="sages-card">
-          <h3>${i+1}. ${word}</h3>
-          <p><a href="https://vedabase.io/en/library/sb/1/1/${verse}/" target="_blank" rel="noopener">SB 1.1.${verse}</a></p>
-          <p><b>${words.question}</b> · ${question}</p>
-          <p><b>${words.roleplay}</b> · ${simulation}</p>
-          <details><summary>${words.answer}</summary><p>${answer}</p>
-            <p><a href="https://vedabase.io/en/library/sb/${path}/" target="_blank" rel="noopener">${words.source} · SB ${reference}</a></p>
-          </details>
-        </article>`;
-      }).join("")}</div>
-    </div>`;
-  }
+  const explanations = [
+    [
+      "Suta calls this paro dharma, the highest occupation. Ahaituki means devotion free from selfish motives, and apratihata means it continues through changing circumstances. A simple example is making time to hear about Krishna even on a difficult day. SB 1.2.7 describes spiritual knowledge and detachment as fruits of such service.",
+      "ସୂତ ଏହାକୁ ପରୋ ଧର୍ମ ବା ପରମ କର୍ତ୍ତବ୍ୟ କହନ୍ତି। ଅହୈତୁକୀ ଅର୍ଥ ସ୍ୱାର୍ଥପର ଉଦ୍ଦେଶ୍ୟରୁ ମୁକ୍ତ ଭକ୍ତି। ଅପ୍ରତିହତା ଅର୍ଥ ପରିସ୍ଥିତି ବଦଳିଲେ ମଧ୍ୟ ଭକ୍ତି ଚାଲି ରହେ। କଷ୍ଟର ଦିନରେ ମଧ୍ୟ କୃଷ୍ଣକଥା ଶୁଣିବା ପାଇଁ ସମୟ ରଖିବା ଏହାର ଏକ ଉଦାହରଣ। SB 1.2.7 ଅନୁସାରେ ଏପରି ସେବାରୁ ଜ୍ଞାନ ଓ ବୈରାଗ୍ୟ ଆସେ।",
+      "सूत इसे परो धर्म, यानी सर्वोच्च कर्तव्य कहते हैं। अहैतुकी का अर्थ है स्वार्थ से मुक्त भक्ति और अप्रतिहता का अर्थ है परिस्थितियाँ बदलने पर भी भक्ति का जारी रहना। कठिन दिन में भी कृष्ण-कथा सुनने के लिए समय निकालना इसका एक उदाहरण है। SB 1.2.7 ऐसी सेवा के फल के रूप में ज्ञान और वैराग्य बताता है।"
+    ], [
+      "Suta brings scripture, sacrifice, yoga, knowledge, austerity, and dharma together around Vasudeva, Krishna. Prabhupada’s purport explains the connection in three parts: understand our relationship with Krishna, live according to it, and revive loving service. A reader can apply this by asking how today’s reading changes one act of service.",
+      "ସୂତ ଶାସ୍ତ୍ର, ଯଜ୍ଞ, ଯୋଗ, ଜ୍ଞାନ, ତପସ୍ୟା ଓ ଧର୍ମର କେନ୍ଦ୍ରରେ ବାସୁଦେବ ଶ୍ରୀକୃଷ୍ଣଙ୍କୁ ରଖନ୍ତି। ପ୍ରଭୁପାଦଙ୍କ ତାତ୍ପର୍ଯ୍ୟ ତିନୋଟି ଦିଗ ବୁଝାଏ। କୃଷ୍ଣଙ୍କ ସହ ସମ୍ବନ୍ଧ ଜାଣିବା, ସେହି ସମ୍ବନ୍ଧ ଅନୁସାରେ ଜୀବନ ଯାପନ କରିବା ଓ ପ୍ରେମମୟ ସେବାକୁ ପୁନଃ ଜାଗ୍ରତ କରିବା। ଆଜିର ପାଠ ମୋର କେଉଁ ସେବାକୁ ବଦଳାଇବ ବୋଲି ଭାବନ୍ତୁ।",
+      "सूत शास्त्र, यज्ञ, योग, ज्ञान, तपस्या और धर्म का केंद्र वासुदेव श्रीकृष्ण को बताते हैं। प्रभुपाद के तात्पर्य में तीन बातें आती हैं। कृष्ण से अपना संबंध समझना, उसके अनुसार जीना और प्रेममयी सेवा को फिर जगाना। पढ़ने के बाद पूछिए कि आज की शिक्षा आपके किसी एक सेवा-कार्य को कैसे बदलेगी।"
+    ], [
+      "SB 1.2.34 explains the purpose of the Lord’s appearances and activities. The purport says His pastimes awaken a desire to return to Godhead. Queen Kunti gives a practical connection in SB 1.8.35. Hearing, remembering, and worshiping give those who suffer in material life a way to take up devotion.",
+      "SB 1.2.34 ଭଗବାନଙ୍କ ଆବିର୍ଭାବ ଓ ଲୀଳାର ଉଦ୍ଦେଶ୍ୟ ବୁଝାଏ। ତାତ୍ପର୍ଯ୍ୟ ଅନୁସାରେ ତାଙ୍କ ଲୀଳା ଭଗବଦ୍ଧାମକୁ ଫେରିବାର ଇଚ୍ଛା ଜଗାଏ। SB 1.8.35ରେ କୁନ୍ତୀ ଏହାର ବ୍ୟବହାରିକ ଦିଗ କହନ୍ତି। ଶ୍ରବଣ, ସ୍ମରଣ ଓ ପୂଜା ସଂସାରରେ ଦୁଃଖ ଭୋଗୁଥିବା ଜୀବଙ୍କୁ ଭକ୍ତି ଆରମ୍ଭ କରିବାର ପଥ ଦିଏ।",
+      "SB 1.2.34 भगवान के प्राकट्य और लीलाओं का उद्देश्य समझाता है। तात्पर्य के अनुसार उनकी लीलाएँ भगवद्धाम लौटने की इच्छा जगाती हैं। SB 1.8.35 में कुंती इसका व्यावहारिक पक्ष बताती हैं। श्रवण, स्मरण और पूजा संसार में दुःख झेल रहे जीवों के लिए भक्ति अपनाने का मार्ग खोलते हैं।"
+    ], [
+      "SB 1.2.23 associates Brahma with creation, Vishnu with maintenance, and Shiva with dissolution. SB 1.2.30–33 adds that Vasudeva creates and enters the material manifestation while remaining transcendental. Suta compares the presence of the Supersoul throughout creation to fire present in wood.",
+      "SB 1.2.23 ସୃଷ୍ଟି ସହ ବ୍ରହ୍ମା, ପାଳନ ସହ ବିଷ୍ଣୁ ଓ ସଂହାର ସହ ଶିବଙ୍କୁ ଯୋଡ଼େ। SB 1.2.30–33 ବୁଝାଏ ଯେ ବାସୁଦେବ ଜଡ଼ଜଗତ ସୃଷ୍ଟି କରି ତାହା ମଧ୍ୟରେ ପ୍ରବେଶ କରନ୍ତି ଏବଂ ତଥାପି ଜଡ଼ ପ୍ରକୃତିରୁ ଊର୍ଦ୍ଧ୍ୱରେ ରହନ୍ତି। କାଠରେ ଅଗ୍ନି ନିହିତ ଥିବା ପରି ସୃଷ୍ଟିରେ ପରମାତ୍ମା ବିଦ୍ୟମାନ ବୋଲି ସୂତ ବୁଝାନ୍ତି।",
+      "SB 1.2.23 सृष्टि को ब्रह्मा, पालन को विष्णु और संहार को शिव से जोड़ता है। SB 1.2.30–33 बताता है कि वासुदेव भौतिक जगत की रचना करके उसमें प्रवेश करते हैं और फिर भी भौतिक प्रकृति से परे रहते हैं। सूत सृष्टि में परमात्मा की उपस्थिति की तुलना लकड़ी में निहित अग्नि से करते हैं।"
+    ], [
+      "Chapter 3 gives concrete examples of divine activity. Varaha raises the Earth (1.3.7), Narada presents Vedic teachings on devotion (1.3.8), and Kapila expounds spiritual knowledge (1.3.10). SB 1.3.28 identifies Krishna as the original Personality of Godhead. Use the pattern incarnation → deed → verse to remember each account.",
+      "ତୃତୀୟ ଅଧ୍ୟାୟ ଦିବ୍ୟ କାର୍ଯ୍ୟର ଉଦାହରଣ ଦିଏ। ବରାହ ପୃଥିବୀକୁ ଉଠାଇଲେ (1.3.7), ନାରଦ ଭକ୍ତି ସମ୍ବନ୍ଧୀୟ ବୈଦିକ ଶିକ୍ଷା ଦେଲେ (1.3.8) ଏବଂ କପିଳ ଆଧ୍ୟାତ୍ମିକ ଜ୍ଞାନ ବୁଝାଇଲେ (1.3.10)। SB 1.3.28 କୃଷ୍ଣଙ୍କୁ ମୂଳ ଭଗବାନ ଭାବେ ଚିହ୍ନଟ କରେ। ମନେ ରଖିବା ପାଇଁ ଅବତାର, କାର୍ଯ୍ୟ ଓ ଶ୍ଳୋକକୁ କ୍ରମରେ କୁହନ୍ତୁ।",
+      "तीसरे अध्याय में दिव्य कार्यों के उदाहरण हैं। वराह ने पृथ्वी को उठाया (1.3.7), नारद ने भक्ति संबंधी वैदिक शिक्षा दी (1.3.8) और कपिल ने आध्यात्मिक ज्ञान समझाया (1.3.10)। SB 1.3.28 कृष्ण को मूल भगवान बताता है। हर कथा को याद रखने के लिए अवतार, कार्य और श्लोक क्रम से बोलिए।"
+    ], [
+      "The question is about where people can turn for dharma after Krishna returns to His abode. The answer uses the image of sunrise. As the sun makes the way visible in darkness, the Bhagavatam makes spiritual knowledge and dharma accessible in Kali Yuga. Read SB 1.1.23 and 1.3.43 together to hear the question and response.",
+      "କୃଷ୍ଣ ନିଜ ଧାମକୁ ଫେରିବା ପରେ ଲୋକେ ଧର୍ମର ମାର୍ଗଦର୍ଶନ କେଉଁଠୁ ପାଇବେ, ଏହା ଥିଲା ପ୍ରଶ୍ନ। ଉତ୍ତରରେ ସୂର୍ଯ୍ୟୋଦୟର ଉପମା ଅଛି। ସୂର୍ଯ୍ୟ ଅନ୍ଧକାରରେ ବାଟ ଦେଖାଇବା ପରି ଭାଗବତ କଳିଯୁଗରେ ଆଧ୍ୟାତ୍ମିକ ଜ୍ଞାନ ଓ ଧର୍ମର ପଥ ଦେଖାଏ। ପ୍ରଶ୍ନ ଓ ଉତ୍ତରକୁ ଏକାଠି ଶୁଣିବା ପାଇଁ SB 1.1.23 ଓ 1.3.43 ପଢ଼ନ୍ତୁ।",
+      "प्रश्न यह है कि कृष्ण के अपने धाम लौटने के बाद लोग धर्म का मार्गदर्शन कहाँ पाएँ। उत्तर में सूर्योदय की उपमा है। जैसे सूर्य अँधेरे में रास्ता दिखाता है, वैसे भागवतम् कलियुग में आध्यात्मिक ज्ञान और धर्म का मार्ग दिखाता है। प्रश्न और उत्तर साथ सुनने के लिए SB 1.1.23 और 1.3.43 पढ़िए।"
+    ]
+  ];
+  const personaTranslations = {
+    "nep-a":["ହୃଦୟ ଆଙ୍କନ୍ତୁ ଓ ଗୋଟିଏ ଦୟାପୂର୍ଣ୍ଣ ସେବା ଅଭିନୟ କରନ୍ତୁ।","हृदय का चित्र बनाइए और सेवा का एक छोटा अभिनय कीजिए।"],
+    "nep-b":["ଛଅଟି ଚିତ୍ରକୁ ପ୍ରଶ୍ନ ସହ ମେଳାନ୍ତୁ ଓ ଗୋଟିଏ ପ୍ରଶ୍ନ ସାଙ୍ଗକୁ ବୁଝାନ୍ତୁ।","छह चित्रों को प्रश्नों से मिलाइए और एक प्रश्न मित्र को समझाइए।"],
+    "nep-c":["ସହପାଠୀଙ୍କୁ ବରାହଙ୍କ ଲୀଳା ତିନୋଟି ଧାଡ଼ିରେ କୁହନ୍ତୁ।","सहपाठी को वराह की लीला तीन पंक्तियों में सुनाइए।"],
+    "nep-d":["ସ୍କୁଲର ବ୍ୟସ୍ତ ଦିନରେ ମଧ୍ୟ କରିପାରିବା ଏକ ଅଭ୍ୟାସ ବାଛନ୍ତୁ ଓ ପ୍ରଥମ ପ୍ରଶ୍ନ ସହ ଯୋଡ଼ନ୍ତୁ।","स्कूल के व्यस्त दिन में भी करने योग्य एक अभ्यास चुनिए और उसे पहले प्रश्न से जोड़िए।"],
+    "bhakti-vriksha":["ଛଅ ଜଣ ସଦସ୍ୟଙ୍କୁ ଗୋଟିଏ କରି ପ୍ରଶ୍ନ ଦିଅନ୍ତୁ, ପରେ ଭୂମିକା ବଦଳାନ୍ତୁ।","छह सदस्यों को एक-एक प्रश्न दीजिए, फिर भूमिकाएँ बदलिए।"],
+    homemaker:["ଗୋଟିଏ ଦୈନିକ ଘରକାମ ବାଛନ୍ତୁ ଏବଂ ତାହାକୁ ପ୍ରେମର ସେବା ଭାବେ କିପରି ଅର୍ପଣ କରିବେ କୁହନ୍ତୁ।","घर का एक नियमित काम चुनिए और बताइए कि उसे प्रेममयी सेवा के रूप में कैसे अर्पित करेंगे।"],
+    "youth-forum":["ଜଣେ ସାଙ୍ଗ କୃଷ୍ଣଙ୍କ ଆବିର୍ଭାବ ବିଷୟରେ ପଚାରନ୍ତୁ। ଦୁଇଟି ବାକ୍ୟରେ ଉତ୍ତର ଦିଅନ୍ତୁ।","एक मित्र कृष्ण के प्राकट्य का कारण पूछे। दो वाक्यों में उत्तर दीजिए।"],
+    "vaishnavi-forum":["ଯୋଡ଼ି ହୋଇ ଦ୍ୱିତୀୟ ପ୍ରଶ୍ନ ମାଧ୍ୟମରେ ନୂଆ ପାଠକଙ୍କୁ ସ୍ୱାଗତ କରିବାର ଅଭ୍ୟାସ କରନ୍ତୁ।","जोड़ी बनाकर दूसरे प्रश्न के माध्यम से नए पाठक का स्वागत करने का अभ्यास कीजिए।"],
+    professional:["ପ୍ରଶଂସା ନ ମିଳିଲେ ମଧ୍ୟ ଚାଲୁ ରଖିପାରିବା ଏକ ସେବା ବାଛନ୍ତୁ।","ऐसी एक सेवा चुनिए जिसे आप बिना प्रशंसा के भी जारी रख सकें।"],
+    entrepreneur:["ପ୍ରଶଂସାର ଆଶା ନ ରଖି ଗ୍ରାହକଙ୍କ ସେବା କରିବାର ଏକ ଉପାୟ କୁହନ୍ତୁ ଓ ପ୍ରଥମ ପ୍ରଶ୍ନ ସହ ଯୋଡ଼ନ୍ତୁ।","प्रशंसा की अपेक्षा के बिना ग्राहक की सेवा करने का एक तरीका बताइए और पहले प्रश्न से जोड़िए।"],
+    academic:["SB 1.1.17 ଓ 1.1.18 ତୁଳନା କରନ୍ତୁ ଓ ଚତୁର୍ଥ ଓ ପଞ୍ଚମ ପ୍ରଶ୍ନକୁ ତାତ୍ପର୍ଯ୍ୟ କିପରି ବୁଝାଏ କୁହନ୍ତୁ।","SB 1.1.17 और 1.1.18 की तुलना कीजिए और बताइए कि उनके तात्पर्य चौथे और पाँचवें प्रश्न को कैसे समझाते हैं।"],
+    facilitator:["ପ୍ରତ୍ୟେକ ଯୋଡ଼ିକୁ ଅଲଗା ସ୍ମରଣ ଚିତ୍ର ଦିଅନ୍ତୁ ଓ ଉତ୍ତର ଶ୍ଳୋକ କହିବାକୁ କୁହନ୍ତୁ।","हर जोड़ी को अलग स्मरण-चित्र दीजिए और उत्तर का श्लोक बताने को कहिए।"],
+    parent:["ସୂର୍ଯ୍ୟୋଦୟର ଉପମା କହନ୍ତୁ ଓ ଧର୍ମ କେଉଁଠି ଆଶ୍ରୟ ନେଲା ବୋଲି ପିଲାକୁ ପଚାରନ୍ତୁ।","सूर्योदय की उपमा सुनाइए और बच्चे से पूछिए कि धर्म ने कहाँ आश्रय लिया।"],
+    "exam-student":["ଛଅଟି ପ୍ରଶ୍ନର ଶ୍ଳୋକ କ୍ରମରେ ମନେ ପକାନ୍ତୁ ଓ ବେଦାବେସ୍‌ରେ ମେଳାନ୍ତୁ।","छह प्रश्नों के श्लोक क्रम से याद करके वेदाबेस से मिलाइए।"],
+    newcomer:["ସୂର୍ଯ୍ୟୋଦୟ ଚିତ୍ରରୁ ଆରମ୍ଭ କରନ୍ତୁ। ସାଥୀ ସହିତ SB 1.3.43 ପଢ଼ନ୍ତୁ ଓ ନିଜ ଭାଷାରେ ବୁଝାନ୍ତୁ।","सूर्योदय के चित्र से शुरू कीजिए। साथी के साथ SB 1.3.43 पढ़कर अपने शब्दों में समझाइए।"],
+    retiree:["ଭାଗବତ ପଢ଼ିବା ବା ଶୁଣିବା ଆପଣଙ୍କ ଏକ ଦୈନିକ ନିଷ୍ପତ୍ତିକୁ କିପରି ଦିଗ ଦେଇଛି କୁହନ୍ତୁ।","एक उदाहरण साझा कीजिए कि भागवतम् पढ़ने या सुनने से आपके किसी दैनिक निर्णय को कैसे दिशा मिली।"]
+  };
 
-  function html(personas) {
-    return `<section id="sages-module" class="panel" aria-label="Six questions study activity">
-      <label for="sages-language">Language · ଭାଷା · भाषा</label>
-      <select id="sages-language" class="fld">
-        ${languages.map(({name}, i) => `<option value="${i}">${name}</option>`).join("")}
-      </select>
-      <div id="sages-lesson">${lesson(0)}</div>
-      <h3>16 PIE 108 personas</h3>
-      <p>Pick your practice after the role-play. Open your persona journal to record what you discovered, understood, and will apply.</p>
-      <div class="sages-cards">${personas.map(p => `<article class="sages-card">
-        <h4>${p.name}</h4><p>${practices[p.id]}</p>
-        <button type="button" class="btn g" data-sages-persona="${p.id}">Open journal</button>
-      </article>`).join("")}</div>
+  const controls = [
+    ["Start Tour","Previous","Next","Finish","Restart Tour","Detailed Explanation","Persona Practice","Open Journal","Review And Apply","Recall the six cues in order, then choose a persona and record one action in its journal.","Step","Overview","All Three Languages"],
+    ["ଟୁର୍ ଆରମ୍ଭ","ପୂର୍ବ","ପରବର୍ତ୍ତୀ","ଶେଷ କରନ୍ତୁ","ପୁଣି ଆରମ୍ଭ","ବିସ୍ତୃତ ବ୍ୟାଖ୍ୟା","ଭୂମିକା ଅନୁସାରେ ଅଭ୍ୟାସ","ଜର୍ଣ୍ଣାଲ୍ ଖୋଲନ୍ତୁ","ସ୍ମରଣ ଓ ପ୍ରୟୋଗ","ଛଅଟି ସଙ୍କେତ କ୍ରମରେ ମନେ ପକାନ୍ତୁ। ଏକ ଭୂମିକା ବାଛି ଜର୍ଣ୍ଣାଲ୍‌ରେ ଗୋଟିଏ କାର୍ଯ୍ୟ ଲେଖନ୍ତୁ।","ପଦକ୍ଷେପ","ପରିଚୟ","ତିନୋଟି ଭାଷା"],
+    ["टूर शुरू करें","पिछला","अगला","समाप्त करें","फिर शुरू करें","विस्तृत व्याख्या","भूमिका के अनुसार अभ्यास","जर्नल खोलें","स्मरण और प्रयोग","छह संकेत क्रम से याद कीजिए। फिर एक भूमिका चुनकर उसके जर्नल में अपना एक अगला कार्य लिखिए।","चरण","परिचय","तीनों भाषाएँ"]
+  ];
+  const supplemental = [
+    [["1.2.7","1/2/7"]], [], [["1.8.35","1/8/35"]],
+    [["1.2.30–33","1/2"]], [["1.3.7","1/3/7"],["1.3.28","1/3/28"]], []
+  ];
+  const order = [1, 2, 0];
+
+  function html() {
+    return `<section id="sages-module" class="panel" aria-labelledby="sages-title">
+      <style>
+        #sages-module [hidden]{display:none}
+        .sages-head{background:linear-gradient(135deg,#791944,#a82956);color:white;border-radius:14px;padding:16px}
+        #sages-module .sages-head h2{margin:4px 0;color:white}
+        .sages-tabs,.sages-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+        .sages-actions{justify-content:space-between;align-items:center}
+        .sages-tabs button[aria-pressed=true]{background:var(--deep);color:var(--panel);border-color:var(--deep)}
+        .sages-position{height:6px;background:var(--bd);border-radius:8px;overflow:hidden}
+        .sages-position i{display:block;height:100%;background:var(--gbtn)}
+        .sages-page{margin-top:12px;border-inline-start:3px solid var(--bd)}
+        .sages-page h3{margin:0 0 8px}
+        #sages-module :focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+        #sages-module .btn:disabled{opacity:.55;cursor:default}
+      </style>
+      <header class="sages-head"><p>PIE 108 · SB 1.1.1</p><h2 id="sages-title">Six Questions Of The Sages</h2></header>
+      <div id="sages-tour"></div>
     </section>`;
   }
 
-  function bind(root, openJournal) {
-    const selector = root.querySelector("#sages-language");
-    selector.addEventListener("change", () => {
-      root.querySelector("#sages-lesson").innerHTML = lesson(Number(selector.value));
+  function verseLink(label, path) {
+    return `<a href="https://vedabase.io/en/library/sb/${path}/" target="_blank" rel="noopener">SB ${label}</a>`;
+  }
+
+  function memory(index) {
+    return `<ol class="sages-memory">${questions.map(([, , , readings]) => {
+      const [word, image] = readings[index];
+      return `<li><b>${word}</b> · ${image}</li>`;
+    }).join("")}</ol>`;
+  }
+
+  function page(position, index, revealed) {
+    const words = languages[index];
+    const [, , , , , explanation, , , review, reviewText] = controls[index];
+    if (position < 0) return `<p>${words.intro}</p><h3>${words.memory}</h3>${memory(index)}<p>${words.instruction}</p>`;
+    if (position === questions.length) return `<h3>${review}</h3><p>${reviewText}</p>${memory(index)}`;
+    const [verse, reference, path, readings] = questions[position];
+    const [word, image, question, answer, simulation] = readings[index];
+    const sources = [verseLink(reference, path), ...supplemental[position].map(([label, link]) => verseLink(label, link))];
+    const questionSources = verseLink(`1.1.${verse}`, `1/1/${verse}`) +
+      (verse === "12" ? " · " + verseLink("1.1.13", "1/1/13") : "");
+    return `<h3>${word} · ${image}</h3>
+      <p><b>${words.question}</b> · ${question} (${questionSources})</p>
+      <p><b>${words.roleplay}</b> · ${simulation}</p>
+      <button type="button" class="btn g" data-sages-action="reveal" aria-expanded="${revealed}">${words.answer}</button>
+      <div ${revealed ? "" : "hidden"}>
+        <p><strong>${answer}</strong></p>
+        <h4>${explanation}</h4><p>${explanations[position][index]}</p>
+        <p>${words.source} · ${sources.join(" · ")}</p>
+      </div>`;
+  }
+
+  function bind(root, openJournal, personas = PER) {
+    const outlet = root.querySelector("#sages-tour");
+    const state = {position:-1, language:1, persona:personas[0].id, revealed:new Set()};
+    const total = questions.length;
+
+    function render() {
+      const {position, language, persona, revealed} = state;
+      const index = language === 3 ? 1 : language;
+      const [start, prev, next, finish, restart, , practice, journal, review, , step, overview, compare] = controls[index];
+      const selected = personas.find(p => p.id === persona);
+      const visible = language === 3 ? order : [language];
+      const counter = position < 0 ? overview : position === total ? review : `${step} ${position+1} / ${total}`;
+      const progress = Math.min(position+1,total);
+      root.querySelector("#sages-title").textContent = languages[index].title;
+      root.querySelector("#sages-title").lang = languages[index].code;
+      outlet.innerHTML = `
+        <div class="sages-tabs" role="group" aria-label="Language · ଭାଷା · भाषा">
+          ${[...order,3].map(i => `<button type="button" class="btn g" data-sages-language="${i}" aria-pressed="${i===language}">${i===3 ? compare : languages[i].name}</button>`).join("")}
+        </div>
+        <div lang="${languages[index].code}">
+          <p id="sages-counter" tabindex="-1" aria-live="polite"><b>${counter}</b></p>
+          <div class="sages-position" role="progressbar" aria-label="${step}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${progress}"><i style="width:${100*progress/total}%"></i></div>
+          <div class="sages-tabs" role="group" aria-label="${step}">
+            ${questions.map(([, , , r], i) => `<button type="button" class="btn g" data-sages-step="${i}" aria-pressed="${i===position}">${i+1}. ${r[index][0]}</button>`).join("")}
+          </div>
+        </div>
+        ${visible.map(i => `<article lang="${languages[i].code}" class="sages-card sages-page">${language===3 ? `<p><b>${languages[i].name}</b></p>` : ""}${page(position,i,revealed.has(position))}</article>`).join("")}
+        <section class="sages-card sages-page" lang="${languages[index].code}">
+          <label for="sages-persona"><b>${practice} · ${personas.length}</b></label>
+          <select id="sages-persona" class="fld">${personas.map(p => `<option lang="en" value="${p.id}" ${p.id===persona ? "selected" : ""}>${p.name}</option>`).join("")}</select>
+          ${visible.map(i => `<p lang="${languages[i].code}">${i===0 ? practices[selected.id] : personaTranslations[selected.id][i-1]}</p>`).join("")}
+          <button type="button" class="btn g" data-sages-action="journal">${journal}</button>
+        </section>
+        <div class="sages-actions" lang="${languages[index].code}">
+          <button type="button" class="btn g" data-sages-action="previous" ${position<0?"disabled":""}>${prev}</button>
+          <button type="button" class="btn" data-sages-action="next">${position<0 ? start : position===total ? restart : position===total-1 ? finish : next}</button>
+        </div>`;
+    }
+
+    outlet.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const {sagesLanguage, sagesStep, sagesAction} = button.dataset;
+      if (sagesAction === "journal") return openJournal(state.persona);
+      if (sagesLanguage !== undefined) state.language = Number(sagesLanguage);
+      else if (sagesStep !== undefined) state.position = Number(sagesStep);
+      else if (sagesAction === "previous") state.position--;
+      else if (sagesAction === "next") {
+        if (state.position === total) {
+          state.position = 0;
+          state.revealed.clear();
+        } else state.position++;
+      } else if (sagesAction === "reveal") {
+        if (state.revealed.has(state.position)) state.revealed.delete(state.position);
+        else state.revealed.add(state.position);
+      } else return;
+
+      const matching = Array.from(outlet.querySelectorAll("button[data-sages-action=reveal]")).indexOf(button);
+      render();
+      const focus = sagesAction === "reveal"
+        ? outlet.querySelectorAll("button[data-sages-action=reveal]")[matching]
+        : sagesLanguage !== undefined ? outlet.querySelector(`[data-sages-language="${sagesLanguage}"]`)
+        : outlet.querySelector("#sages-counter");
+      focus?.focus();
     });
-    root.querySelectorAll("[data-sages-persona]").forEach(button => {
-      button.addEventListener("click", () => openJournal(button.dataset.sagesPersona));
+    outlet.addEventListener("change", event => {
+      if (event.target.id !== "sages-persona") return;
+      state.persona = event.target.value;
+      render();
+      outlet.querySelector("#sages-persona").focus();
     });
+    render();
   }
 
   return {html, bind};
