@@ -334,6 +334,43 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 .sages-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:10px 0}
 .sages-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--panel2)}
 .sages-card summary{cursor:pointer;color:var(--deep);font-weight:700;margin-top:10px}
+
+/* Little Explorers, SB 03.03.01 — scoped to this in-journal experience. */
+#pie-little-3301{margin:18px 0 24px;padding:clamp(10px,2vw,20px);border:1px solid var(--bd);border-radius:24px;background:var(--panel2);color:var(--ink);overflow-wrap:anywhere}
+#pie-little-3301 *{box-sizing:border-box}
+#pie-little-3301 .l33hero{background:linear-gradient(130deg,#a62456,#df426c);border-radius:18px;padding:clamp(18px,4vw,28px);color:#fff}
+#pie-little-3301 .l33tag,#pie-little-3301 .l33ey{font-size:12px;font-weight:800;letter-spacing:.08em}
+#pie-little-3301 h2{margin:8px 0 10px;font-size:clamp(26px,4.5vw,40px);line-height:1.1}
+#pie-little-3301 h3{font-size:clamp(19px,3vw,25px);line-height:1.22;margin:6px 0 10px;color:var(--ink)}
+#pie-little-3301 p{margin:7px 0;line-height:1.55}
+#pie-little-3301 .l33eee{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+#pie-little-3301 .l33eee span{font-size:13px;font-weight:700;background:#fff;color:#732044;padding:7px 10px;border-radius:99px}
+#pie-little-3301 .l33card,#pie-little-3301 .l33note{margin-top:12px;padding:clamp(14px,3vw,22px);border:1px solid var(--bd);background:var(--panel);border-radius:17px}
+#pie-little-3301 .l33ey{color:var(--deep)}
+#pie-little-3301 .l33lesson{font-size:clamp(21px,3.8vw,32px);font-weight:800;line-height:1.3;color:var(--deep);border-left:5px solid var(--pri);padding-left:14px}
+#pie-little-3301 .l33anchor{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);padding-top:10px;margin-top:14px}
+#pie-little-3301 .l33talk p,#pie-little-3301 .l33call p{background:var(--panel2);padding:9px 12px;border-radius:10px;margin:7px 0}
+#pie-little-3301 .l33talk p:nth-child(odd){margin-right:12%}
+#pie-little-3301 .l33talk p:nth-child(even){margin-left:12%}
+#pie-little-3301 .l33passport,#pie-little-3301 .l33soundgame{background:var(--panel2);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+#pie-little-3301 .l33score{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#pie-little-3301 progress{width:100%;height:16px;accent-color:var(--pri);margin:7px 0 12px}
+#pie-little-3301 .l33missions,#pie-little-3301 .l33soundsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+#pie-little-3301 .l33mission{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);background:var(--panel);border-radius:12px;cursor:pointer;min-height:78px}
+#pie-little-3301 .l33mission input{width:23px;height:23px;min-width:23px;accent-color:var(--pri);cursor:pointer}
+#pie-little-3301 .l33emoji{font-size:28px;flex-shrink:0}
+#pie-little-3301 small{display:block;font-size:13px;line-height:1.45;color:var(--mut)}
+#pie-little-3301 .l33reward{padding:12px;background:var(--panel);border:2px solid var(--pri);border-radius:12px;font-size:18px;font-weight:800}
+#pie-little-3301 .l33soundsteps>div{background:var(--panel2);padding:12px;border:1px solid var(--bd);border-radius:12px}
+#pie-little-3301 .l33soundsteps span{display:block;font-size:26px}
+#pie-little-3301 .l33stars{font-size:clamp(24px,5vw,34px);color:var(--deep);font-weight:800;margin:4px 0}
+#pie-little-3301 .l33btn{font:inherit;font-weight:750;background:var(--gbtn);color:white;border:1px solid transparent;border-radius:12px;padding:10px 16px;min-height:44px;margin:3px 0;cursor:pointer}
+#pie-little-3301 .l33ghost{background:var(--panel);color:var(--ink);border-color:var(--bd)}
+#pie-little-3301 .l33btn:disabled{opacity:.5;cursor:default}
+#pie-little-3301 :focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+#pie-little-3301 .l33note ol{padding-inline-start:22px;margin-bottom:10px}
+#pie-little-3301 .l33note li{margin:5px 0}
+#pie-little-3301 [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1191,7 +1228,7 @@ function dash(){
   const my=(S.v[key]||{}).my||"";
   const cards=PER.map(p=>{const o=getE(p.id),c=cnt(o),pr=personaPrompts(p);
     return `<button class="pcard" data-p="${p.id}" style="border-left-color:${"hsl(350 89% 60%)"}"><div class="hd"><span class="dot" style="background:${CIRC[p.c]};width:42px;height:42px;font-size:14px">${String(p.n).padStart(2,"0")}</span><div><small>PERSONA ${String(p.n).padStart(2,"0")}</small><h3>${p.name}</h3></div></div>
-    <p><b style="color:var(--ink)">Application · </b>${esc(pr.a)}</p><div class="bar"><i style="width:${c/3*100}%"></i></div>
+    <p><b style="color:var(--ink)">Application · </b>${esc(pr.a)}</p>${PIE_LITTLE_3301.match(key,p.id)?'<span class="chip ok">✨ The Superpower of Love · Play now</span>':""}<div class="bar"><i style="width:${c/3*100}%"></i></div>
     <div class="ft"><span class="chip ${c===3?"ok":c?"wip":""}">${c===3?"Complete":c?"In progress "+c+"/3":"Not started"}</span><span>${o.p?"pulse "+o.p+"/5":""}</span><span style="margin-left:auto">${p.band}</span></div></button>`}).join("");
   $("#C").innerHTML=`
   <div class="eyebrow">Read · Reflect · Apply — Discovery · Understanding · Application</div>
@@ -1250,6 +1287,55 @@ function dash(){
   bindLms();
 }
 
+
+/* SB 03.03.01 · Category 01 / Persona 01: a self-contained, EEE learning experience. */
+const PIE_LITTLE_3301=(()=>{
+  const vr="sb/3/3/1", person="nep-a", storage="pie108.sb33.1.nep-a.helper";
+  let done=[false,false,false,false], rounds=0;
+  try{const p=JSON.parse(localStorage.getItem(storage)||"null");if(Array.isArray(p)&&p.length===4)done=p.map(Boolean)}catch{}
+  const match=(key,id)=>key===vr&&id===person;
+  const missions=[
+    ["👣","Walk together","Hold your partner’s hand, if they want. Take ten giant steps."],
+    ["🌱","Discover","Find a thirsty plant. Give it a little water with your grown-up."],
+    ["🧸","Help","Find three scattered toys. Put them away together."],
+    ["💗","Spread joy","Offer your family a big hug or a high five. Say, “I am a super helper!”"]
+  ];
+  function html(key,id){
+    if(!match(key,id))return "";
+    return '<section id="pie-little-3301" aria-labelledby="pie-little-title" lang="en">'+
+    '<header class="l33hero"><div class="l33tag">SB 03.03.01 · Category 01 · Persona 01 · Ages 3–8</div><h2 id="pie-little-title">The Superpower of Love</h2><p>Uddhava tells Vidura how Krishna and His brother Balarama went to Mathura to help their worried parents.</p><p><b>Krishna uses His strength to protect, care for and comfort those He loves.</b></p><div class="l33eee"><span>💗 Emotion · Feel the love</span><span>✨ Exaggeration · Imagine big</span><span>👣 Embodiment · Act it out</span></div></header>'+
+    '<article class="l33card"><div class="l33ey">01 · The Core Lesson</div><h3>💗 A heart as big as a mountain!</h3><p class="l33lesson">“Krishna is my forever friend, and I can be strong by being kind!”</p><p>Imagine a heart bigger than a mountain. A heart full of love for everyone!</p><p><b>Try it:</b> Hug yourself. Stretch your arms wide.</p><small>Emotion: Feel loved. Exaggeration: A mountain-sized heart. Embodiment: Stretch and hug.</small><p class="l33anchor">Verse connection: śam — Krishna’s wish for His parents’ well-being.</p></article>'+
+    '<article class="l33card"><div class="l33ey">02 · The Fix-It Conversation · 2 minutes</div><h3>🧸 When a favourite toy breaks</h3><div class="l33talk"><p><b>Child:</b> Oh no! My teddy is broken!</p><p><b>Parent:</b> You love Teddy, don’t you?</p><p><b>Child:</b> Yes!</p><p><b>Parent:</b> Krishna’s mummy and daddy were worried too. Krishna and His brother came to help.</p><p><b>Child:</b> Can we help Teddy?</p><p><b>Parent:</b> Yes! We can be helpers too. Toys can break. Krishna’s love stays. Come. Let’s fix Teddy together!</p></div><p class="l33anchor">Verse connection: cikīrṣayā śam — wanting to help loved ones feel better.</p></article>'+
+    '<article class="l33card"><div class="l33ey">03 · The Living Nature Walk · 3–5 minutes</div><h3>👣 The Two Super Helpers</h3><p>Become a little helper like Krishna and Balarama. Try each mission with a grown-up. Tick it when you finish!</p><div class="l33passport"><div class="l33score"><b>My Little Helper Passport</b><span data-l33-count aria-live="polite"></span></div><progress data-l33-progress max="4" value="0" aria-label="Completed helper missions"></progress><div class="l33missions">'+missions.map((m,i)=>'<label class="l33mission"><input type="checkbox" data-l33-mission="'+i+'"><span class="l33emoji" aria-hidden="true">'+m[0]+'</span><span><b>Mission '+(i+1)+' — '+m[1]+'</b><small>'+m[2]+'</small></span></label>').join("")+'</div><p class="l33reward" data-l33-reward role="status" hidden>🏅 Little Kindness Hero! You used your strength to help!</p><button type="button" class="l33btn l33ghost" data-l33-reset>Play again</button></div><p class="l33anchor">Verse connection: Baladeva-saṁyutaḥ — Krishna went with Balarama; ojasā — great strength.</p></article>'+
+    '<article class="l33card"><div class="l33ey">04 · The Fearless Sound Drill · 60 seconds</div><h3>🎵 The Brave Brothers Call</h3><p>Are you afraid of the dark? Ask your grown-up to sit with you. The two brothers helped their frightened parents feel reassured.</p><div class="l33soundsteps"><div><span>🌸</span><b>Breathe</b><small>Smell an imaginary flower.</small></div><div><span>🎵</span><b>Call</b><small>Say Krishna! Balarama!</small></div><div><span>💗</span><b>Feel</b><small>Put a hand on your heart.</small></div><div><span>🤝</span><b>Smile</b><small>Hold your grown-up’s hand, if you like.</small></div></div><div class="l33call"><p><b>Parent:</b> Krishna!</p><p><b>Child:</b> Balarama!</p><p><b>Together:</b> We can be brave. We can be kind!</p></div><div class="l33soundgame"><p data-l33-round role="status"></p><div class="l33stars" data-l33-stars aria-hidden="true">☆ ☆ ☆</div><button type="button" class="l33btn" data-l33-next>We said it!</button> <button type="button" class="l33btn l33ghost" data-l33-replay>Start again</button></div><p class="l33anchor">Verse connection: the purport’s account of Krishna and Balarama reassuring their frightened parents.</p></article>'+
+    '<footer class="l33note"><h3>For parents &amp; educators</h3><p>The intense encounter with Kamsa is reframed as protection, cooperation and courage. These games and analogies are age-appropriate teaching adaptations, not practices prescribed by the verse. Sacred sound complements a caregiver’s reassurance and physical safety.</p><p><a href="https://vedabase.io/en/library/sb/3/3/1/" target="_blank" rel="noopener">Read the original verse, translation and purport on Vedabase ↗</a></p><h3>Verse anchors:</h3><ol><li>Core Lesson: śam — well-being; strength used to protect loved ones.</li><li>Fix-It Conversation: cikīrṣayā śam — the desire to help one’s parents.</li><li>Living Nature Walk: Baladeva-saṁyutaḥ and ojasā — togetherness and strength.</li><li>Fearless Sound Drill: the purport’s account of the brothers reassuring their frightened parents.</li></ol><small>Play in your own voice. No microphone, account, or AI service is needed. Mission ticks stay in this browser when storage is available.</small></footer></section>';
+  }
+  function bind(root){
+    if(!root)return;
+    const q=s=>root.querySelector(s),boxes=[...root.querySelectorAll("[data-l33-mission]")];
+    function paintMissions(){
+      boxes.forEach((b,i)=>b.checked=done[i]);
+      const n=done.filter(Boolean).length;
+      q("[data-l33-count]").textContent=n+"/4 missions";
+      q("[data-l33-progress]").value=n;
+      q("[data-l33-reward]").hidden=n!==4;
+    }
+    function store(){try{localStorage.setItem(storage,JSON.stringify(done))}catch{}}
+    boxes.forEach((b,i)=>b.onchange=()=>{done[i]=b.checked;store();paintMissions()});
+    q("[data-l33-reset]").onclick=()=>{done=[false,false,false,false];store();paintMissions();boxes[0].focus()};
+    const prompts=["Round 1 of 3 · Say it in a little whisper.","Round 2 of 3 · Say it in your normal voice.","Round 3 of 3 · Say it with a big, happy smile.","You did it! Three brave brothers calls. It is okay to still feel scared. Stay with your grown-up."];
+    function paintSound(){
+      q("[data-l33-round]").textContent=prompts[rounds];
+      q("[data-l33-stars]").textContent=Array.from({length:3},(_,i)=>i<rounds?"★":"☆").join(" ");
+      q("[data-l33-next]").disabled=rounds===3;
+    }
+    q("[data-l33-next]").onclick=()=>{if(rounds<3)rounds++;paintSound();if(rounds===3)q("[data-l33-replay]").focus()};
+    q("[data-l33-replay]").onclick=()=>{rounds=0;paintSound();q("[data-l33-next]").focus()};
+    paintMissions();paintSound();
+  }
+  return {match,html,bind};
+})();
+
 function journal(p){
   const o=getE(p.id),pr=personaPrompts(p),key=vkey(),i=PER.indexOf(p);
   const Q=[["d","D","Discovery",pr.d],["u","U","Understanding",pr.u],["a","A","Application",pr.a]];
@@ -1260,12 +1346,14 @@ function journal(p){
   ${cxWelcome(p)}
   <div class="vbox"><b>${curLab()}</b> — ${esc(CTX[key]||"Open the verse on Vedabase and read the translation and purport.")} <a href="${V(key)}" target="_blank" rel="noopener">Read ↗</a> <button class="btn g" data-vb style="padding:3px 10px;font-size:12px">Read inline</button>
    ${(S.v[key]||{}).my?`<div style="margin-top:8px;color:var(--mut)">In my words: ${esc(S.v[key].my)}</div>`:""}</div>
+  ${PIE_LITTLE_3301.html(key,p.id)}
   <div class="lmsb">${LMSMODE?"Scratch notes only. Write your final response in your LMS.":"These are your notes."} <button class="btn" data-copyj style="padding:3px 12px;font-size:12px;margin-left:8px">Copy this journal</button></div>
   ${Q.map(([f,L,n,txt])=>`<div class="q"><h4><span class="L">${L}</span>${n}</h4><p>${esc(txt)}</p>${f==="a"?lvH:""}<textarea class="fld" data-f="${f}" placeholder="Write your ${n.toLowerCase()} notes…">${esc(o[f])}</textarea><div class="cc" id="cc-${f}">${o[f].trim()?o[f].trim().split(/\s+/).length:0} words</div></div>`).join("")}
   <div class="q"><h4><span class="L">♡</span>My one practice this week</h4><input class="fld" id="wk" value="${esc(o.w||"")}" placeholder="One small, specific commitment"></div>
   <div class="q"><h4><span class="L">☼</span>Well-being pulse</h4><p>How settled and connected does my heart feel after this reflection? (1 low – 5 high)</p><div class="pulse">${[1,2,3,4,5].map(n=>`<button data-pl="${n}" class="${o.p===n?"on":""}">${n}</button>`).join("")}</div></div>
   ${cxPanel(p)}
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="cc1">Copy this entry</button><button class="btn" id="bk2">Save &amp; back to dashboard</button></div>`;
+  PIE_LITTLE_3301.bind($("#pie-little-3301"));
   $("#bk").onclick=$("#bk2").onclick=()=>{view="dash";pid=null;render();window.scrollTo(0,0)};
   $("#pp").onclick=()=>openJ(PER[(i+15)%16].id);$("#np2").onclick=()=>openJ(PER[(i+1)%16].id);
   document.querySelectorAll("textarea[data-f]").forEach(t=>t.oninput=()=>{setE(p.id,t.dataset.f,t.value);$("#cc-"+t.dataset.f).textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words";renderR();renderL()});
@@ -1667,6 +1755,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="."||k===","){const cur=pid?PER.findIndex(p=>p.id===pid):(k==="."?-1:0);openJ(PER[(cur+(k==="."?1:15))%16].id)}
 });
 const h0=parseKey(location.hash.slice(1));if(h0)S.verse=h0;
+if(h0&&PIE_LITTLE_3301.match(vkey(),qs.get("persona"))){view="journal";pid="nep-a";}
 if(EMBED)try{window.parent.postMessage({source:"PIE108",type:"PIE108_READY",version:1},LMS_ORIGIN)}catch(e){}
 render();
 </script>
