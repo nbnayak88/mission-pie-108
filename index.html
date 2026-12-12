@@ -387,6 +387,9 @@ body.dark .tsim{background:hsl(35 40% 12%);color:hsl(35 90% 75%)}
 <div class="toast" id="toast"></div>
 
 <script src="six-sages.js?v=product-tour"></script>
+<link rel="stylesheet" href="chapter-3-studio.css?v=1">
+<script src="chapter-3-data.js?v=1"></script>
+<script src="chapter-3-studio.js?v=1"></script>
 <script>
 /* ============ CONSTANTS ============ */
 const VB="https://vedabase.io/en/library/",V=k=>VB+k+"/";
@@ -1197,6 +1200,7 @@ function dash(){
   <div class="vbar"><button class="btn g" id="pvb">◀ Prev</button><div class="pick">${picker()}</div><button class="btn g" id="nxb">Next ▶</button><a class="btn" href="${V(key)}" target="_blank" rel="noopener">Read on Vedabase ↗</a><button class="btn g" id="vbb">Read inline</button></div>
   ${browseHTML()}
   ${key==="sb/1/1/1" ? PIE_SAGES.html() : ""}
+  ${typeof PIE_CHAPTER_3!=="undefined" ? PIE_CHAPTER_3.html(key) : ""}
   ${demoHTML()}${actHTML()}
   <div style="margin-top:12px"><label class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Verse in my own words (shared by all 16 journals)</label><textarea class="fld" id="my" style="min-height:70px" placeholder="Write the verse's message in one or two lines…">${esc(my)}</textarea></div>
   ${stats()}
@@ -1218,6 +1222,20 @@ function dash(){
   ${tourCallHTML()}`;
   const sages=$("#sages-module");
   if(sages) PIE_SAGES.bind(sages,openJ,PER);
+  const chapter3=$("#pie-chapter-3");
+  if(chapter3) PIE_CHAPTER_3.bind(chapter3,{
+    key, people:PER, initialPersona:S.lp,
+    go:n=>{setVerse("sb",["3","3",String(n)]);requestAnimationFrame(()=>{const area=$("#pie-chapter-3");if(area){area.scrollIntoView({block:"start"});area.querySelector("[data-c3-jump]")?.focus({preventScroll:true})}})},
+    open:openJ,
+    save:(id,draft)=>{
+      if(vkey()!==key||!PER.some(p=>p.id===id))return false;
+      const j=eKey(id),before=S.e[j],entry={...getE(id)};
+      for(const f of ["d","u","a"]){const note=String(draft[f]||"").trim();if(note)entry[f]=(entry[f]?.trim()?entry[f]+"\n\n":"")+note}
+      entry.t=Date.now();S.e[j]=entry;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(before)S.e[j]=before;else delete S.e[j];return false}
+      renderL();renderR();return true;
+    }
+  });
   bindPicker();demoStart();
   document.querySelectorAll(".vc").forEach(e=>e.onclick=()=>setVerse(b,[...S.verse.p.slice(0,bk(b).len-1),e.dataset.v]));
   $("#pvb").onclick=()=>stepVerse(-1);$("#nxb").onclick=()=>stepVerse(1);
