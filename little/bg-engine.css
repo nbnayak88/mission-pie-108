@@ -98,3 +98,8 @@
 .pie-gita .glbuilt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:12px;border:2px dashed var(--pri);border-radius:14px;background:var(--panel);min-height:64px;font-size:clamp(22px,5vw,32px)}
 .pie-gita .glbig{font-size:clamp(30px,7vw,44px)}
 .pie-gita .glbigtext{font-size:clamp(20px,3.6vw,28px);font-weight:800;color:var(--deep)}
+/* Game: sort it */
+.pie-gita .glbaskets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pie-gita .glsorted{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.pie-gita .glsorted>div{padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--panel);font-size:14px}
+.pie-gita .glsorted ul{margin:6px 0 0;padding-inline-start:18px}

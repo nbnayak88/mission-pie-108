@@ -12,7 +12,8 @@ window.PIE_GITA=(()=>{
     "bg/1/5":"The Hero Team",
     "bg/1/6":"Brave Little Hearts",
     "bg/1/7":"Listen and Take Note",
-    "bg/1/8":"One Big Family Tree"
+    "bg/1/8":"One Big Family Tree",
+    "bg/1/9":"Good Company"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -395,6 +396,41 @@ window.PIE_GITA=(()=>{
       q("[data-li-do]").onclick=()=>answer(true);q("[data-li-still]").onclick=()=>answer(false);
       easy.onchange=()=>{st={i:0,easy:easy.checked};save();paint()};
       q("[data-li-reset]").onclick=()=>{st={i:0,easy:easy.checked};save();paint();q("[data-li-do]").focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Sort It ----------
+     One card at a time; tap the basket it belongs in. Easy mode plays the first few cards. */
+  game("sort",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-so-text aria-live="polite"></span></div><progress data-so-prog max="1" value="0" aria-label="Cards sorted"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-so-easy> Easy mode: '+c.easy+' cards</label></div>'+
+      '<div class="gltell"><p class="glking glbigtext" data-so-card aria-live="polite"></p><div class="glbaskets">'+c.baskets.map(b=>'<button type="button" class="glpair" data-so-b="'+b.id+'"><span aria-hidden="true">'+b.emoji+'</span> '+esc(b.label)+'</button>').join("")+'</div></div>'+
+      '<div class="glsorted">'+c.baskets.map(b=>'<div><b>'+b.emoji+' '+esc(b.label)+'</b><ul data-so-in="'+b.id+'"></ul></div>').join("")+'</div>'+
+      '<p class="glfeedback" data-so-fb role="status"></p><p class="l33reward" data-so-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-so-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),C=c.cards,easy=q("[data-so-easy]");
+      let st={i:0,easy:false};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){const e=s.easy===true,n=e?c.easy:C.length;if(Number.isInteger(s.i)&&s.i>=0&&s.i<=n)st={i:s.i,easy:e}}}catch{}
+      easy.checked=st.easy;
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const N=()=>st.easy?c.easy:C.length,done=()=>st.i>=N();
+      function paint(m){
+        q("[data-so-prog]").max=N();q("[data-so-prog]").value=st.i;
+        q("[data-so-text]").textContent=done()?"All sorted!":(st.i+1)+" of "+N();
+        q("[data-so-card]").textContent=done()?"🎉":C[st.i].t;
+        root.querySelectorAll("[data-so-b]").forEach(b=>b.disabled=done());
+        c.baskets.forEach(b=>{q('[data-so-in="'+b.id+'"]').innerHTML=C.slice(0,st.i).filter(x=>x.to===b.id).map(x=>'<li>'+esc(x.t)+'</li>').join("")});
+        q("[data-so-reward]").hidden=!done();
+        q("[data-so-fb]").textContent=m||(done()?c.winMsg:c.startMsg);
+      }
+      root.querySelectorAll("[data-so-b]").forEach(b=>b.onclick=()=>{if(done())return;const x=C[st.i];
+        if(b.dataset.soB===x.to){st.i++;save();if(done()){paint(x.msg+" "+c.winMsg);api.win();q("[data-so-reset]").focus()}else paint(x.msg)}
+        else paint(x.wrong||c.wrongMsg)});
+      easy.onchange=()=>{st={i:0,easy:easy.checked};save();paint()};
+      q("[data-so-reset]").onclick=()=>{st={i:0,easy:easy.checked};save();paint();const f=root.querySelector("[data-so-b]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });
