@@ -19,7 +19,7 @@ PIE_GITA.define("bg/3/34",{
     anchor:"Verse connection: indriyasyendriyasyārthe rāga-dveṣau vyavasthitau, tayor na vaśam āgacchet — do not come under the control of attachment and aversion, tau hy asya paripanthinau, for they are obstacles. The bossy pullers are our own picture."
   },
   fix:{
-    title:"🥦 “I HATE peas, and I LOVE screens. That’s that!”",
+    title:"📺 “I HATE bedtime, and I LOVE cartoons. That’s that!”",
     talk:[
       ["Child","I hate going to bed early, and I love watching cartoons. So I should get my way!"],
       ["Grown-up","Those feelings are strong! Who’s the boss of what you do: the ‘love it’ and ‘hate it’ voices, or you?"],
