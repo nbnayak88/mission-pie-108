@@ -3030,7 +3030,7 @@ const PIE_LITTLE_3326=(()=>{
       const done=matched.length===4;
       q("[data-l326-progress-text]").textContent=matched.length+"/4 pairs";
       q("[data-l326-progress]").value=matched.length;
-      cards.forEach((c,i)=>{const id=deck[i][0],isM=matched.includes(id),isO=open.includes(i),show=isM||isO||easy.checked;
+      cards.forEach((c,i)=>{const id=deck[i][0],isM=matched.includes(id)||pending===id,isO=open.includes(i),show=isM||isO||easy.checked;
         c.classList.toggle("l326up",show);c.classList.toggle("l326matched",isM);c.classList.toggle("l326open",isO&&!isM);
         c.querySelector("[data-l326-face]").textContent=show?text(i):"❓";
         c.setAttribute("aria-label",show?text(i)+(isM?", matched":""):"Card "+(i+1)+", face down");
