@@ -135,7 +135,8 @@ window.PIE_GITA=(()=>{
     "bg/3/18":"Under Krishna’s Umbrella",
     "bg/3/19":"Krishna’s Happy Messenger",
     "bg/3/20":"Little Ones Are Watching",
-    "bg/3/21":"In the Footsteps of Great Devotees"
+    "bg/3/21":"In the Footsteps of Great Devotees",
+    "bg/3/22":"Krishna Has Everything, Yet He Helps"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
