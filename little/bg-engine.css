@@ -75,3 +75,9 @@
 .pie-gita .glpair[aria-pressed=true]{border-color:var(--deep);background:var(--panel2)}
 .pie-gita .glpair.glok{border-color:#13784d;color:#13784d;cursor:default}
 .pie-gita .glpair:disabled:not(.glok){opacity:.55;cursor:default}
+/* Game: step by step */
+.pie-gita .glsteps{margin:6px 0;padding-inline-start:26px;min-height:8px}
+.pie-gita .glsteps li{margin:4px 0;font-weight:700;color:#13784d}
+.pie-gita .glcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px}
+.pie-gita .glpair.glhintb{animation:glsparkle 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pie-gita .glpair.glhintb{animation:none;border-style:dashed;border-color:var(--pri)}}

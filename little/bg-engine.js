@@ -6,7 +6,8 @@ window.PIE_GITA=(()=>{
   /* Built lessons, in Gita order: key -> title. Add one line per finished lesson. */
   const DONE={
     "bg/1/1":"Sañjaya’s Faraway Eyes",
-    "bg/1/2":"Feelings Peek Out"
+    "bg/1/2":"Feelings Peek Out",
+    "bg/1/3":"Teachers Share Their Light"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -197,6 +198,45 @@ window.PIE_GITA=(()=>{
         if(o.ok){st.fin=true;save();paint(o.msg+" "+c.winMsg);api.win();q("[data-mt-reset]").focus()}else paint(o.msg)});
       easy.onchange=()=>{st={easy:easy.checked,done:[],fin:false};pick=-1;save();paint(easy.checked?"Easy mode: "+set().length+" pairs.":"All "+P.length+" pairs.")};
       q("[data-mt-reset]").onclick=()=>{st={easy:easy.checked,done:[],fin:false};pick=-1;save();paint();const f=root.querySelector("[data-mt-a]");if(f)f.focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Step by Step ----------
+     Each set is a little job; tap its steps in the right order. Easy mode makes the next step sparkle. */
+  game("order",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-or-text aria-live="polite"></span></div><progress data-or-prog max="1" value="0" aria-label="Steps placed"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-or-easy> Easy mode: the next step sparkles</label></div>'+
+      '<p class="glking" data-or-name></p><ol class="glsteps" data-or-done aria-label="Steps in order"></ol><div class="glcards" role="group" aria-label="Step cards" data-or-cards></div>'+
+      '<p class="glfeedback" data-or-fb role="status"></p><p class="l33reward" data-or-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-or-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),S=c.sets,easy=q("[data-or-easy]"),total=S.reduce((a,x)=>a+x.steps.length,0);
+      let st={set:0,placed:0};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&Number.isInteger(s.set)&&s.set>=0&&s.set<=S.length&&Number.isInteger(s.placed)&&s.placed>=0&&(s.set===S.length?s.placed===0:s.placed<S[s.set].steps.length))st={set:s.set,placed:s.placed}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const done=()=>st.set===S.length;
+      const mix=n=>{const a=[...Array(n).keys()];return a.map((_,i)=>a[(i*3+1)%n])};
+      function paint(m){
+        const before=S.slice(0,Math.min(st.set,S.length)).reduce((a,x)=>a+x.steps.length,0);
+        q("[data-or-prog]").max=total;q("[data-or-prog]").value=before+st.placed;
+        q("[data-or-text]").textContent=done()?"All taught!":"Job "+(st.set+1)+" of "+S.length;
+        if(done()){q("[data-or-name]").textContent="";q("[data-or-done]").innerHTML="";q("[data-or-cards]").innerHTML=""}
+        else{const set=S[st.set],order=mix(set.steps.length);
+          q("[data-or-name]").textContent="Teach: "+set.name;
+          q("[data-or-done]").innerHTML=set.steps.slice(0,st.placed).map(x=>'<li><span aria-hidden="true">'+x.emoji+'</span> '+esc(x.label)+'</li>').join("");
+          q("[data-or-cards]").innerHTML=order.filter(i=>i>=st.placed).map(i=>'<button type="button" class="glpair'+(easy.checked&&i===st.placed?" glhintb":"")+'" data-or-card="'+i+'"><span aria-hidden="true">'+set.steps[i].emoji+'</span> '+esc(set.steps[i].label)+'</button>').join("");
+          root.querySelectorAll("[data-or-card]").forEach(b=>b.onclick=()=>{const i=+b.dataset.orCard;
+            if(i===st.placed){st.placed++;let msg="Yes! Next step?";
+              if(st.placed===set.steps.length){msg=set.doneMsg;st.set++;st.placed=0;if(done()){save();paint(msg+" "+c.winMsg);api.win();q("[data-or-reset]").focus();return}msg+=" Now teach the next one."}
+              save();paint(msg);const f=root.querySelector("[data-or-card]");if(f)f.focus()}
+            else paint(c.wrongMsg)})}
+        q("[data-or-reward]").hidden=!done();
+        q("[data-or-fb]").textContent=m||(done()?c.winMsg:st.placed?"What comes next?":c.startMsg);
+      }
+      easy.onchange=()=>paint();
+      q("[data-or-reset]").onclick=()=>{st={set:0,placed:0};save();paint();const f=root.querySelector("[data-or-card]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });
