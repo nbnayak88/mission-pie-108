@@ -92,7 +92,8 @@ window.PIE_GITA=(()=>{
     "bg/2/47":"I Do My Part, the Fruit Is Krishna’s",
     "bg/2/48":"Balanced Like a Yogi",
     "bg/2/49":"Don’t Hide My Treasure",
-    "bg/2/50":"Every Job Becomes Art"
+    "bg/2/50":"Every Job Becomes Art",
+    "bg/2/51":"The Lotus-Feet Boat"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
