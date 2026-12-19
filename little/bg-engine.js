@@ -63,7 +63,8 @@ window.PIE_GITA=(()=>{
     "bg/2/17":"The Tiny Spark That Fills Me Up",
     "bg/2/18":"The Light Inside My Lantern",
     "bg/2/19":"Gentle With Every Creature",
-    "bg/2/20":"My Soul Has No Birthday"
+    "bg/2/20":"My Soul Has No Birthday",
+    "bg/2/21":"The Right Use of Everything"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
