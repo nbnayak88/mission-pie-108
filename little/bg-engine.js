@@ -20,7 +20,8 @@ window.PIE_GITA=(()=>{
     "bg/1/13":"The Big Sound Surprise",
     "bg/1/14":"Krishna’s Chariot",
     "bg/1/15":"Names Full of Meaning",
-    "bg/1/16-18":"Kind and True Words"
+    "bg/1/16-18":"Kind and True Words",
+    "bg/1/19":"Safe in Krishna’s Shelter"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -276,11 +277,11 @@ window.PIE_GITA=(()=>{
       function paint(m){
         q("[data-pa-prog]").max=N;q("[data-pa-prog]").value=st.pos;
         q("[data-pa-text]").textContent=done()?"Made it!":st.pos+"/"+N+" stones";
-        q("[data-pa-path]").innerHTML=c.stones.map((x,i)=>'<li class="'+(i<st.pos?"glpast":i===st.pos?"glnext":"")+'" aria-label="Stone '+(i+1)+(i<st.pos?", crossed":x.block?", has a block":"")+'">'+(i<st.pos?(x.block?"🌼":"✓"):(x.block?"🧱":x.emoji||"🪨"))+'</li>').join("")+'<li class="glgoal" aria-label="Goal">'+c.goal+'</li>';
+        q("[data-pa-path]").innerHTML=c.stones.map((x,i)=>'<li class="'+(i<st.pos?"glpast":i===st.pos?"glnext":"")+'" aria-label="Stone '+(i+1)+(i<st.pos?", crossed":x.block?", has a block":"")+'">'+(i<st.pos?(x.block?(c.clearEmoji||"🌼"):"✓"):(x.block?(c.blockEmoji||"🧱"):x.emoji||"🪨"))+'</li>').join("")+'<li class="glgoal" aria-label="Goal">'+c.goal+'</li>';
         const s=c.stones[st.pos],asking=!done()&&st.ask;
         q("[data-pa-hop]").hidden=done()||asking;
         q("[data-pa-ask]").hidden=!asking;
-        if(asking){q("[data-pa-q]").textContent="🧱 "+s.block.text;
+        if(asking){q("[data-pa-q]").textContent=(c.blockEmoji||"🧱")+" "+s.block.text;
           const o=[[s.block.good,1],[s.block.bad,0]];if(st.pos%2)o.reverse();
           q("[data-pa-opts]").innerHTML=o.map(x=>'<button type="button" class="l33btn l33ghost" data-pa-say="'+x[1]+'">'+(easy.checked&&x[1]?"🌼 ":"💬 ")+esc(x[0])+'</button>').join("");
           root.querySelectorAll("[data-pa-say]").forEach(b=>b.onclick=()=>{if(b.dataset.paSay==="1"){st.pos++;st.ask=false;save();paint(s.block.goodMsg+(done()?" "+c.winMsg:""));if(done()){api.win();q("[data-pa-reset]").focus()}else q("[data-pa-hop]").focus()}else paint(s.block.badMsg)})}
