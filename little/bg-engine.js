@@ -127,7 +127,8 @@ window.PIE_GITA=(()=>{
     "bg/3/10":"The Happy Kīrtana Gift",
     "bg/3/11":"Krishna’s Helpers and Me",
     "bg/3/12":"Offer It Back with Thanks",
-    "bg/3/13":"Krishna’s Plate Comes First"
+    "bg/3/13":"Krishna’s Plate Comes First",
+    "bg/3/14":"The Wheel of Rain and Grain"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
