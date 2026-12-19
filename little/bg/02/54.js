@@ -93,7 +93,7 @@ PIE_GITA.define("bg/2/54",{
     paras:[
       "In Bhagavad-gītā 2.54, Arjuna asks Kṛṣṇa what the symptoms are of one whose consciousness is merged in transcendence: how does he speak, what is his language, how does he sit and how does he walk?",
       "In the purport, Śrīla Prabhupāda explains that just as a rich man, a diseased man or a learned man has particular symptoms, a man in Kṛṣṇa consciousness has specific symptoms in talking, walking, thinking and feeling, which can be known from the Bhagavad-gītā. Speech is the most important quality; a fool is undiscovered until he speaks. The immediate symptom of a Kṛṣṇa conscious person is that he speaks only of Kṛṣṇa and matters relating to Him; other symptoms follow automatically, as the following verses describe.",
-      "This verse opens the section on the sthita-prajña, the person of steady wisdom, which runs to the end of the chapter. For this age group we focus on Arjuna’s curious question and on the first sign: talking about Kṛṣṇa. We have left out the saying about a fool, so that children don’t use it to label others.",
+      "This verse opens the section on the sthita-prajña, the person of steady wisdom, which runs to the end of the chapter. For this age group we focus on Arjuna’s curious question and on the first sign: talking about Kṛṣṇa. The purport’s saying about a fool is kept out of the children’s activities, so that children don’t use it to label others.",
       "Some children are naturally quiet. Speaking about Kṛṣṇa can be a whisper, a song or a drawing. Every movement is optional, and a seated version is fine."
     ],
     anchors:[
