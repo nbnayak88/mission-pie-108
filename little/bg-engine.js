@@ -142,7 +142,8 @@ window.PIE_GITA=(()=>{
     "bg/3/25":"Same Outside, Different Inside",
     "bg/3/26":"Gentle Invitations, Not Bossy Words",
     "bg/3/27":"“I Did It ALL By Myself!”?",
-    "bg/3/28":"I Know Who I Am"
+    "bg/3/28":"I Know Who I Am",
+    "bg/3/29":"Quiet Practice, Kind Sharing"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
