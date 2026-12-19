@@ -17,7 +17,8 @@ window.PIE_GITA=(()=>{
     "bg/1/10":"The Bragging Balloon",
     "bg/1/11":"A Circle of Care",
     "bg/1/12":"Grandpa’s Lion Roar",
-    "bg/1/13":"The Big Sound Surprise"
+    "bg/1/13":"The Big Sound Surprise",
+    "bg/1/14":"Krishna’s Chariot"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -110,7 +111,7 @@ window.PIE_GITA=(()=>{
     },
     bind(root,c,api){
       const q=s=>root.querySelector(s),tiles=[...root.querySelectorAll("[data-sp-tile]")],T=c.tiles,targets=T.map((t,i)=>t.target?i:-1).filter(i=>i>=0);
-      const fresh=()=>({un:false,open:[],told:[],mem:false,recall:[]});
+      const fresh=()=>({un:false,open:[],told:[],mem:false,recall:[]}),nm=t=>t.name.replace(/^(a|an|the)\s+/i,"").toLowerCase();
       let st=fresh(),telling=-1,ask=-1;
       const okList=(a,f)=>Array.isArray(a)?[...new Set(a.filter(f))]:[];
       try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){
@@ -155,7 +156,7 @@ window.PIE_GITA=(()=>{
       q("[data-sp-unlock]").onclick=()=>{st.un=true;save();paint(c.unlock.msg);focusFog()};
       tiles.forEach((b,i)=>b.onclick=()=>{
         if(!st.un||done()||telling>=0)return;
-        if(recalling()){if(i===ask){st.recall.push(i);save();paint(done()?c.winMsg:"Yes! You remembered the "+T[i].name.toLowerCase()+".");if(done())win();else focusFog()}else paint("Not that spot. Think back… where did you see the "+T[ask].name.toLowerCase()+"?");return}
+        if(recalling()){if(i===ask){st.recall.push(i);save();paint(done()?c.winMsg:"Yes! You remembered the "+nm(T[i])+".");if(done())win();else focusFog()}else paint("Not that spot. Think back… where did you see the "+nm(T[ask])+"?");return}
         if(st.open.includes(i))return;st.open.push(i);save();const t=T[i];
         if(t.target){paint(t.found);const f=q("[data-sp-opts] button");if(f)f.focus()}else{paint(t.msg);focusFog()}});
       easy.onchange=()=>paint();
