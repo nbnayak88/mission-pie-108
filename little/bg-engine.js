@@ -125,7 +125,8 @@ window.PIE_GITA=(()=>{
     "bg/3/8":"My Daily Duties",
     "bg/3/9":"Work as a Gift for Lord Viṣṇu",
     "bg/3/10":"The Happy Kīrtana Gift",
-    "bg/3/11":"Krishna’s Helpers and Me"
+    "bg/3/11":"Krishna’s Helpers and Me",
+    "bg/3/12":"Offer It Back with Thanks"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
