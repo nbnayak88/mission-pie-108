@@ -130,7 +130,8 @@ window.PIE_GITA=(()=>{
     "bg/3/13":"Krishna’s Plate Comes First",
     "bg/3/14":"The Wheel of Rain and Grain",
     "bg/3/15":"Krishna’s Own Instructions",
-    "bg/3/16":"My Precious Human Life"
+    "bg/3/16":"My Precious Human Life",
+    "bg/3/17":"Happy From the Inside"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
