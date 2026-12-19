@@ -19,7 +19,8 @@ window.PIE_GITA=(()=>{
     "bg/1/12":"Grandpa’s Lion Roar",
     "bg/1/13":"The Big Sound Surprise",
     "bg/1/14":"Krishna’s Chariot",
-    "bg/1/15":"Names Full of Meaning"
+    "bg/1/15":"Names Full of Meaning",
+    "bg/1/16-18":"Kind and True Words"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
