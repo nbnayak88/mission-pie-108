@@ -162,7 +162,8 @@ window.PIE_GITA=(()=>{
     "bg/4/2":"Mend the Golden Chain",
     "bg/4/3":"A Secret for a Best Friend",
     "bg/4/4":"Arjuna Asks for Everyone",
-    "bg/4/5":"Krishna Remembers Everything"
+    "bg/4/5":"Krishna Remembers Everything",
+    "bg/4/6":"Krishna Appears Like the Sun"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
