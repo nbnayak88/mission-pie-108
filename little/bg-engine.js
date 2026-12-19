@@ -146,7 +146,8 @@ window.PIE_GITA=(()=>{
     "bg/3/29":"Quiet Practice, Kind Sharing",
     "bg/3/30":"Everything Is Krishna’s",
     "bg/3/31":"Keep Trying With Faith",
-    "bg/3/32":"Happy for Others, Not Envious"
+    "bg/3/32":"Happy for Others, Not Envious",
+    "bg/3/33":"My Own Nature, Turned to Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
