@@ -1,0 +1,154 @@
+/* Little Explorers · Bhagavad-gītā As It Is (Category 01 · Persona 01 · NEP A, ages 3–8)
+   One shared engine; each lesson lives in little/bg/CC/V.js and is loaded only when it is opened.
+   Lesson files call PIE_GITA.define(key, spec). Scripture paraphrases link to Vedabase; no text is copied. */
+window.PIE_GITA=(()=>{
+  const PERSONA="nep-a",VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
+  /* Built lessons, in Gita order: key -> title. Add one line per finished lesson. */
+  const DONE={
+    "bg/1/1":"Sañjaya’s Faraway Eyes"
+  };
+  /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
+  const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
+  const defs={},loading={},games={};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const BADGES="pie108.bg.nep-a.badges";
+  const badges=()=>{const b=store.get(BADGES,{});return b&&typeof b==="object"?b:{}};
+  const chOf=key=>+key.split("/")[1];
+  const pad=n=>String(n).padStart(2,"0");
+  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(x=>pad(x)).join("–")};
+  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const order=Object.keys(DONE);
+  const match=(key,id)=>id===PERSONA&&Object.prototype.hasOwnProperty.call(DONE,key);
+  const chip=(key,id)=>match(key,id)?'<span class="chip ok">✨ '+esc(DONE[key])+' · Play now</span>':"";
+  const html=(key,id)=>match(key,id)?'<section id="pie-gita" class="pie-gita" data-gita-key="'+esc(key)+'" aria-labelledby="pie-gita-title" lang="en"><p class="glload" role="status">Opening the Little Explorers lesson…</p></section>':"";
+  function load(key){
+    if(defs[key])return Promise.resolve(defs[key]);
+    if(loading[key])return loading[key];
+    return loading[key]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=file(key);s.async=true;
+      s.onload=()=>defs[key]?res(defs[key]):rej(new Error("missing"));s.onerror=()=>{delete loading[key];rej(new Error("load"))};document.head.appendChild(s)});
+  }
+  function define(key,spec){defs[key]=spec}
+  function game(type,impl){games[type]=impl}
+  /* ---------- shared blocks ---------- */
+  function journey(key){
+    const b=badges(),c=chOf(key),mine=Object.keys(b).filter(k=>b[k]).length;
+    const stamp=n=>Object.keys(b).filter(k=>b[k]&&chOf(k)===n).length>=CH[n-1];
+    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    return '<nav class="gljourney" aria-label="Gita journey map"><b>🗺️ My Gita Journey</b> <small>Chapter '+c+' of 18 · '+label(key)+' · Gita badges earned: <span data-gl-count>'+mine+'</span></small><ol>'+
+      CH.map((_,i)=>'<li class="'+(i+1===c?"glnow":"")+(stamp(i+1)?" glstamp":"")+'" title="Chapter '+(i+1)+(stamp(i+1)?" · stamp earned":"")+'">'+(stamp(i+1)?"✓":i+1)+'</li>').join("")+
+      '</ol><small>A green stop is a chapter stamp: earn every badge in that chapter to collect it.</small><div class="glnav">'+
+      (prev?'<button type="button" class="l33btn l33ghost" data-gl-go="'+prev+'">◀ '+esc(label(prev))+'</button>':"")+
+      (next?'<button type="button" class="l33btn l33ghost" data-gl-go="'+next+'">'+esc(label(next))+' ▶</button>':'<small>More Gita lessons are on the way.</small>')+'</div></nav>';
+  }
+  const anchorP=t=>t?'<p class="l33anchor">'+t+'</p>':"";
+  function hero(s){
+    return '<header class="l33hero"><div class="l33tag">'+esc(label(s.key))+' · Category 01 · Persona 01 · Ages 3–8</div><h2 id="pie-gita-title">'+s.title+'</h2>'+
+      '<p><b>Who is speaking?</b> '+s.who+'</p><p><b>What it teaches us:</b> '+s.teaches+'</p><div class="l33eee">'+s.eee.map(e=>'<span>'+e+'</span>').join("")+'</div></header>';
+  }
+  function says(s){return '<aside class="glsays" aria-label="What Śrīla Prabhupāda explains"><div class="l33ey">Śrīla Prabhupāda explains</div><p>'+s.prabhupada+'</p><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the purport on Vedabase ↗</a></small></aside>'}
+  function core(c){return '<article class="l33card"><div class="l33ey">01 · The Core Lesson</div><h3>'+c.title+'</h3><p class="l33lesson">“'+c.line+'”</p>'+c.story.map(p=>'<p>'+p+'</p>').join("")+'<p><b>Try it:</b> '+c.tryIt+'</p><small>'+c.eee+'</small>'+anchorP(c.anchor)+'</article>'}
+  function fix(f){return '<article class="l33card"><div class="l33ey">02 · The Fix-It Conversation · 2 minutes</div><h3>'+f.title+'</h3><div class="l33talk">'+f.talk.map(t=>'<p><b>'+t[0]+':</b> '+t[1]+'</p>').join("")+'</div><p><b>Try it:</b> '+f.tryIt+'</p>'+anchorP(f.anchor)+'</article>'}
+  function word(w){return '<article class="l33card"><div class="l33ey">05 · Sanskrit Word Cards · Ages 6–8</div><h3>'+w.title+'</h3><div class="glword">'+w.cards.map(c=>'<div><b lang="sa">'+c.sa+'</b><span class="glclap">👏 '+c.claps+'</span><p>'+c.means+'</p></div>').join("")+'</div><p>'+w.tryIt+'</p><small>The word meanings come from the verse’s word-for-word list on Vedabase.</small></article>'}
+  function sound(d){return '<article class="l33card"><div class="l33ey">04 · The Fearless Sound Drill · 60 seconds</div><h3>'+d.title+'</h3><p>'+d.intro+'</p><div class="l33soundsteps">'+d.steps.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join("")+'</div><div class="l33call">'+d.call.map(t=>'<p><b>'+t[0]+':</b> '+t[1]+'</p>').join("")+'</div><div class="l33soundgame"><p data-gl-round role="status"></p><div class="l33stars" data-gl-stars aria-hidden="true">☆ ☆ ☆</div><button type="button" class="l33btn" data-gl-said>We said it!</button> <button type="button" class="l33btn l33ghost" data-gl-again>Start again</button></div>'+anchorP(d.anchor)+'</article>'}
+  function home(h,s){return '<article class="l33card"><div class="l33ey">06 · Take-Home Family Card</div><div class="glhome" data-gl-card><h4>🏡 '+esc(label(s.key))+' · '+s.title+'</h4><p><b>Remember:</b> '+h.remember+'</p><p><b>This week:</b> '+h.week+'</p><p><b>Ask at dinner:</b> '+h.ask+'</p></div><div class="glnav"><button type="button" class="l33btn" data-gl-print>🖨️ Print card</button><button type="button" class="l33btn l33ghost" data-gl-copy>Copy card text</button></div><p class="glfeedback" data-gl-cardmsg role="status"></p></article>'}
+  function note(n,s){return '<footer class="l33note"><h3>For parents &amp; educators</h3>'+n.paras.map(p=>'<p>'+p+'</p>').join("")+'<p><a href="'+s.source+'" target="_blank" rel="noopener">Read the original verse, word meanings, translation and purport on Vedabase ↗</a></p><h3>Verse anchors:</h3><ol>'+n.anchors.map(a=>'<li>'+a+'</li>').join("")+'</ol><small>No microphone, account or AI service is needed. Progress stays saved in this browser when storage is available.</small></footer>'}
+  function render(root,s){
+    const g=games[s.game.type];
+    root.innerHTML=hero(s)+journey(s.key)+says(s)+core(s.core)+fix(s.fix)+
+      '<article class="l33card" data-gl-game><div class="l33ey">03 · The Living Nature Walk / Physical Game · 3–5 minutes</div><h3>'+s.game.title+'</h3><p><b>Walk first:</b> '+s.game.walk+' <b>Sitting down?</b> '+s.game.seated+'</p><p><b>Then play:</b> '+s.game.play+'</p>'+(g?g.html(s.game):'<p>This game could not load.</p>')+'<p><b>Ages 3–5:</b> '+s.game.ages35+' <b>Ages 6–8:</b> '+s.game.ages68+'</p>'+anchorP(s.game.anchor)+'</article>'+
+      sound(s.sound)+word(s.word)+home(s.home,s)+note(s.note,s);
+    const q=sel=>root.querySelector(sel);
+    root.querySelectorAll("[data-gl-go]").forEach(b=>b.onclick=()=>{const [,c,v]=b.dataset.glGo.split("/");if(typeof setVerse==="function")setVerse("bg",[c,v],true);else location.hash="bg-"+c+"-"+v});
+    const api={key:s.key,store:"pie108.bg."+s.key.split("/").slice(1).join(".")+".nep-a."+s.game.type,
+      win(){const b=badges();if(!b[s.key]){b[s.key]=1;store.set(BADGES,b)}const n=q("[data-gl-count]");if(n)n.textContent=Object.keys(badges()).filter(k=>badges()[k]).length}};
+    if(g)g.bind(q("[data-gl-game]"),s.game,api);
+    /* sound drill: three tapped rounds, never claims to hear */
+    let r=0;const pr=s.sound.prompts;
+    const paint=()=>{q("[data-gl-round]").textContent=pr[r];q("[data-gl-stars]").textContent=[0,1,2].map(i=>i<r?"★":"☆").join(" ");q("[data-gl-said]").disabled=r===3};
+    q("[data-gl-said]").onclick=()=>{if(r<3)r++;paint();if(r===3)q("[data-gl-again]").focus()};
+    q("[data-gl-again]").onclick=()=>{r=0;paint();q("[data-gl-said]").focus()};paint();
+    /* take-home card */
+    const card=q("[data-gl-card]"),msg=q("[data-gl-cardmsg]");
+    q("[data-gl-copy]").onclick=()=>{const t=card.innerText;const ok=()=>msg.textContent="Card text copied.";const no=()=>msg.textContent="Copy did not work here. You can select the card text and copy it.";
+      try{navigator.clipboard.writeText(t).then(ok,no)}catch{no()}};
+    q("[data-gl-print]").onclick=()=>{try{const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";f.setAttribute("aria-hidden","true");document.body.appendChild(f);
+      const d=f.contentWindow.document;d.open();d.write('<!doctype html><meta charset="utf-8"><title>'+esc(label(s.key))+'</title><body style="font-family:system-ui,sans-serif;padding:24px;max-width:560px"><div style="border:3px dashed #a62456;border-radius:16px;padding:18px">'+card.innerHTML+'</div><p style="font-size:12px;color:#666">PIE 108 · Little Explorers · '+esc(s.source)+'</p></body>');d.close();
+      setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch{msg.textContent="Printing is not allowed here. Use Copy card text instead."}setTimeout(()=>f.remove(),2000)},150)}catch{msg.textContent="Printing is not allowed here. Use Copy card text instead."}};
+  }
+  function bind(root){
+    if(!root)return;const key=root.dataset.gitaKey;
+    load(key).then(s=>{if(root.isConnected)render(root,Object.assign({key},s))}).catch(()=>{if(root.isConnected)root.innerHTML='<p class="glload" role="status">This lesson could not load. Check your connection and reload the page. <a href="https://vedabase.io/en/library/'+esc(key)+'/" target="_blank" rel="noopener">Read the verse on Vedabase ↗</a></p>'});
+  }
+
+  /* ---------- Game: Spot and Tell ----------
+     A foggy field; the child first asks for help to see (unlock), then taps fog to find the targets,
+     tells what they saw by picking the true sentence, and in memory mode (6–8) finds each one again. */
+  game("spot",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-sp-text aria-live="polite"></span></div><progress data-sp-prog max="1" value="0" aria-label="Steps done"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-sp-easy> Easy mode: sparkles show where to look</label><label><input type="checkbox" data-sp-mem> Memory mode (ages 6–8)</label></div>'+
+      '<button type="button" class="l33btn" data-sp-unlock>'+c.unlock.btn+'</button>'+
+      '<div class="glfield" role="group" aria-label="'+esc(c.fieldLabel)+'">'+c.tiles.map((t,i)=>'<button type="button" data-sp-tile="'+i+'"></button>').join("")+'</div>'+
+      '<div class="gltell" data-sp-tell hidden><p class="glking" data-sp-q></p><div data-sp-opts></div></div>'+
+      '<p class="glfeedback" data-sp-fb role="status"></p><p class="l33reward" data-sp-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-sp-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),tiles=[...root.querySelectorAll("[data-sp-tile]")],T=c.tiles,targets=T.map((t,i)=>t.target?i:-1).filter(i=>i>=0);
+      const fresh=()=>({un:false,open:[],told:[],mem:false,recall:[]});
+      let st=fresh(),telling=-1,ask=-1;
+      const okList=(a,f)=>Array.isArray(a)?[...new Set(a.filter(f))]:[];
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){
+        const un=s.un===true,open=un?okList(s.open,i=>Number.isInteger(i)&&i>=0&&i<T.length):[],told=okList(s.told,i=>targets.includes(i)&&open.includes(i));
+        const mem=s.mem===true,recall=told.length===targets.length&&mem?okList(s.recall,i=>targets.includes(i)):[];
+        st={un,open,told,mem,recall}}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const easy=q("[data-sp-easy]"),mem=q("[data-sp-mem]");mem.checked=st.mem;
+      const allTold=()=>st.told.length===targets.length;
+      const recalling=()=>allTold()&&st.mem&&st.recall.length<targets.length;
+      const done=()=>allTold()&&(!st.mem||st.recall.length===targets.length);
+      const pending=()=>st.open.find(i=>targets.includes(i)&&!st.told.includes(i));
+      function paint(m){
+        const max=1+targets.length*2+(st.mem?targets.length:0),val=(st.un?1:0)+st.open.filter(i=>targets.includes(i)).length+st.told.length+st.recall.length;
+        q("[data-sp-prog]").max=max;q("[data-sp-prog]").value=val;
+        q("[data-sp-text]").textContent=done()?"All told!":st.told.length+"/"+targets.length+" told";
+        q("[data-sp-unlock]").hidden=st.un;
+        const pend=pending();telling=pend===undefined?-1:pend;
+        ask=recalling()?targets.find(i=>!st.recall.includes(i)):-1;
+        tiles.forEach((b,i)=>{const t=T[i],seen=st.open.includes(i)&&!recalling();
+          b.className=seen?(t.target?"glfound":""):"glfog";
+          if(!seen&&easy.checked&&st.un&&t.target&&(recalling()?ask===i:!st.open.includes(i)))b.classList.add("glhint");
+          b.innerHTML=seen?'<span aria-hidden="true">'+t.emoji+'</span><small>'+esc(t.name)+'</small>':'<span aria-hidden="true">☁️</span>';
+          b.setAttribute("aria-label",seen?t.name:"Foggy spot "+(i+1));
+          b.disabled=!st.un||done()||telling>=0||(!recalling()&&st.open.includes(i))});
+        const tell=q("[data-sp-tell]");
+        if(telling>=0){const t=T[telling];tell.hidden=false;q("[data-sp-q]").textContent=c.tellAsk+" ("+t.name+")";
+          const opts=[[t.tell.right,1],[t.tell.silly,0]];if(telling%2)opts.reverse();
+          q("[data-sp-opts]").innerHTML=opts.map(o=>'<button type="button" class="l33btn l33ghost" data-sp-say="'+o[1]+'">💬 '+esc(o[0])+'</button>').join("");
+          q("[data-sp-opts]").querySelectorAll("[data-sp-say]").forEach(b=>b.onclick=()=>{
+            if(b.dataset.spSay==="1"){st.told.push(telling);save();const last=allTold();paint(last?(st.mem?c.memStart:c.winMsg):c.toldMsg);if(done())win();else focusFog()}
+            else paint(t.tell.sillyMsg)})}
+        else tell.hidden=true;
+        q("[data-sp-reward]").hidden=!done();
+        let def;
+        if(done())def=c.winMsg;else if(!st.un)def=c.unlock.hint;else if(telling>=0)def="Tell the king: which sentence is true?";
+        else if(ask>=0)def=c.memAsk.replace("{x}",T[ask].name);else def="Tap a foggy spot to look. "+(targets.length-st.open.filter(i=>targets.includes(i)).length)+" special things are still hidden.";
+        q("[data-sp-fb]").textContent=m||def;
+      }
+      const focusFog=()=>{const b=tiles.find(x=>!x.disabled);if(b)b.focus()};
+      const win=()=>{api.win();q("[data-sp-reset]").focus()};
+      q("[data-sp-unlock]").onclick=()=>{st.un=true;save();paint(c.unlock.msg);focusFog()};
+      tiles.forEach((b,i)=>b.onclick=()=>{
+        if(!st.un||done()||telling>=0)return;
+        if(recalling()){if(i===ask){st.recall.push(i);save();paint(done()?c.winMsg:"Yes! You remembered the "+T[i].name.toLowerCase()+".");if(done())win();else focusFog()}else paint("Not that spot. Think back… where did you see the "+T[ask].name.toLowerCase()+"?");return}
+        if(st.open.includes(i))return;st.open.push(i);save();const t=T[i];
+        if(t.target){paint(t.found);const f=q("[data-sp-opts] button");if(f)f.focus()}else{paint(t.msg);focusFog()}});
+      easy.onchange=()=>paint();
+      mem.onchange=()=>{st.mem=mem.checked;st.recall=[];save();paint(st.mem?"Memory mode on: after telling the king, find each thing again from memory.":"Memory mode off.");if(done())api.win()};
+      q("[data-sp-reset]").onclick=()=>{st=fresh();st.mem=mem.checked;save();paint();q("[data-sp-unlock]").focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  return {match,chip,html,bind,define,game,label,done:()=>Object.assign({},DONE)};
+})();
