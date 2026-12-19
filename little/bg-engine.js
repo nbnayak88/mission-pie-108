@@ -118,7 +118,8 @@ window.PIE_GITA=(()=>{
     "bg/3/1":"Krishna’s Helpers Are Busy Helpers",
     "bg/3/2":"One Clear Answer, Please",
     "bg/3/3":"Learn and Love: Two Paths to Krishna",
-    "bg/3/4":"You Grow by Doing"
+    "bg/3/4":"You Grow by Doing",
+    "bg/3/5":"Never Still, So Busy for Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
