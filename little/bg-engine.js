@@ -70,7 +70,8 @@ window.PIE_GITA=(()=>{
     "bg/2/24":"Souls Are Everywhere",
     "bg/2/25":"Invisible but Real",
     "bg/2/26":"Krishna Answers Every “What If”",
-    "bg/2/27":"What I Can’t Change, What I Can Do"
+    "bg/2/27":"What I Can’t Change, What I Can Do",
+    "bg/2/28":"Build It Up, Pack It Away"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
