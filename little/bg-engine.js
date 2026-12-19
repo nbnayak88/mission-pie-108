@@ -181,7 +181,8 @@ window.PIE_GITA=(()=>{
     "bg/4/21":"Like a Hand Helping the Whole Body",
     "bg/4/22":"Steady Whether I Win or Lose",
     "bg/4/23":"Sugar Melting into Milk",
-    "bg/4/24":"Everything Becomes Krishna’s Gift"
+    "bg/4/24":"Everything Becomes Krishna’s Gift",
+    "bg/4/25":"Give Straight to the Birthday Boy"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
