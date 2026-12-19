@@ -87,3 +87,10 @@
 .pie-gita .glpath li.glpast{border-color:#13784d}
 .pie-gita .glpath li.glnext{border-color:var(--deep);box-shadow:0 0 0 3px rgba(223,66,108,.3)}
 .pie-gita .glpath li.glgoal{border-color:var(--pri);background:var(--panel2)}
+/* Game: memory pairs */
+.pie-gita .glmem{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1.4vw,10px);margin:10px 0}
+.pie-gita .glmem button{font:inherit;aspect-ratio:1;min-height:60px;border-radius:14px;border:2px solid var(--bd);background:var(--panel);font-size:clamp(24px,5.5vw,36px);cursor:pointer;display:grid;place-items:center;color:var(--ink);line-height:1;padding:4px}
+.pie-gita .glmem button small{font-size:11px;font-weight:700;margin-top:2px;color:var(--ink)}
+.pie-gita .glmem button.glfog{background:var(--gbtn);color:#fff;border-color:transparent}
+.pie-gita .glmem button.glopen{border-color:var(--deep);background:var(--panel2)}
+.pie-gita .glmem button.glfound{border-color:#13784d;cursor:default}

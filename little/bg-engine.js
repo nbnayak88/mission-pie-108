@@ -8,7 +8,8 @@ window.PIE_GITA=(()=>{
     "bg/1/1":"Sañjaya’s Faraway Eyes",
     "bg/1/2":"Feelings Peek Out",
     "bg/1/3":"Teachers Share Their Light",
-    "bg/1/4":"Cheer, Don’t Compare"
+    "bg/1/4":"Cheer, Don’t Compare",
+    "bg/1/5":"The Hero Team"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -19,6 +20,9 @@ window.PIE_GITA=(()=>{
   const badges=()=>{const b=store.get(BADGES,{});return b&&typeof b==="object"?b:{}};
   const chOf=key=>+key.split("/")[1];
   const pad=n=>String(n).padStart(2,"0");
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  /* A fixed shuffle that is always a true reordering of 0..n-1. */
+  const perm=(n,off=1)=>{const m=[5,7,3,11,1].find(x=>gcd(x,n)===1);return [...Array(n).keys()].map(i=>(i*m+off)%n)};
   const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(x=>pad(x)).join("–")};
   const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
   const order=Object.keys(DONE);
@@ -218,7 +222,7 @@ window.PIE_GITA=(()=>{
       try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&Number.isInteger(s.set)&&s.set>=0&&s.set<=S.length&&Number.isInteger(s.placed)&&s.placed>=0&&(s.set===S.length?s.placed===0:s.placed<S[s.set].steps.length))st={set:s.set,placed:s.placed}}catch{}
       const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
       const done=()=>st.set===S.length;
-      const mix=n=>{const a=[...Array(n).keys()];return a.map((_,i)=>a[(i*3+1)%n])};
+      const mix=n=>perm(n,1);
       function paint(m){
         const before=S.slice(0,Math.min(st.set,S.length)).reduce((a,x)=>a+x.steps.length,0);
         q("[data-or-prog]").max=total;q("[data-or-prog]").value=before+st.placed;
@@ -277,6 +281,46 @@ window.PIE_GITA=(()=>{
         else{st.pos++;save();paint(done()?c.winMsg:(s.msg||"Hop! Nice and steady."));if(done()){api.win();q("[data-pa-reset]").focus()}}};
       easy.onchange=()=>paint();
       q("[data-pa-reset]").onclick=()=>{st={pos:0,ask:false};save();paint();q("[data-pa-hop]").focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Memory Pairs ----------
+     Cards face down; turn two at a time to find pairs. No timers: a non-pair turns back on the next tap. */
+  game("memory",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-me-text aria-live="polite"></span></div><progress data-me-prog max="1" value="0" aria-label="Pairs found"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-me-easy> Easy mode: '+c.easy.length+' pairs</label></div>'+
+      '<div class="glmem" role="group" aria-label="Memory cards" data-me-grid></div>'+
+      '<p class="glfeedback" data-me-fb role="status"></p><p class="l33reward" data-me-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-me-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),P=c.pairs,easy=q("[data-me-easy]");
+      let st={easy:false,found:[]},up=[];
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){const e=s.easy===true,ids=e?c.easy:P.map((_,i)=>i);st={easy:e,found:Array.isArray(s.found)?[...new Set(s.found.filter(i=>ids.includes(i)))]:[]}}}catch{}
+      easy.checked=st.easy;
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const ids=()=>st.easy?c.easy:P.map((_,i)=>i);
+      const deck=()=>{const d=[];ids().forEach(i=>{d.push(i);d.push(i)});return perm(d.length,3).map(k=>d[k])};
+      const done=()=>st.found.length===ids().length;
+      function paint(m){
+        const D=deck();q("[data-me-prog]").max=ids().length;q("[data-me-prog]").value=st.found.length;
+        q("[data-me-text]").textContent=st.found.length+"/"+ids().length+" pairs";
+        q("[data-me-grid]").innerHTML=D.map((pi,k)=>{const open=st.found.includes(pi)||up.includes(k);return '<button type="button" class="'+(st.found.includes(pi)?"glfound":open?"glopen":"glfog")+'" data-me-card="'+k+'" aria-label="'+(open?esc(P[pi].label):"Card "+(k+1)+", face down")+'"'+(st.found.includes(pi)?" disabled":"")+'>'+(open?'<span aria-hidden="true">'+P[pi].emoji+'</span><small>'+esc(P[pi].label)+'</small>':'<span aria-hidden="true">'+(c.back||"⭐")+'</span>')+'</button>'}).join("");
+        root.querySelectorAll("[data-me-card]").forEach(b=>b.onclick=()=>{const k=+b.dataset.meCard,D2=deck();
+          if(up.length===2){up=[];}
+          if(up.includes(k))return;up.push(k);
+          if(up.length===2){const a=D2[up[0]],b2=D2[up[1]];
+            if(a===b2){st.found.push(a);up=[];save();if(done()){paint(P[a].msg+" "+c.winMsg);api.win();q("[data-me-reset]").focus()}else{paint(P[a].msg);focusNext()}}
+            else paint(c.missMsg)}
+          else paint("Now find its partner.");
+          const again=root.querySelector('[data-me-card="'+k+'"]');if(again&&!again.disabled&&up.length)again.focus()});
+        q("[data-me-reward]").hidden=!done();
+        q("[data-me-fb]").textContent=m||(done()?c.winMsg:c.startMsg);
+      }
+      const focusNext=()=>{const f=root.querySelector("[data-me-card]:not(:disabled)");if(f)f.focus()};
+      easy.onchange=()=>{st={easy:easy.checked,found:[]};up=[];save();paint(easy.checked?"Easy mode: "+c.easy.length+" pairs.":"All "+P.length+" pairs.")};
+      q("[data-me-reset]").onclick=()=>{st={easy:easy.checked,found:[]};up=[];save();paint();focusNext()};
       paint();if(done())api.win();
     }
   });
