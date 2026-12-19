@@ -186,7 +186,8 @@ window.PIE_GITA=(()=>{
     "bg/4/26":"Good Food for My Ears",
     "bg/4/27":"Turning My Lamp Inward",
     "bg/4/28":"Many Ways of Giving, One Special Gift",
-    "bg/4/29":"Give the Horses a Job"
+    "bg/4/29":"Give the Horses a Job",
+    "bg/4/30":"The Sweet Nectar Left Over"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
