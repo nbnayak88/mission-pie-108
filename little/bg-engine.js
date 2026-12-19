@@ -10,7 +10,8 @@ window.PIE_GITA=(()=>{
     "bg/1/3":"Teachers Share Their Light",
     "bg/1/4":"Cheer, Don’t Compare",
     "bg/1/5":"The Hero Team",
-    "bg/1/6":"Brave Little Hearts"
+    "bg/1/6":"Brave Little Hearts",
+    "bg/1/7":"Listen and Take Note"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -359,6 +360,40 @@ window.PIE_GITA=(()=>{
       q("[data-bu-final]").onclick=()=>{if(!full()||st.fin)return;st.fin=true;save();paint(c.final.msg);api.win();q("[data-bu-reset]").focus()};
       easy.onchange=()=>paint();
       q("[data-bu-reset]").onclick=()=>{st={added:[],fin:false};save();paint();const f=root.querySelector("[data-bu-part]");if(f)f.focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Listen Closely (Teacher Says) ----------
+     Each instruction either starts with the magic words or not. Do it, or stay still. */
+  game("listen",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-li-text aria-live="polite"></span></div><progress data-li-prog max="1" value="0" aria-label="Instructions done"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-li-easy> Easy mode: '+c.easy+' instructions</label></div>'+
+      '<div class="gltell"><p class="glking glbigtext" data-li-cmd aria-live="polite"></p><div class="glnav"><button type="button" class="l33btn" data-li-do>'+c.doBtn+'</button><button type="button" class="l33btn l33ghost" data-li-still>'+c.stillBtn+'</button></div></div>'+
+      '<p class="glfeedback" data-li-fb role="status"></p><p class="l33reward" data-li-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-li-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),I=c.items,easy=q("[data-li-easy]");
+      let st={i:0,easy:false};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){const e=s.easy===true,n=e?c.easy:I.length;if(Number.isInteger(s.i)&&s.i>=0&&s.i<=n)st={i:s.i,easy:e}}}catch{}
+      easy.checked=st.easy;
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const N=()=>st.easy?c.easy:I.length,done=()=>st.i>=N();
+      function paint(m){
+        q("[data-li-prog]").max=N();q("[data-li-prog]").value=st.i;
+        q("[data-li-text]").textContent=done()?"All done!":(st.i+1)+" of "+N();
+        q("[data-li-cmd]").textContent=done()?"🎉":(I[st.i].says?c.magic+" ":"")+I[st.i].t;
+        q("[data-li-do]").disabled=q("[data-li-still]").disabled=done();
+        q("[data-li-reward]").hidden=!done();
+        q("[data-li-fb]").textContent=m||(done()?c.winMsg:c.startMsg);
+      }
+      const answer=does=>{if(done())return;const it=I[st.i];
+        if(does===!!it.says){st.i++;save();if(done()){paint(c.winMsg);api.win();q("[data-li-reset]").focus()}else paint(does?c.rightDo:c.rightStill)}
+        else paint(does?c.wrongDo:c.wrongStill)};
+      q("[data-li-do]").onclick=()=>answer(true);q("[data-li-still]").onclick=()=>answer(false);
+      easy.onchange=()=>{st={i:0,easy:easy.checked};save();paint()};
+      q("[data-li-reset]").onclick=()=>{st={i:0,easy:easy.checked};save();paint();q("[data-li-do]").focus()};
       paint();if(done())api.win();
     }
   });

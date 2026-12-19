@@ -97,3 +97,4 @@
 /* Game: build it */
 .pie-gita .glbuilt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:12px;border:2px dashed var(--pri);border-radius:14px;background:var(--panel);min-height:64px;font-size:clamp(22px,5vw,32px)}
 .pie-gita .glbig{font-size:clamp(30px,7vw,44px)}
+.pie-gita .glbigtext{font-size:clamp(20px,3.6vw,28px);font-weight:800;color:var(--deep)}
