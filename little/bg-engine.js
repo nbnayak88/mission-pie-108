@@ -160,7 +160,8 @@ window.PIE_GITA=(()=>{
     "bg/3/43":"Strong in Krishna: Chapter 3 Recap",
     "bg/4/1":"Krishna’s Message, Passed Along Just as It Is",
     "bg/4/2":"Mend the Golden Chain",
-    "bg/4/3":"A Secret for a Best Friend"
+    "bg/4/3":"A Secret for a Best Friend",
+    "bg/4/4":"Arjuna Asks for Everyone"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
