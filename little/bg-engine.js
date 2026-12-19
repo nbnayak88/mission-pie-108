@@ -175,7 +175,8 @@ window.PIE_GITA=(()=>{
     "bg/4/15":"Shine Every Day, Like the Sun-god",
     "bg/4/16":"When I’m Puzzled, I Ask the Great Devotees",
     "bg/4/17":"Three Kinds of Doing",
-    "bg/4/18":"Busy for Krishna, Light as a Feather"
+    "bg/4/18":"Busy for Krishna, Light as a Feather",
+    "bg/4/19":"The Knowledge Campfire"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
