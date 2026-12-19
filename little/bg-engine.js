@@ -44,7 +44,8 @@ window.PIE_GITA=(()=>{
     "bg/1/44":"My Inner “Stop and Think”",
     "bg/1/45":"Fair Play, Soft Heart",
     "bg/1/46":"Ready to Listen to Krishna",
-    "bg/2/1":"Krishna Cares About the Real Me"
+    "bg/2/1":"Krishna Cares About the Real Me",
+    "bg/2/2":"Krishna, Who Has Everything"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
