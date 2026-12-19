@@ -66,7 +66,8 @@ window.PIE_GITA=(()=>{
     "bg/2/20":"My Soul Has No Birthday",
     "bg/2/21":"The Right Use of Everything",
     "bg/2/22":"Changing Clothes, Same Me",
-    "bg/2/23":"Fire, Water, Wind Can’t Touch My Soul"
+    "bg/2/23":"Fire, Water, Wind Can’t Touch My Soul",
+    "bg/2/24":"Souls Are Everywhere"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
