@@ -140,7 +140,8 @@ window.PIE_GITA=(()=>{
     "bg/3/23":"Wide Awake and Careful",
     "bg/3/24":"Follow Krishna, Don’t Copy His Powers",
     "bg/3/25":"Same Outside, Different Inside",
-    "bg/3/26":"Gentle Invitations, Not Bossy Words"
+    "bg/3/26":"Gentle Invitations, Not Bossy Words",
+    "bg/3/27":"“I Did It ALL By Myself!”?"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
