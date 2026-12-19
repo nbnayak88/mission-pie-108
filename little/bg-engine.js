@@ -61,7 +61,8 @@ window.PIE_GITA=(()=>{
     "bg/2/15":"Steady in Happy and Sad",
     "bg/2/16":"The Truth Seers",
     "bg/2/17":"The Tiny Spark That Fills Me Up",
-    "bg/2/18":"The Light Inside My Lantern"
+    "bg/2/18":"The Light Inside My Lantern",
+    "bg/2/19":"Gentle With Every Creature"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
