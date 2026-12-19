@@ -150,7 +150,8 @@ window.PIE_GITA=(()=>{
     "bg/3/33":"My Own Nature, Turned to Krishna",
     "bg/3/34":"“I Love It!” and “I Hate It!” Aren’t the Boss",
     "bg/3/35":"My Own Part in Krishna’s Band",
-    "bg/3/36":"Arjuna’s Big Question"
+    "bg/3/36":"Arjuna’s Big Question",
+    "bg/3/37":"Keep the Milk Sweet"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
