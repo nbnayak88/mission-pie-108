@@ -22,7 +22,8 @@ window.PIE_GITA=(()=>{
     "bg/1/15":"Names Full of Meaning",
     "bg/1/16-18":"Kind and True Words",
     "bg/1/19":"Safe in Krishna’s Shelter",
-    "bg/1/20":"Hanumān on the Flag"
+    "bg/1/20":"Hanumān on the Flag",
+    "bg/1/21-22":"Krishna Drives for His Friend"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
