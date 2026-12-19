@@ -37,7 +37,8 @@ window.PIE_GITA=(()=>{
     "bg/1/36":"Gentle and Brave, like Lord Rāma",
     "bg/1/37-38":"The Greedy Fog",
     "bg/1/39":"The Family Tradition Lamp",
-    "bg/1/40":"A Safe, Caring Home"
+    "bg/1/40":"A Safe, Caring Home",
+    "bg/1/41":"A Gift for the Whole Family"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
