@@ -94,3 +94,6 @@
 .pie-gita .glmem button.glfog{background:var(--gbtn);color:#fff;border-color:transparent}
 .pie-gita .glmem button.glopen{border-color:var(--deep);background:var(--panel2)}
 .pie-gita .glmem button.glfound{border-color:#13784d;cursor:default}
+/* Game: build it */
+.pie-gita .glbuilt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:12px;border:2px dashed var(--pri);border-radius:14px;background:var(--panel);min-height:64px;font-size:clamp(22px,5vw,32px)}
+.pie-gita .glbig{font-size:clamp(30px,7vw,44px)}

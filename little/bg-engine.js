@@ -9,7 +9,8 @@ window.PIE_GITA=(()=>{
     "bg/1/2":"Feelings Peek Out",
     "bg/1/3":"Teachers Share Their Light",
     "bg/1/4":"Cheer, Don’t Compare",
-    "bg/1/5":"The Hero Team"
+    "bg/1/5":"The Hero Team",
+    "bg/1/6":"Brave Little Hearts"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -321,6 +322,43 @@ window.PIE_GITA=(()=>{
       const focusNext=()=>{const f=root.querySelector("[data-me-card]:not(:disabled)");if(f)f.focus()};
       easy.onchange=()=>{st={easy:easy.checked,found:[]};up=[];save();paint(easy.checked?"Easy mode: "+c.easy.length+" pairs.":"All "+P.length+" pairs.")};
       q("[data-me-reset]").onclick=()=>{st={easy:easy.checked,found:[]};up=[];save();paint();focusNext()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Build It ----------
+     Pick the real parts from a shelf (silly things get kind feedback), then do the final action. */
+  game("build",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-bu-text aria-live="polite"></span></div><progress data-bu-prog max="1" value="0" aria-label="Parts added"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-bu-easy> Easy mode: hide the silly things</label></div>'+
+      '<p class="glcol">The shelf</p><div class="glcards" role="group" aria-label="Parts shelf" data-bu-shelf></div>'+
+      '<div class="glbuilt" aria-label="'+esc(c.builtLabel)+'"><span class="glbig" aria-hidden="true">'+c.base+'</span><span data-bu-built></span></div>'+
+      '<button type="button" class="l33btn" data-bu-final hidden>'+c.final.btn+'</button>'+
+      '<p class="glfeedback" data-bu-fb role="status"></p><p class="l33reward" data-bu-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-bu-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),P=c.parts,need=P.filter(x=>x.real).length,easy=q("[data-bu-easy]");
+      let st={added:[],fin:false};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){const a=Array.isArray(s.added)?[...new Set(s.added.filter(i=>Number.isInteger(i)&&P[i]&&P[i].real))]:[];st={added:a,fin:s.fin===true&&a.length===need}}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const full=()=>st.added.length===need,done=()=>st.fin;
+      function paint(m){
+        q("[data-bu-prog]").max=need+1;q("[data-bu-prog]").value=st.added.length+(st.fin?1:0);
+        q("[data-bu-text]").textContent=done()?"All done!":st.added.length+"/"+need+" parts";
+        q("[data-bu-shelf]").innerHTML=P.map((x,i)=>st.added.includes(i)||(!x.real&&easy.checked)?"":'<button type="button" class="glpair" data-bu-part="'+i+'"'+(full()?" disabled":"")+'><span aria-hidden="true">'+x.emoji+'</span> '+esc(x.label)+'</button>').join("");
+        q("[data-bu-built]").textContent=st.added.length?st.added.map(i=>P[i].emoji).join(" "):c.emptyText;
+        q("[data-bu-final]").hidden=!full()||done();
+        root.querySelectorAll("[data-bu-part]").forEach(b=>b.onclick=()=>{const i=+b.dataset.buPart,x=P[i];if(full())return;
+          if(!x.real){paint(x.msg);return}
+          st.added.push(i);save();paint(full()?c.fullMsg:(x.msg||"Added!")+" "+(need-st.added.length)+" more to go.");
+          if(full())q("[data-bu-final]").focus();else{const f=root.querySelector("[data-bu-part]");if(f)f.focus()}});
+        q("[data-bu-reward]").hidden=!done();
+        q("[data-bu-fb]").textContent=m||(done()?c.final.msg:full()?c.fullMsg:c.startMsg);
+      }
+      q("[data-bu-final]").onclick=()=>{if(!full()||st.fin)return;st.fin=true;save();paint(c.final.msg);api.win();q("[data-bu-reset]").focus()};
+      easy.onchange=()=>paint();
+      q("[data-bu-reset]").onclick=()=>{st={added:[],fin:false};save();paint();const f=root.querySelector("[data-bu-part]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });
