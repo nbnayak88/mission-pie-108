@@ -13,7 +13,8 @@ window.PIE_GITA=(()=>{
     "bg/1/6":"Brave Little Hearts",
     "bg/1/7":"Listen and Take Note",
     "bg/1/8":"One Big Family Tree",
-    "bg/1/9":"Good Company"
+    "bg/1/9":"Good Company",
+    "bg/1/10":"The Bragging Balloon"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -431,6 +432,40 @@ window.PIE_GITA=(()=>{
         else paint(x.wrong||c.wrongMsg)});
       easy.onchange=()=>{st={i:0,easy:easy.checked};save();paint()};
       q("[data-so-reset]").onclick=()=>{st={i:0,easy:easy.checked};save();paint();const f=root.querySelector("[data-so-b]");if(f)f.focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Grow or Shrink ----------
+     A picture changes with each kind choice (a balloon shrinks, a plant grows). Easy mode marks the kind choice. */
+  game("grow",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-gr-text aria-live="polite"></span></div><progress data-gr-prog max="1" value="0" aria-label="Kind choices"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-gr-easy> Easy mode: '+c.mark+' marks the kind choice</label></div>'+
+      '<div class="glmeter" aria-hidden="true"><span data-gr-pic></span></div><p class="glking" data-gr-cap></p>'+
+      '<div class="gltell" data-gr-ask><p class="glking glbigtext" data-gr-q></p><div data-gr-opts></div></div>'+
+      '<p class="glfeedback" data-gr-fb role="status"></p><p class="l33reward" data-gr-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-gr-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),R=c.rounds,N=R.length,easy=q("[data-gr-easy]");
+      let st={i:0};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&Number.isInteger(s.i)&&s.i>=0&&s.i<=N)st={i:s.i}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const done=()=>st.i>=N;
+      function paint(m){
+        q("[data-gr-prog]").max=N;q("[data-gr-prog]").value=st.i;
+        q("[data-gr-text]").textContent=done()?"All done!":st.i+"/"+N;
+        const pic=q("[data-gr-pic]");pic.textContent=c.stages[st.i];pic.style.fontSize=(c.sizes?c.sizes[st.i]:64)+"px";
+        q("[data-gr-cap]").textContent=c.caps?c.caps[st.i]:"";
+        q("[data-gr-ask]").hidden=done();
+        if(!done()){const r=R[st.i];q("[data-gr-q]").textContent=r.q;const o=[[r.good,1],[r.bad,0]];if(st.i%2)o.reverse();
+          q("[data-gr-opts]").innerHTML=o.map(x=>'<button type="button" class="l33btn l33ghost" data-gr-say="'+x[1]+'">'+(easy.checked&&x[1]?c.mark+" ":"💬 ")+esc(x[0])+'</button>').join("");
+          root.querySelectorAll("[data-gr-say]").forEach(b=>b.onclick=()=>{if(b.dataset.grSay==="1"){st.i++;save();if(done()){paint((r.goodMsg||c.goodMsg)+" "+c.winMsg);api.win();q("[data-gr-reset]").focus()}else{paint(r.goodMsg||c.goodMsg);const f=root.querySelector("[data-gr-say]");if(f)f.focus()}}else paint(r.badMsg||c.badMsg)})}
+        q("[data-gr-reward]").hidden=!done();
+        q("[data-gr-fb]").textContent=m||(done()?c.winMsg:c.startMsg);
+      }
+      easy.onchange=()=>paint();
+      q("[data-gr-reset]").onclick=()=>{st={i:0};save();paint();const f=root.querySelector("[data-gr-say]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });
