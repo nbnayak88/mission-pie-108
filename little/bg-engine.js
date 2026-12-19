@@ -15,7 +15,8 @@ window.PIE_GITA=(()=>{
     "bg/1/8":"One Big Family Tree",
     "bg/1/9":"Good Company",
     "bg/1/10":"The Bragging Balloon",
-    "bg/1/11":"A Circle of Care"
+    "bg/1/11":"A Circle of Care",
+    "bg/1/12":"Grandpa’s Lion Roar"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -467,6 +468,44 @@ window.PIE_GITA=(()=>{
       }
       easy.onchange=()=>paint();
       q("[data-gr-reset]").onclick=()=>{st={i:0};save();paint();const f=root.querySelector("[data-gr-say]");if(f)f.focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Copy the Pattern ----------
+     Rounds get longer. Tap the move buttons in the same order. Memory mode hides the pattern once you start. */
+  game("pattern",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-pt-text aria-live="polite"></span></div><progress data-pt-prog max="1" value="0" aria-label="Rhythms done"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-pt-mem> Memory mode (ages 6–8): the pattern hides once you start</label></div>'+
+      '<div class="gltell"><p class="glking">The pattern:</p><p class="glbigtext glpat" data-pt-show aria-live="polite"></p><p class="glking">Your turn: <span data-pt-mine></span></p>'+
+      '<div class="glcards" role="group" aria-label="Move buttons">'+c.buttons.map(b=>'<button type="button" class="glpair" data-pt-b="'+b.id+'"><span aria-hidden="true">'+b.emoji+'</span> '+esc(b.label)+'</button>').join("")+'</div></div>'+
+      '<p class="glfeedback" data-pt-fb role="status"></p><p class="l33reward" data-pt-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-pt-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),R=c.rounds,B=id=>c.buttons.find(b=>b.id===id),mem=q("[data-pt-mem]");
+      let st={r:0},pos=0;
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&Number.isInteger(s.r)&&s.r>=0&&s.r<=R.length)st={r:s.r}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const done=()=>st.r>=R.length;
+      function paint(m){
+        q("[data-pt-prog]").max=R.length;q("[data-pt-prog]").value=st.r;
+        q("[data-pt-text]").textContent=done()?"All rhythms done!":"Rhythm "+(st.r+1)+" of "+R.length;
+        const pat=done()?[]:R[st.r];
+        q("[data-pt-show]").textContent=done()?"🎉":(mem.checked&&pos>0?pat.map(()=>"❔").join(" "):pat.map(id=>B(id).emoji).join(" "));
+        q("[data-pt-show]").setAttribute("aria-label",done()?"Done":(mem.checked&&pos>0?"Hidden pattern":pat.map(id=>B(id).label).join(", ")));
+        q("[data-pt-mine]").textContent=pat.slice(0,pos).map(id=>B(id).emoji).join(" ")||"…";
+        root.querySelectorAll("[data-pt-b]").forEach(b=>b.disabled=done());
+        q("[data-pt-reward]").hidden=!done();
+        q("[data-pt-fb]").textContent=m||(done()?c.winMsg:c.startMsg);
+      }
+      root.querySelectorAll("[data-pt-b]").forEach(b=>b.onclick=()=>{if(done())return;const pat=R[st.r];
+        if(b.dataset.ptB===pat[pos]){pos++;
+          if(pos===pat.length){st.r++;pos=0;save();if(done()){paint(c.winMsg);api.win();q("[data-pt-reset]").focus()}else paint(c.roundMsg)}
+          else paint("Yes! What comes next?")}
+        else{pos=0;paint(c.wrongMsg)}});
+      mem.onchange=()=>{pos=0;paint()};
+      q("[data-pt-reset]").onclick=()=>{st={r:0};pos=0;save();paint();const f=root.querySelector("[data-pt-b]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });

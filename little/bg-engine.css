@@ -107,3 +107,4 @@
 .pie-gita .glmeter{display:grid;place-items:center;min-height:130px;margin:8px 0;border-radius:16px;background:linear-gradient(180deg,#e3f2ff,#fdf0f5)}
 .pie-gita .glmeter span{line-height:1.1;transition:font-size .4s ease;text-align:center;word-break:break-all}
 @media (prefers-reduced-motion:reduce){.pie-gita .glmeter span{transition:none}}
+.pie-gita .glpat{letter-spacing:.15em;min-height:1.4em}
