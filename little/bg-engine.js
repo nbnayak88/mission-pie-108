@@ -171,7 +171,8 @@ window.PIE_GITA=(()=>{
     "bg/4/11":"Krishna Loves Us Back",
     "bg/4/12":"Quick Bubbles or Forever Treasure?",
     "bg/4/13":"Everyone Has a Part in Krishna’s Plan",
-    "bg/4/14":"The Rain Falls on Every Seed"
+    "bg/4/14":"The Rain Falls on Every Seed",
+    "bg/4/15":"Shine Every Day, Like the Sun-god"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
