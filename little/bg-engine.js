@@ -46,7 +46,8 @@ window.PIE_GITA=(()=>{
     "bg/1/46":"Ready to Listen to Krishna",
     "bg/2/1":"Krishna Cares About the Real Me",
     "bg/2/2":"Krishna, Who Has Everything",
-    "bg/2/3":"Uttiṣṭha! Get Up!"
+    "bg/2/3":"Uttiṣṭha! Get Up!",
+    "bg/2/4":"Honouring My Elders"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
