@@ -21,9 +21,9 @@ PIE_GITA.define("bg/2/68",{
   fix:{
     title:"😤 “I can do it ALL by myself!”",
     talk:[
-      ["Child","I don’t need help! I can stop wanting sweets ALL by myself. I’m super strong!"],
+      ["Child","I don’t need help! I can stop wanting more screen time ALL by myself. I’m super strong!"],
       ["Grown-up","You are strong! How did it go yesterday?"],
-      ["Child","…I ate three biscuits when no one was looking."],
+      ["Child","…I sneaked the tablet under my blanket."],
       ["Grown-up","Even mighty-armed Arjuna needed Krishna’s help! Śrīla Prabhupāda says we can’t control our senses by our own strength alone."],
       ["Child","So what helps?"],
       ["Grown-up","Keeping busy with Krishna, and letting our teachers and family help us. That’s what a sādhaka does."],
