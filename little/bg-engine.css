@@ -81,3 +81,9 @@
 .pie-gita .glcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px}
 .pie-gita .glpair.glhintb{animation:glsparkle 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.pie-gita .glpair.glhintb{animation:none;border-style:dashed;border-color:var(--pri)}}
+/* Game: stepping-stone path */
+.pie-gita .glpath{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px;margin:8px 0;border-radius:16px;background:linear-gradient(90deg,#d9efff,#e6f6d9)}
+.pie-gita .glpath li{width:clamp(38px,8vw,54px);height:clamp(38px,8vw,54px);border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--bd);font-size:clamp(18px,4vw,26px)}
+.pie-gita .glpath li.glpast{border-color:#13784d}
+.pie-gita .glpath li.glnext{border-color:var(--deep);box-shadow:0 0 0 3px rgba(223,66,108,.3)}
+.pie-gita .glpath li.glgoal{border-color:var(--pri);background:var(--panel2)}

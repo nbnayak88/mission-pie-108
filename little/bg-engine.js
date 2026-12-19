@@ -7,7 +7,8 @@ window.PIE_GITA=(()=>{
   const DONE={
     "bg/1/1":"Sañjaya’s Faraway Eyes",
     "bg/1/2":"Feelings Peek Out",
-    "bg/1/3":"Teachers Share Their Light"
+    "bg/1/3":"Teachers Share Their Light",
+    "bg/1/4":"Cheer, Don’t Compare"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -237,6 +238,45 @@ window.PIE_GITA=(()=>{
       }
       easy.onchange=()=>paint();
       q("[data-or-reset]").onclick=()=>{st={set:0,placed:0};save();paint();const f=root.querySelector("[data-or-card]");if(f)f.focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Stepping-Stone Path ----------
+     Hop along the stones; a stone with a block asks a choice. The kind choice clears the block. */
+  game("path",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-pa-text aria-live="polite"></span></div><progress data-pa-prog max="1" value="0" aria-label="Stones crossed"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-pa-easy> Easy mode: a 🌼 marks the kind choice</label></div>'+
+      '<ol class="glpath" data-pa-path aria-label="The path"></ol><button type="button" class="l33btn" data-pa-hop>🦶 Hop to the next stone</button>'+
+      '<div class="gltell" data-pa-ask hidden><p class="glking" data-pa-q></p><div data-pa-opts></div></div>'+
+      '<p class="glfeedback" data-pa-fb role="status"></p><p class="l33reward" data-pa-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-pa-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),N=c.stones.length,easy=q("[data-pa-easy]");
+      let st={pos:0,ask:false};
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&Number.isInteger(s.pos)&&s.pos>=0&&s.pos<=N)st={pos:s.pos,ask:s.ask===true&&s.pos<N&&!!c.stones[s.pos].block}}catch{}
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const done=()=>st.pos===N;
+      function paint(m){
+        q("[data-pa-prog]").max=N;q("[data-pa-prog]").value=st.pos;
+        q("[data-pa-text]").textContent=done()?"Made it!":st.pos+"/"+N+" stones";
+        q("[data-pa-path]").innerHTML=c.stones.map((x,i)=>'<li class="'+(i<st.pos?"glpast":i===st.pos?"glnext":"")+'" aria-label="Stone '+(i+1)+(i<st.pos?", crossed":x.block?", has a block":"")+'">'+(i<st.pos?(x.block?"🌼":"✓"):(x.block?"🧱":x.emoji||"🪨"))+'</li>').join("")+'<li class="glgoal" aria-label="Goal">'+c.goal+'</li>';
+        const s=c.stones[st.pos],asking=!done()&&st.ask;
+        q("[data-pa-hop]").hidden=done()||asking;
+        q("[data-pa-ask]").hidden=!asking;
+        if(asking){q("[data-pa-q]").textContent="🧱 "+s.block.text;
+          const o=[[s.block.good,1],[s.block.bad,0]];if(st.pos%2)o.reverse();
+          q("[data-pa-opts]").innerHTML=o.map(x=>'<button type="button" class="l33btn l33ghost" data-pa-say="'+x[1]+'">'+(easy.checked&&x[1]?"🌼 ":"💬 ")+esc(x[0])+'</button>').join("");
+          root.querySelectorAll("[data-pa-say]").forEach(b=>b.onclick=()=>{if(b.dataset.paSay==="1"){st.pos++;st.ask=false;save();paint(s.block.goodMsg+(done()?" "+c.winMsg:""));if(done()){api.win();q("[data-pa-reset]").focus()}else q("[data-pa-hop]").focus()}else paint(s.block.badMsg)})}
+        q("[data-pa-reward]").hidden=!done();
+        q("[data-pa-fb]").textContent=m||(done()?c.winMsg:asking?c.askMsg:c.startMsg);
+      }
+      q("[data-pa-hop]").onclick=()=>{if(done())return;const s=c.stones[st.pos];
+        if(s.block){st.ask=true;save();paint(c.askMsg);const f=root.querySelector("[data-pa-say]");if(f)f.focus()}
+        else{st.pos++;save();paint(done()?c.winMsg:(s.msg||"Hop! Nice and steady."));if(done()){api.win();q("[data-pa-reset]").focus()}}};
+      easy.onchange=()=>paint();
+      q("[data-pa-reset]").onclick=()=>{st={pos:0,ask:false};save();paint();q("[data-pa-hop]").focus()};
       paint();if(done())api.win();
     }
   });
