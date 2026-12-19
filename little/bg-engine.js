@@ -57,7 +57,8 @@ window.PIE_GITA=(()=>{
     "bg/2/11":"The Real Me Inside",
     "bg/2/12":"Always Me, Always Friends",
     "bg/2/13":"Baby, Child, Grown-up, Grandpa",
-    "bg/2/14":"Like Winter and Summer"
+    "bg/2/14":"Like Winter and Summer",
+    "bg/2/15":"Steady in Happy and Sad"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
