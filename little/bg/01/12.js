@@ -39,6 +39,7 @@ PIE_GITA.define("bg/1/12",{
     play:"Grandpa Bhīṣma’s cheer-up rhythm! Look at the pattern, then tap the buttons in the same order. Do each move with your body too.",
     board:"The Cheer-Up Rhythm",
     buttons:[{id:"conch",emoji:"🐚",label:"Conch"},{id:"lion",emoji:"🦁",label:"Soft lion roar"},{id:"clap",emoji:"👏",label:"Clap"},{id:"smile",emoji:"😊",label:"Smile"}],
+    unit:"Rhythm",allDone:"All rhythms done!",
     rounds:[["conch","clap"],["conch","lion","smile"],["clap","conch","lion","smile"]],
     startMsg:"Look at the pattern, then copy it.",
     wrongMsg:"Oops, that wasn’t the next move. Let’s try this rhythm again from the start.",

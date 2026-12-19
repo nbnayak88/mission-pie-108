@@ -62,7 +62,8 @@ window.PIE_GITA=(()=>{
     "bg/2/16":"The Truth Seers",
     "bg/2/17":"The Tiny Spark That Fills Me Up",
     "bg/2/18":"The Light Inside My Lantern",
-    "bg/2/19":"Gentle With Every Creature"
+    "bg/2/19":"Gentle With Every Creature",
+    "bg/2/20":"My Soul Has No Birthday"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -171,7 +172,7 @@ window.PIE_GITA=(()=>{
       function paint(m){
         const max=1+targets.length*2+(st.mem?targets.length:0),val=(st.un?1:0)+st.open.filter(i=>targets.includes(i)).length+st.told.length+st.recall.length;
         q("[data-sp-prog]").max=max;q("[data-sp-prog]").value=val;
-        q("[data-sp-text]").textContent=done()?"All told!":st.told.length+"/"+targets.length+" told";
+        q("[data-sp-text]").textContent=done()?(c.allDone||"All found!"):st.told.length+"/"+targets.length+" "+(c.countWord||"found");
         q("[data-sp-unlock]").hidden=st.un;
         const pend=pending();telling=pend===undefined?-1:pend;
         ask=recalling()?targets.find(i=>!st.recall.includes(i)):-1;
@@ -191,7 +192,7 @@ window.PIE_GITA=(()=>{
         else tell.hidden=true;
         q("[data-sp-reward]").hidden=!done();
         let def;
-        if(done())def=c.winMsg;else if(!st.un)def=c.unlock.hint;else if(telling>=0)def="Tell the king: which sentence is true?";
+        if(done())def=c.winMsg;else if(!st.un)def=c.unlock.hint;else if(telling>=0)def=c.tellHint||"Choose the true answer.";
         else if(ask>=0)def=c.memAsk.replace("{x}",T[ask].name);else def="Tap a foggy spot to look. "+(targets.length-st.open.filter(i=>targets.includes(i)).length)+" special things are still hidden.";
         q("[data-sp-fb]").textContent=m||def;
       }
@@ -204,7 +205,7 @@ window.PIE_GITA=(()=>{
         if(st.open.includes(i))return;st.open.push(i);save();const t=T[i];
         if(t.target){paint(t.found);const f=q("[data-sp-opts] button");if(f)f.focus()}else{paint(t.msg);focusFog()}});
       easy.onchange=()=>paint();
-      mem.onchange=()=>{st.mem=mem.checked;st.recall=[];save();paint(st.mem?"Memory mode on: after telling the king, find each thing again from memory.":"Memory mode off.");if(done())api.win()};
+      mem.onchange=()=>{st.mem=mem.checked;st.recall=[];save();paint(st.mem?(c.memOnMsg||"Memory mode on: after you find them all, find each one again from memory."):"Memory mode off.");if(done())api.win()};
       q("[data-sp-reset]").onclick=()=>{st=fresh();st.mem=mem.checked;save();paint();q("[data-sp-unlock]").focus()};
       paint();if(done())api.win();
     }
@@ -279,15 +280,15 @@ window.PIE_GITA=(()=>{
       function paint(m){
         const before=S.slice(0,Math.min(st.set,S.length)).reduce((a,x)=>a+x.steps.length,0);
         q("[data-or-prog]").max=total;q("[data-or-prog]").value=before+st.placed;
-        q("[data-or-text]").textContent=done()?"All taught!":"Job "+(st.set+1)+" of "+S.length;
+        q("[data-or-text]").textContent=done()?(c.allDone||"All in order!"):(c.unit||"Story")+" "+(st.set+1)+" of "+S.length;
         if(done()){q("[data-or-name]").textContent="";q("[data-or-done]").innerHTML="";q("[data-or-cards]").innerHTML=""}
         else{const set=S[st.set],order=mix(set.steps.length);
-          q("[data-or-name]").textContent="Teach: "+set.name;
+          q("[data-or-name]").textContent=(c.namePrefix||"")+set.name;
           q("[data-or-done]").innerHTML=set.steps.slice(0,st.placed).map(x=>'<li><span aria-hidden="true">'+x.emoji+'</span> '+esc(x.label)+'</li>').join("");
           q("[data-or-cards]").innerHTML=order.filter(i=>i>=st.placed).map(i=>'<button type="button" class="glpair'+(easy.checked&&i===st.placed?" glhintb":"")+'" data-or-card="'+i+'"><span aria-hidden="true">'+set.steps[i].emoji+'</span> '+esc(set.steps[i].label)+'</button>').join("");
           root.querySelectorAll("[data-or-card]").forEach(b=>b.onclick=()=>{const i=+b.dataset.orCard;
             if(i===st.placed){st.placed++;let msg="Yes! Next step?";
-              if(st.placed===set.steps.length){msg=set.doneMsg;st.set++;st.placed=0;if(done()){save();paint(msg+" "+c.winMsg);api.win();q("[data-or-reset]").focus();return}msg+=" Now teach the next one."}
+              if(st.placed===set.steps.length){msg=set.doneMsg;st.set++;st.placed=0;if(done()){save();paint(msg+" "+c.winMsg);api.win();q("[data-or-reset]").focus();return}msg+=" "+(c.nextMsg||"Now the next one.")}
               save();paint(msg);const f=root.querySelector("[data-or-card]");if(f)f.focus()}
             else paint(c.wrongMsg)})}
         q("[data-or-reward]").hidden=!done();
@@ -536,7 +537,7 @@ window.PIE_GITA=(()=>{
       const done=()=>st.r>=R.length;
       function paint(m){
         q("[data-pt-prog]").max=R.length;q("[data-pt-prog]").value=st.r;
-        q("[data-pt-text]").textContent=done()?"All rhythms done!":"Rhythm "+(st.r+1)+" of "+R.length;
+        q("[data-pt-text]").textContent=done()?(c.allDone||"All rounds done!"):(c.unit||"Round")+" "+(st.r+1)+" of "+R.length;
         const pat=done()?[]:R[st.r];
         q("[data-pt-show]").textContent=done()?"🎉":(mem.checked&&pos>0?pat.map(()=>"❔").join(" "):pat.map(id=>B(id).emoji).join(" "));
         q("[data-pt-show]").setAttribute("aria-label",done()?"Done":(mem.checked&&pos>0?"Hidden pattern":pat.map(id=>B(id).label).join(", ")));

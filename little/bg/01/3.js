@@ -41,6 +41,7 @@ PIE_GITA.define("bg/1/3",{
     startMsg:"Tap the step that comes first.",
     wrongMsg:"Not yet! What comes before that? Try another card.",
     winMsg:"You taught all three, step by step. What a generous teacher!",
+    unit:"Job",namePrefix:"Teach: ",allDone:"All taught!",nextMsg:"Now teach the next one.",
     sets:[
       {name:"🌱 Planting a seed",doneMsg:"The seed is planted!",steps:[{emoji:"🕳️",label:"Dig a little hole"},{emoji:"🌰",label:"Drop in the seed"},{emoji:"🤲",label:"Cover it with soil"},{emoji:"💧",label:"Give it some water"}]},
       {name:"🧼 Washing hands",doneMsg:"Clean hands!",steps:[{emoji:"💦",label:"Wet your hands"},{emoji:"🧼",label:"Rub on the soap"},{emoji:"🔟",label:"Scrub and count to ten"},{emoji:"🧻",label:"Rinse and dry"}]},

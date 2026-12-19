@@ -40,6 +40,7 @@ PIE_GITA.define("bg/1/1",{
     board:"My Faraway Report",
     fieldLabel:"The faraway field of Kurukṣetra",
     unlock:{btn:"🙏 Ask teacher Vyāsa for faraway eyes",hint:"Sañjaya saw far only with his teacher’s blessing. Tap the button to ask teacher Vyāsa first.",msg:"Teacher Vyāsa blessed you with faraway eyes! Now tap the foggy spots to look at the faraway field."},
+    memOnMsg:"Memory mode on: after telling the king, find each thing again from memory.",tellHint:"Tell the king: which sentence is true?",allDone:"All told!",countWord:"told",
     tellAsk:"King Dhṛtarāṣṭra asks: “What do you see?”",
     toldMsg:"True words! The king is listening. Keep looking for more.",
     winMsg:"You asked your teacher, looked far and told the king only what was true, just like Sañjaya!",
