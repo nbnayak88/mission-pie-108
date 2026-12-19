@@ -106,7 +106,8 @@ window.PIE_GITA=(()=>{
     "bg/2/61":"All My Senses for Krishna, like King Ambarīṣa",
     "bg/2/62":"Break the Wanting Chain",
     "bg/2/63":"When Anger Fog Rolls In",
-    "bg/2/64":"What Would Krishna Like?"
+    "bg/2/64":"What Would Krishna Like?",
+    "bg/2/65":"Happy Heart, Clear Mind"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
