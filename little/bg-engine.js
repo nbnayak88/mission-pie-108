@@ -168,7 +168,8 @@ window.PIE_GITA=(()=>{
     "bg/4/8":"Krishna Comes for His Devotees",
     "bg/4/9":"Taste the Honey Inside",
     "bg/4/10":"Step by Step to Krishna’s Love",
-    "bg/4/11":"Krishna Loves Us Back"
+    "bg/4/11":"Krishna Loves Us Back",
+    "bg/4/12":"Quick Bubbles or Forever Treasure?"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
