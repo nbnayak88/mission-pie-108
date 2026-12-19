@@ -11,7 +11,8 @@ window.PIE_GITA=(()=>{
     "bg/1/4":"Cheer, Don’t Compare",
     "bg/1/5":"The Hero Team",
     "bg/1/6":"Brave Little Hearts",
-    "bg/1/7":"Listen and Take Note"
+    "bg/1/7":"Listen and Take Note",
+    "bg/1/8":"One Big Family Tree"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -171,7 +172,7 @@ window.PIE_GITA=(()=>{
       '<p class="glfeedback" data-mt-fb role="status"></p><p class="l33reward" data-mt-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-mt-reset>Play again</button></div>';
     },
     bind(root,c,api){
-      const q=s=>root.querySelector(s),P=c.pairs,easy=q("[data-mt-easy]");
+      const q=s=>root.querySelector(s),P=c.pairs,easy=q("[data-mt-easy]"),lc=t=>c.keepCase?t:t.toLowerCase();
       const fresh=()=>({easy:false,done:[],fin:false});
       let st=fresh(),pick=-1;
       try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){
@@ -189,16 +190,16 @@ window.PIE_GITA=(()=>{
         q("[data-mt-text]").textContent=st.done.length+"/"+S.length+" matched";
         q("[data-mt-left]").innerHTML=S.map(i=>{const d=st.done.includes(i);return '<button type="button" class="glpair'+(d?" glok":"")+'" data-mt-a="'+i+'" aria-pressed="'+(pick===i)+'"'+(d?" disabled":"")+'><span aria-hidden="true">'+P[i].a.emoji+'</span> '+esc(P[i].a.label)+(d?" ✓":"")+'</button>'}).join("");
         q("[data-mt-right]").innerHTML=right().map(i=>{const d=st.done.includes(i);return '<button type="button" class="glpair'+(d?" glok":"")+'" data-mt-b="'+i+'"'+(d||pick<0?" disabled":"")+'><span aria-hidden="true">'+P[i].b.emoji+'</span> '+esc(P[i].b.label)+(d?" ✓":"")+'</button>'}).join("");
-        root.querySelectorAll("[data-mt-a]").forEach(b=>b.onclick=()=>{pick=+b.dataset.mtA;paint(c.pickMsg.replace("{x}",P[pick].a.label.toLowerCase()));const f=root.querySelector("[data-mt-b]:not(:disabled)");if(f)f.focus()});
+        root.querySelectorAll("[data-mt-a]").forEach(b=>b.onclick=()=>{pick=+b.dataset.mtA;paint(c.pickMsg.replace("{x}",lc(P[pick].a.label)));const f=root.querySelector("[data-mt-b]:not(:disabled)");if(f)f.focus()});
         root.querySelectorAll("[data-mt-b]").forEach(b=>b.onclick=()=>{const j=+b.dataset.mtB;if(pick<0)return;
           if(j===pick){st.done.push(j);save();const msg=P[j].msg;pick=-1;
             if(matched()&&c.finish){paint(msg+" "+c.finishStart);const f=root.querySelector("[data-mt-opt]");if(f)f.focus()}
             else if(done()){paint(msg+" "+c.winMsg);api.win();q("[data-mt-reset]").focus()}
             else{paint(msg);const f=root.querySelector("[data-mt-a]:not(:disabled)");if(f)f.focus()}}
-          else{const w=c.wrongMsg.replace("{x}",P[pick].a.label.toLowerCase()).replace("{y}",P[j].b.label.toLowerCase());pick=-1;paint(w);const f=root.querySelector("[data-mt-a]:not(:disabled)");if(f)f.focus()}});
+          else{const w=c.wrongMsg.replace("{x}",lc(P[pick].a.label)).replace("{y}",lc(P[j].b.label));pick=-1;paint(w);const f=root.querySelector("[data-mt-a]:not(:disabled)");if(f)f.focus()}});
         if(c.finish){q("[data-mt-finish]").hidden=!matched()||st.fin;}
         q("[data-mt-reward]").hidden=!done();
-        let def;if(done())def=c.winMsg;else if(matched())def=c.finishStart;else if(pick>=0)def=c.pickMsg.replace("{x}",P[pick].a.label.toLowerCase());else def=c.startMsg;
+        let def;if(done())def=c.winMsg;else if(matched())def=c.finishStart;else if(pick>=0)def=c.pickMsg.replace("{x}",lc(P[pick].a.label));else def=c.startMsg;
         q("[data-mt-fb]").textContent=m||def;
       }
       if(c.finish)root.querySelectorAll("[data-mt-opt]").forEach(b=>b.onclick=()=>{if(!matched()||st.fin)return;const o=c.finish.options[+b.dataset.mtOpt];
