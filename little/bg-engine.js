@@ -14,7 +14,8 @@ window.PIE_GITA=(()=>{
     "bg/1/7":"Listen and Take Note",
     "bg/1/8":"One Big Family Tree",
     "bg/1/9":"Good Company",
-    "bg/1/10":"The Bragging Balloon"
+    "bg/1/10":"The Bragging Balloon",
+    "bg/1/11":"A Circle of Care"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
