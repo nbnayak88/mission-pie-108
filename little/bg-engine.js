@@ -86,7 +86,8 @@ window.PIE_GITA=(()=>{
     "bg/2/40":"Every Little Bit Counts For Ever",
     "bg/2/41":"Water the Root",
     "bg/2/42-43":"Pretty Isn’t Always Good",
-    "bg/2/44":"A Still Pond, A Fixed Mind"
+    "bg/2/44":"A Still Pond, A Fixed Mind",
+    "bg/2/45":"Krishna Takes Care of Me"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
