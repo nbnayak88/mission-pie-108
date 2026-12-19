@@ -156,7 +156,8 @@ window.PIE_GITA=(()=>{
     "bg/3/39":"The Fire That’s Never Full",
     "bg/3/40":"Where Selfish Wanting Hides",
     "bg/3/41":"Start Early, Grow Straight",
-    "bg/3/42":"The Ladder Inside Me"
+    "bg/3/42":"The Ladder Inside Me",
+    "bg/3/43":"Strong in Krishna: Chapter 3 Recap"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
