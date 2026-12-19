@@ -34,7 +34,8 @@ window.PIE_GITA=(()=>{
     "bg/1/30":"When My Thoughts Spin",
     "bg/1/31":"Where Real Happiness Lives",
     "bg/1/32-35":"Make Govinda Happy",
-    "bg/1/36":"Gentle and Brave, like Lord Rāma"
+    "bg/1/36":"Gentle and Brave, like Lord Rāma",
+    "bg/1/37-38":"The Greedy Fog"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
