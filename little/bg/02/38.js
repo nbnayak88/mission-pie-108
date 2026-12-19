@@ -74,9 +74,9 @@ PIE_GITA.define("bg/2/38",{
     title:"Two words from the verse",
     cards:[
       {sa:"same",claps:"sa · me",means:"in equanimity"},
-      {sa:"jaya-ajayau",claps:"ja · yā · ja · yau",means:"both victory and defeat"}
+      {sa:"jaya-ajayau",claps:"ja · ya · a · ja · yau",means:"both victory and defeat"}
     ],
-    tryIt:"Clap each word, one clap for each part. For same, hold your arms out level like a balance. For jayājayau, throw your arms up for victory, then down, then back to the middle: both are the same when it’s for Krishna!"
+    tryIt:"Clap each word, one clap for each part. For same, hold your arms out level like a balance. For jaya-ajayau, throw your arms up for victory, then down, then back to the middle: both are the same when it’s for Krishna!"
   },
   home:{
     remember:"When I do things for Krishna, winning or losing doesn’t matter, because I’m doing it with love for Him.",
