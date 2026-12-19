@@ -67,3 +67,11 @@
 .pie-gita .gltell{padding:12px;border:2px solid var(--pri);border-radius:14px;background:var(--panel);margin:8px 0}
 .pie-gita .gltell .l33btn{display:block;width:100%;text-align:left;margin:6px 0}
 .pie-gita .glking{font-size:15px;margin:6px 0}
+/* Game: match it */
+.pie-gita .glmatch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pie-gita .glcol{font-weight:800;color:var(--deep);margin:4px 0}
+.pie-gita .glpair{font:inherit;display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:5px 0;padding:8px 10px;border-radius:12px;border:2px solid var(--bd);background:var(--panel);color:var(--ink);font-weight:700;text-align:left;cursor:pointer}
+.pie-gita .glpair span{font-size:26px}
+.pie-gita .glpair[aria-pressed=true]{border-color:var(--deep);background:var(--panel2)}
+.pie-gita .glpair.glok{border-color:#13784d;color:#13784d;cursor:default}
+.pie-gita .glpair:disabled:not(.glok){opacity:.55;cursor:default}

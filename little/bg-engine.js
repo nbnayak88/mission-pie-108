@@ -5,7 +5,8 @@ window.PIE_GITA=(()=>{
   const PERSONA="nep-a",VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
   /* Built lessons, in Gita order: key -> title. Add one line per finished lesson. */
   const DONE={
-    "bg/1/1":"Sañjaya’s Faraway Eyes"
+    "bg/1/1":"Sañjaya’s Faraway Eyes",
+    "bg/1/2":"Feelings Peek Out"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -146,6 +147,56 @@ window.PIE_GITA=(()=>{
       easy.onchange=()=>paint();
       mem.onchange=()=>{st.mem=mem.checked;st.recall=[];save();paint(st.mem?"Memory mode on: after telling the king, find each thing again from memory.":"Memory mode off.");if(done())api.win()};
       q("[data-sp-reset]").onclick=()=>{st=fresh();st.mem=mem.checked;save();paint();q("[data-sp-unlock]").focus()};
+      paint();if(done())api.win();
+    }
+  });
+
+  /* ---------- Game: Match It ----------
+     Tap a clue on the left, then its partner on the right. Easy mode plays the "easy" pairs only.
+     Optional finish question: pick the kind, true choice. */
+  game("match",{
+    html(c){
+      return '<div class="l33passport"><div class="l33score"><b>'+c.board+'</b><span data-mt-text aria-live="polite"></span></div><progress data-mt-prog max="1" value="0" aria-label="Pairs matched"></progress>'+
+      '<div class="glmode"><label><input type="checkbox" data-mt-easy> Easy mode: '+(c.easy||[]).length+' pairs</label></div>'+
+      '<div class="glmatch"><div role="group" aria-label="'+esc(c.leftTitle)+'"><p class="glcol">'+c.leftTitle+'</p><div data-mt-left></div></div><div role="group" aria-label="'+esc(c.rightTitle)+'"><p class="glcol">'+c.rightTitle+'</p><div data-mt-right></div></div></div>'+
+      (c.finish?'<div class="gltell" data-mt-finish hidden><p class="glking">'+c.finish.ask+'</p>'+c.finish.options.map((o,i)=>'<button type="button" class="l33btn l33ghost" data-mt-opt="'+i+'">💬 '+o.t+'</button>').join("")+'</div>':"")+
+      '<p class="glfeedback" data-mt-fb role="status"></p><p class="l33reward" data-mt-reward role="status" hidden>'+c.badge+'</p><button type="button" class="l33btn l33ghost" data-mt-reset>Play again</button></div>';
+    },
+    bind(root,c,api){
+      const q=s=>root.querySelector(s),P=c.pairs,easy=q("[data-mt-easy]");
+      const fresh=()=>({easy:false,done:[],fin:false});
+      let st=fresh(),pick=-1;
+      try{const s=JSON.parse(localStorage.getItem(api.store)||"null");if(s&&typeof s==="object"){
+        const e=s.easy===true,set=e&&c.easy?c.easy:P.map((_,i)=>i);
+        const done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>set.includes(i)))]:[];
+        st={easy:e,done,fin:s.fin===true&&done.length===set.length&&!!c.finish}}}catch{}
+      easy.checked=st.easy;
+      const save=()=>{try{localStorage.setItem(api.store,JSON.stringify(st))}catch{}};
+      const set=()=>st.easy&&c.easy?c.easy:P.map((_,i)=>i);
+      const right=()=>{const a=set().slice();return a.slice(1).concat(a[0]).reverse()};
+      const matched=()=>st.done.length===set().length;
+      const done=()=>matched()&&(!c.finish||st.fin);
+      function paint(m){
+        const S=set();q("[data-mt-prog]").max=S.length+(c.finish?1:0);q("[data-mt-prog]").value=st.done.length+(st.fin?1:0);
+        q("[data-mt-text]").textContent=st.done.length+"/"+S.length+" matched";
+        q("[data-mt-left]").innerHTML=S.map(i=>{const d=st.done.includes(i);return '<button type="button" class="glpair'+(d?" glok":"")+'" data-mt-a="'+i+'" aria-pressed="'+(pick===i)+'"'+(d?" disabled":"")+'><span aria-hidden="true">'+P[i].a.emoji+'</span> '+esc(P[i].a.label)+(d?" ✓":"")+'</button>'}).join("");
+        q("[data-mt-right]").innerHTML=right().map(i=>{const d=st.done.includes(i);return '<button type="button" class="glpair'+(d?" glok":"")+'" data-mt-b="'+i+'"'+(d||pick<0?" disabled":"")+'><span aria-hidden="true">'+P[i].b.emoji+'</span> '+esc(P[i].b.label)+(d?" ✓":"")+'</button>'}).join("");
+        root.querySelectorAll("[data-mt-a]").forEach(b=>b.onclick=()=>{pick=+b.dataset.mtA;paint(c.pickMsg.replace("{x}",P[pick].a.label.toLowerCase()));const f=root.querySelector("[data-mt-b]:not(:disabled)");if(f)f.focus()});
+        root.querySelectorAll("[data-mt-b]").forEach(b=>b.onclick=()=>{const j=+b.dataset.mtB;if(pick<0)return;
+          if(j===pick){st.done.push(j);save();const msg=P[j].msg;pick=-1;
+            if(matched()&&c.finish){paint(msg+" "+c.finishStart);const f=root.querySelector("[data-mt-opt]");if(f)f.focus()}
+            else if(done()){paint(msg+" "+c.winMsg);api.win();q("[data-mt-reset]").focus()}
+            else{paint(msg);const f=root.querySelector("[data-mt-a]:not(:disabled)");if(f)f.focus()}}
+          else{const w=c.wrongMsg.replace("{x}",P[pick].a.label.toLowerCase()).replace("{y}",P[j].b.label.toLowerCase());pick=-1;paint(w);const f=root.querySelector("[data-mt-a]:not(:disabled)");if(f)f.focus()}});
+        if(c.finish){q("[data-mt-finish]").hidden=!matched()||st.fin;}
+        q("[data-mt-reward]").hidden=!done();
+        let def;if(done())def=c.winMsg;else if(matched())def=c.finishStart;else if(pick>=0)def=c.pickMsg.replace("{x}",P[pick].a.label.toLowerCase());else def=c.startMsg;
+        q("[data-mt-fb]").textContent=m||def;
+      }
+      if(c.finish)root.querySelectorAll("[data-mt-opt]").forEach(b=>b.onclick=()=>{if(!matched()||st.fin)return;const o=c.finish.options[+b.dataset.mtOpt];
+        if(o.ok){st.fin=true;save();paint(o.msg+" "+c.winMsg);api.win();q("[data-mt-reset]").focus()}else paint(o.msg)});
+      easy.onchange=()=>{st={easy:easy.checked,done:[],fin:false};pick=-1;save();paint(easy.checked?"Easy mode: "+set().length+" pairs.":"All "+P.length+" pairs.")};
+      q("[data-mt-reset]").onclick=()=>{st={easy:easy.checked,done:[],fin:false};pick=-1;save();paint();const f=root.querySelector("[data-mt-a]");if(f)f.focus()};
       paint();if(done())api.win();
     }
   });
