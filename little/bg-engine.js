@@ -29,7 +29,8 @@ window.PIE_GITA=(()=>{
     "bg/1/25":"Krishna Knows My Heart",
     "bg/1/26":"So Many People to Love",
     "bg/1/27":"A Soft, Caring Heart",
-    "bg/1/28":"Soft Heart, Shaky Legs"
+    "bg/1/28":"Soft Heart, Shaky Legs",
+    "bg/1/29":"Two Kinds of Shivers"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
