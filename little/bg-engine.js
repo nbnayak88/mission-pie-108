@@ -81,7 +81,8 @@ window.PIE_GITA=(()=>{
     "bg/2/35":"Kindness or Fear? Honest About My Reasons",
     "bg/2/36":"Words That Should Not Be Said",
     "bg/2/37":"Win or Learn, I Try My Best",
-    "bg/2/38":"I Do It for Krishna"
+    "bg/2/38":"I Do It for Krishna",
+    "bg/2/39":"Untying the Knots"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
