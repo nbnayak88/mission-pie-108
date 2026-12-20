@@ -342,7 +342,8 @@ window.PIE_GITA=(()=>{
     "bg/9/13":"What Makes a Great Soul?",
     "bg/9/14":"Chant, Try, Bow, Serve!",
     "bg/9/15":"Many Ways of Looking at Krishna",
-    "bg/9/16":"Krishna Is Every Part of the Fire Ceremony"
+    "bg/9/16":"Krishna Is Every Part of the Fire Ceremony",
+    "bg/9/17":"Krishna Is the Whole World’s Family"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
