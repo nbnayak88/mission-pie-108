@@ -1,0 +1,230 @@
+/* Curious Learners (NEP-B, ages 8–11) · Bhagavad-gītā lessons · C-A-R engine
+   Curiosity (Mission Briefing, Predict-a-Fact, Word Builder, Purport Decoder)
+   Application (Logic Duel, Field Mission)
+   Record (Mind-Puppy Challenge, Cosmic Blueprint, Progress Log).
+   Lessons live in curious/bg/CC/V.js and call PIE_CURIOUS.define(key, spec).
+   Everything is saved only in this browser. No accounts, no scores against others. */
+window.PIE_CURIOUS=(function(){
+  "use strict";
+  const PERSONA="nep-b",VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const DONE={
+    "bg/1/1":"The Question That Opens the Gītā"
+  };
+  const defs={},loading={};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad=n=>String(n).padStart(2,"0");
+  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
+  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const order=Object.keys(DONE);
+  const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null||typeof v!=="object"?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const G={vault:"pie108.cl.vault",closed:"pie108.cl.closed",puppy:"pie108.cl.puppy"};
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const perm=(n,off=1)=>{const m=[5,7,3,11,13,1].find(x=>gcd(x,n)===1&&(n<3||x%n!==1));return [...Array(n).keys()].map(i=>(i*(m||1)+off)%n)};
+  const match=(key,id)=>id===PERSONA&&Object.prototype.hasOwnProperty.call(DONE,key);
+  const chip=(key,id)=>match(key,id)?'<span class="chip ok">🧭 '+esc(DONE[key])+' · Explore now</span>':"";
+  const html=(key,id)=>match(key,id)?'<section id="pie-curious" class="pie-cl" data-cl-key="'+esc(key)+'" aria-labelledby="pie-cl-title" lang="en"><p class="cl-load" role="status">Opening the Curious Learners lesson…</p></section>':"";
+  function define(key,spec){defs[key]=spec}
+  function load(key){
+    if(defs[key])return Promise.resolve(defs[key]);
+    if(loading[key])return loading[key];
+    return loading[key]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=file(key);s.async=true;
+      s.onload=()=>defs[key]?res(defs[key]):rej(new Error("missing"));s.onerror=()=>{delete loading[key];rej(new Error("load"))};document.head.appendChild(s)});
+  }
+  /* week helpers for the Mind-Puppy tracker (Monday to Sunday, local time) */
+  const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const weekDays=()=>{const t=new Date();const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return [...Array(7).keys()].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})};
+  const DAYN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+  function render(root,s){
+    const key=s.key,LK="pie108.cl."+key.split("/").slice(1).join(".");
+    const st=Object.assign({facts:{},words:{},duel:{},mission:{},bp:{}},store.get(LK,{}));
+    ["facts","words","duel","mission","bp"].forEach(k=>{if(!st[k]||typeof st[k]!=="object")st[k]={}});
+    const save=()=>store.set(LK,st);
+    const q=sel=>root.querySelector(sel),qa=sel=>[...root.querySelectorAll(sel)];
+    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    const anc=t=>t?'<p class="cl-anchor"><b>Verse anchor:</b> '+t+'</p>':"";
+    const sec=(id,letter,word,title,sub)=>'<div class="cl-sechead" id="cl-'+id+'"><span class="cl-letter" aria-hidden="true">'+letter+'</span><div><div class="cl-kicker">'+word+'</div><h3>'+title+'</h3>'+(sub?'<p class="cl-sub">'+sub+'</p>':"")+'</div></div>';
+    const b=s.briefing;
+    /* ---------- markup ---------- */
+    let h='<header class="cl-hero"><div class="cl-tag">'+esc(label(key))+' · Persona 02 · Curious Learners · Ages 8–11 · C-A-R</div>'+
+      '<h2 id="pie-cl-title">'+s.title+'</h2><p class="cl-hook"><span aria-hidden="true">❓</span> '+s.hook+'</p>'+
+      '<dl class="cl-brief"><div><dt>Speaker</dt><dd>'+b.speaker+'</dd></div><div><dt>Listener</dt><dd>'+b.listener+'</dd></div><div><dt>Place</dt><dd>'+b.place+'</dd></div><div><dt>Mood</dt><dd>'+b.mood+'</dd></div></dl>'+
+      '<p class="cl-scene">'+b.scene+'</p>'+
+      '<nav class="cl-jump" aria-label="Lesson parts"><button type="button" data-cl-jump="c">C · Curiosity</button><button type="button" data-cl-jump="a">A · Application</button><button type="button" data-cl-jump="r">R · Record</button></nav></header>';
+    /* C — Curiosity */
+    h+='<section class="cl-part" aria-labelledby="cl-c-h">'+sec("c","C","Curiosity","<span id=\"cl-c-h\">Collect the facts</span>","Predict first, then unlock the fact. Every fact goes into your Fact Vault.");
+    h+='<div class="cl-vaultbar"><span>🗄️ Fact Vault</span><b data-cl-vault></b></div><div class="cl-facts">'+s.facts.map((f,i)=>
+      '<article class="cl-fact" data-cl-fact="'+i+'"><div class="cl-fq"><span class="cl-num">'+pad(i+1)+'</span> '+f.q+'</div><div class="cl-fopts" role="group" aria-label="Your prediction">'+
+      perm(f.opts.length,i+1).map(o=>'<button type="button" class="cl-opt" data-cl-pick="'+o+'">'+f.opts[o]+'</button>').join("")+'</div>'+
+      '<div class="cl-freveal" data-cl-reveal hidden><p class="cl-fverdict" data-cl-verdict></p><p>'+f.fact+'</p><span class="cl-src">Source: '+f.src+'</span></div></article>').join("")+'</div>';
+    h+='<div class="cl-sub2"><h4>🔤 Word Builder</h4><p class="cl-sub">Build each Sanskrit word from the verse by tapping its sound pieces in order. The meanings come from Vedabase’s word-for-word list.</p><div class="cl-words">'+
+      s.words.map((w,i)=>{const tiles=w.tiles.concat(w.extra||[]);return '<div class="cl-word" data-cl-word="'+i+'"><p class="cl-clue"><b>Clue:</b> '+w.clue+'</p><div class="cl-slots" aria-live="polite">'+w.tiles.map(()=>'<span class="cl-slot">?</span>').join("")+'</div>'+
+        '<div class="cl-tiles" role="group" aria-label="Sound pieces">'+perm(tiles.length,i+2).map(t=>'<button type="button" class="cl-tile" data-cl-tile="'+t+'" lang="sa">'+tiles[t]+'</button>').join("")+'</div>'+
+        '<p class="cl-wmsg" data-cl-wmsg role="status"></p><button type="button" class="cl-btn cl-ghost cl-small" data-cl-wreset>Start this word again</button></div>'}).join("")+'</div></div>';
+    h+='<aside class="cl-decoder" aria-label="What Śrīla Prabhupāda explains"><h4>📜 Purport Decoder · what Śrīla Prabhupāda explains</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+=anc(s.anchors.c)+'</section>';
+    /* A — Application */
+    const D=s.duel;
+    h+='<section class="cl-part" aria-labelledby="cl-a-h">'+sec("a","A","Application",'<span id="cl-a-h">'+D.title+'</span>',D.intro)+
+      '<div class="cl-duel" data-cl-duel><div class="cl-level" role="group" aria-label="Choose your level"><button type="button" data-cl-lvl="1">Level 1 · ages 8–9</button><button type="button" data-cl-lvl="2">Level 2 · ages 10–11</button></div>'+
+      '<div class="cl-meter"><span>Reasons found</span><b data-cl-dcount></b><progress data-cl-dprog max="1" value="0" aria-label="Reasons found"></progress></div>'+
+      '<div class="cl-claim" data-cl-claimbox><p class="cl-round" data-cl-round></p><p class="cl-claimtext" data-cl-claim></p>'+
+      '<div class="cl-vbtns" data-cl-vbtns><button type="button" class="cl-btn" data-cl-v="1">✅ True</button><button type="button" class="cl-btn" data-cl-v="0">❌ False</button></div>'+
+      '<div class="cl-why" data-cl-why hidden><p><b>Now pick the best reason:</b></p><div data-cl-whyopts></div></div>'+
+      '<div class="cl-explain" data-cl-explain hidden><p data-cl-exptext></p><span class="cl-src" data-cl-expsrc></span><button type="button" class="cl-btn" data-cl-next>Next claim ▶</button></div></div>'+
+      '<p class="cl-fb" data-cl-dfb role="status"></p><p class="cl-done" data-cl-ddone role="status" hidden>'+D.done+'</p><button type="button" class="cl-btn cl-ghost cl-small" data-cl-dreset>Play the duel again</button></div>'+anc(s.anchors.a);
+    const M=s.mission;
+    h+='<div class="cl-sub2 cl-mission"><h4>🗺️ '+M.title+'</h4><p>'+M.intro+'</p><fieldset><legend>Choose one mission for this week</legend>'+
+      M.options.map((o,i)=>'<label><input type="radio" name="cl-mis-'+esc(key)+'" value="'+i+'" data-cl-mis> '+o+'</label>').join("")+'</fieldset>'+
+      '<label class="cl-when">When will you do it? <input type="text" maxlength="80" data-cl-when placeholder="For example: Tuesday at lunch break"></label>'+
+      '<label class="cl-check"><input type="checkbox" data-cl-misdone> I did my mission</label><p class="cl-fb" data-cl-mfb role="status"></p></div></section>';
+    /* R — Record */
+    const P=s.puppy;
+    h+='<section class="cl-part" aria-labelledby="cl-r-h">'+sec("r","R","Record",'<span id="cl-r-h">Track your progress</span>',"Train your mind, map the verse and see how far you have come.");
+    h+='<div class="cl-puppy" data-cl-puppy><h4>🐶 Mind-Puppy Challenge · 3 minutes</h4><p>Your mind is like a puppy: it runs off, and you gently bring it back. Each time you bring it back, your focus gets stronger. '+P.link+'</p>'+
+      '<p class="cl-focus"><b>Today’s focus word:</b> <span lang="sa">'+P.focus+'</span>, '+P.focusMeans+'</p>'+
+      '<ol class="cl-stages">'+[["0:00","Settle","Sit tall and still. Notice three sounds around you."],["0:30","Breathe","Take slow, comfortable breaths and count five of them. Never hold your breath."],["1:15","Sound","Softly chant: Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare. Listen to each word."],["2:30","Check in","Think of the focus word for a moment. How does your mind feel now?"]].map((x,i)=>'<li data-cl-stage="'+i+'"><b>'+x[0]+' · '+x[1]+'</b> '+x[2]+'</li>').join("")+'</ol>'+
+      '<div class="cl-timer"><span class="cl-clock" data-cl-clock aria-live="off">3:00</span><button type="button" class="cl-btn" data-cl-start>▶ Start</button><button type="button" class="cl-btn cl-ghost" data-cl-stop disabled>■ Stop</button></div>'+
+      '<button type="button" class="cl-btn cl-pup" data-cl-pup disabled>🐶 My puppy ran off, and I brought it back</button><p class="cl-fb" data-cl-pfb role="status"></p>'+
+      '<div class="cl-week" role="group" aria-label="This week’s Mind-Puppy days"></div><button type="button" class="cl-btn cl-ghost cl-small" data-cl-today>✔ I did my 3 minutes today</button>'+
+      '<p class="cl-small2">Join in only if you want to, sitting with a trusted grown-up nearby. Stop any time.</p></div>';
+    const B=s.blueprint,labels=B.slots.map(x=>x.a).concat(B.extra||[]);
+    h+='<div class="cl-bp" data-cl-bp><h4>🧩 Cosmic Blueprint Puzzle</h4><p>'+B.intro+'</p><p class="cl-small2">Tap a label, then tap the box where it belongs.</p>'+
+      '<div class="cl-labels" role="group" aria-label="Labels">'+perm(labels.length,3).map(l=>'<button type="button" class="cl-label" data-cl-label="'+l+'">'+labels[l]+'</button>').join("")+'</div>'+
+      '<div class="cl-grid">'+B.slots.map((x,i)=>'<button type="button" class="cl-box" data-cl-box="'+i+'"><span class="cl-bq">'+x.q+'</span><span class="cl-ba" data-cl-ba>Tap to place a label</span><span class="cl-bsrc">'+x.src+'</span></button>').join("")+'</div>'+
+      '<p class="cl-fb" data-cl-bfb role="status"></p><p class="cl-done" data-cl-bdone role="status" hidden>'+B.done+'</p>'+
+      '<div class="cl-row"><button type="button" class="cl-btn cl-ghost cl-small" data-cl-bprint>🖨️ Print the blueprint worksheet</button><button type="button" class="cl-btn cl-ghost cl-small" data-cl-breset>Clear the blueprint</button></div></div>';
+    h+='<div class="cl-log"><h4>📈 My Progress Log</h4><div class="cl-stats">'+
+      '<div><b data-cl-s1></b><span>facts collected in this lesson</span></div><div><b data-cl-s2></b><span>facts in your whole Fact Vault</span></div><div><b data-cl-s3></b><span>Mind-Puppy days this week</span></div><div><b data-cl-s4></b><span>lessons fully explored</span></div></div>'+
+      '<ul class="cl-checklist"><li data-cl-c1>Collect every fact</li><li data-cl-c2>Build every word</li><li data-cl-c3>Finish the Logic Duel</li><li data-cl-c4>Complete the blueprint</li><li data-cl-c5>Choose a Field Mission</li></ul>'+
+      '<p class="cl-done" data-cl-closed role="status" hidden>🏅 '+s.badge+'</p>'+
+      '<div class="cl-nav">'+(prev?'<button type="button" class="cl-btn cl-ghost" data-cl-go="'+prev+'">◀ '+esc(label(prev))+'</button>':'')+(next?'<button type="button" class="cl-btn cl-ghost" data-cl-go="'+next+'">'+esc(label(next))+' ▶</button>':'<small>More Curious Learners lessons are on the way.</small>')+'</div></div>';
+    h+=anc(s.anchors.r)+'</section>';
+    h+='<footer class="cl-note"><h3>For parents &amp; teachers</h3>'+s.note.paras.map(p=>'<p>'+p+'</p>').join("")+'<p><a href="'+s.source+'" target="_blank" rel="noopener">Read the original verse, word meanings, translation and purport on Vedabase ↗</a></p><small>No microphone, account or AI service is needed. Progress stays in this browser when storage is available.</small></footer>';
+    root.innerHTML=h;
+
+    /* ---------- jump nav ---------- */
+    qa("[data-cl-jump]").forEach(b=>b.onclick=()=>{const t=q("#cl-"+b.dataset.clJump);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})});
+    qa("[data-cl-go]").forEach(b=>b.onclick=()=>{const [,c,v]=b.dataset.clGo.split("/");if(typeof setVerse==="function")setVerse("bg",[c,v],true);else location.hash="bg-"+c+"-"+v});
+
+    /* ---------- progress ---------- */
+    function progress(){
+      const nf=s.facts.filter((_,i)=>st.facts[i]!=null).length;
+      const vault=store.get(G.vault,{});vault[key]=nf;store.set(G.vault,vault);
+      const total=Object.values(vault).reduce((a,b)=>a+(+b||0),0);
+      const pd=store.get(G.puppy,{days:[]}),days=Array.isArray(pd.days)?pd.days:[],wk=weekDays().map(dstr),pw=wk.filter(d=>days.includes(d)).length;
+      const c1=nf===s.facts.length,c2=s.words.every((_,i)=>st.words[i]),c3=!!st.duel.done,c4=s.blueprint.slots.every((_,i)=>st.bp[i]!=null),c5=st.mission.pick!=null;
+      q("[data-cl-vault]").textContent=nf+" of "+s.facts.length+" facts in this lesson";
+      q("[data-cl-s1]").textContent=nf+"/"+s.facts.length;q("[data-cl-s2]").textContent=total;q("[data-cl-s3]").textContent=pw+"/7";
+      [c1,c2,c3,c4,c5].forEach((v,i)=>q("[data-cl-c"+(i+1)+"]").classList.toggle("ok",v));
+      const closed=store.get(G.closed,{});
+      if(c1&&c2&&c3&&c4&&c5){if(!closed[key]){closed[key]=1;store.set(G.closed,closed)}}
+      q("[data-cl-closed]").hidden=!closed[key];
+      q("[data-cl-s4]").textContent=Object.keys(closed).filter(k=>closed[k]).length;
+      qa(".cl-week span").forEach((el,i)=>{const on=days.includes(wk[i]);el.classList.toggle("on",on);el.setAttribute("aria-label",DAYN[i]+(on?": done":": not yet"))});
+    }
+
+    /* ---------- C1: predict a fact ---------- */
+    s.facts.forEach((f,i)=>{
+      const card=q('[data-cl-fact="'+i+'"]'),rev=card.querySelector("[data-cl-reveal]"),ver=card.querySelector("[data-cl-verdict]"),btns=[...card.querySelectorAll("[data-cl-pick]")];
+      const show=p=>{btns.forEach(b=>{const o=+b.dataset.clPick;b.disabled=true;b.classList.toggle("right",o===f.a);b.classList.toggle("mine",o===p&&o!==f.a)});
+        ver.textContent=p===f.a?"🎯 You predicted it! Fact unlocked.":"💡 New fact unlocked. Now you know!";rev.hidden=false;card.classList.add("open")};
+      btns.forEach(b=>b.onclick=()=>{const p=+b.dataset.clPick;st.facts[i]=p;save();show(p);progress()});
+      if(st.facts[i]!=null)show(+st.facts[i]);
+    });
+
+    /* ---------- C2: word builder ---------- */
+    s.words.forEach((w,i)=>{
+      const box=q('[data-cl-word="'+i+'"]'),slots=[...box.querySelectorAll(".cl-slot")],tiles=[...box.querySelectorAll("[data-cl-tile]")],msg=box.querySelector("[data-cl-wmsg]");
+      let n=0;
+      const paint=()=>{slots.forEach((sl,k)=>{sl.textContent=k<n?w.tiles[k]:"?";sl.classList.toggle("on",k<n)});
+        const used=new Set([...Array(n).keys()]);tiles.forEach(t=>{const ti=+t.dataset.clTile;t.disabled=used.has(ti)||n===w.tiles.length});
+        if(n===w.tiles.length){msg.innerHTML='✅ <b lang="sa">'+w.word+'</b> means “'+w.means+'”.';box.classList.add("ok")}else box.classList.remove("ok")};
+      tiles.forEach(t=>t.onclick=()=>{const ti=+t.dataset.clTile;if(ti===n){n++;if(n===w.tiles.length){st.words[i]=1;save();progress()}msg.textContent=n<w.tiles.length?"Good! Next piece?":"";paint()}
+        else msg.textContent=ti<w.tiles.length?"That piece comes later. Which sound comes next?":"That piece is not part of this word. Try another.";});
+      box.querySelector("[data-cl-wreset]").onclick=()=>{n=0;st.words[i]=0;save();msg.textContent="";paint();progress()};
+      if(st.words[i])n=w.tiles.length;paint();
+    });
+
+    /* ---------- A1: logic duel ---------- */
+    (function(){
+      const box=q("[data-cl-duel]");let lvl=st.duel.lvl===2?2:1,r=0,found=0,phase="verdict";
+      const rounds=()=>D.rounds.filter(x=>lvl===2||x.lvl===1);
+      const fb=q("[data-cl-dfb]");
+      const meter=()=>{const n=rounds().length;q("[data-cl-dcount]").textContent=found+" of "+n;const pr=q("[data-cl-dprog]");pr.max=n;pr.value=found};
+      function paint(){
+        const R=rounds();qa("[data-cl-lvl]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.clLvl===lvl?"true":"false"));
+        meter();const over=r>=R.length;q("[data-cl-claimbox]").hidden=over;q("[data-cl-ddone]").hidden=!over;
+        if(over)return;const x=R[r];
+        q("[data-cl-round]").textContent="Claim "+(r+1)+" of "+R.length;q("[data-cl-claim]").textContent="“"+x.claim+"”";
+        q("[data-cl-vbtns]").hidden=phase!=="verdict";q("[data-cl-why]").hidden=phase!=="why";q("[data-cl-explain]").hidden=phase!=="explain";
+        if(phase==="why"){const o=q("[data-cl-whyopts]");o.innerHTML=perm(x.why.length,r+1).map(k=>'<button type="button" class="cl-btn cl-ghost cl-reason" data-cl-reason="'+k+'">'+x.why[k].t+'</button>').join("");
+          o.querySelectorAll("[data-cl-reason]").forEach(bt=>bt.onclick=()=>{const w=x.why[+bt.dataset.clReason];if(w.ok){found++;phase="explain";fb.textContent="🧠 Strong reasoning!";paint()}else{fb.textContent=w.msg||"That reason doesn’t hold up. Check the evidence and try another.";bt.disabled=true}})}
+        if(phase==="explain"){q("[data-cl-exptext]").textContent=x.explain;q("[data-cl-expsrc]").textContent="Evidence: "+x.src;}
+      }
+      qa("[data-cl-v]").forEach(bt=>bt.onclick=()=>{const x=rounds()[r],v=bt.dataset.clV==="1";
+        if(v!==x.verdict){fb.textContent="Not quite. Read the claim again: is it really "+(v?"true":"false")+"? Try the other answer.";return}
+        if(lvl===2){phase="why";fb.textContent="Correct! Now prove it with a reason."}else{found++;phase="explain";fb.textContent="Correct!"}paint()});
+      q("[data-cl-next]").onclick=()=>{r++;phase="verdict";fb.textContent="";if(r>=rounds().length){st.duel.done=1;st.duel.lvl=lvl;save();progress()}paint();const c=q("[data-cl-claim]");if(c&&r<rounds().length)c.focus&&c.focus()};
+      qa("[data-cl-lvl]").forEach(bt=>bt.onclick=()=>{lvl=+bt.dataset.clLvl;r=0;found=0;phase="verdict";fb.textContent="Level "+lvl+" chosen. Here is the first claim.";paint()});
+      q("[data-cl-dreset]").onclick=()=>{r=0;found=0;phase="verdict";fb.textContent="";paint()};
+      if(st.duel.done){r=rounds().length;found=r}
+      q("[data-cl-claim]").setAttribute("tabindex","-1");paint();
+    })();
+
+    /* ---------- A2: field mission ---------- */
+    (function(){
+      const radios=qa("[data-cl-mis]"),when=q("[data-cl-when]"),done=q("[data-cl-misdone]"),fb=q("[data-cl-mfb]");
+      if(st.mission.pick!=null&&radios[st.mission.pick])radios[st.mission.pick].checked=true;
+      when.value=typeof st.mission.when==="string"?st.mission.when:"";done.checked=!!st.mission.done;
+      radios.forEach(r=>r.onchange=()=>{st.mission.pick=+r.value;save();fb.textContent="Mission chosen. Add when you will do it.";progress()});
+      when.oninput=()=>{st.mission.when=when.value.slice(0,80);save()};
+      done.onchange=()=>{if(st.mission.pick==null){done.checked=false;fb.textContent="Choose a mission first.";return}st.mission.done=done.checked;save();fb.textContent=done.checked?"🎉 Mission done! You applied the verse in your own field.":""};
+    })();
+
+    /* ---------- R1: mind-puppy ---------- */
+    (function(){
+      const wk=weekDays();q(".cl-week").innerHTML=wk.map((d,i)=>'<span role="img">'+DAYN[i]+'</span>').join("");
+      const clock=q("[data-cl-clock]"),start=q("[data-cl-start]"),stop=q("[data-cl-stop]"),pup=q("[data-cl-pup]"),fb=q("[data-cl-pfb]"),stages=qa("[data-cl-stage]");
+      let t=180,timer=null,returns=0;const marks=[180,150,105,30];
+      const fmt=x=>Math.floor(x/60)+":"+pad(x%60);
+      const mark=()=>{const pd=store.get(G.puppy,{days:[]});const days=Array.isArray(pd.days)?pd.days:[];const d=dstr(new Date());if(!days.includes(d))days.push(d);pd.days=days.slice(-60);store.set(G.puppy,pd);progress()};
+      const stageOf=x=>marks.filter(m=>x<=m).length-1;
+      const paint=()=>{clock.textContent=fmt(t);const sg=timer||t<180?stageOf(t):-1;stages.forEach((li,i)=>li.classList.toggle("now",i===sg))};
+      const end=fin=>{clearInterval(timer);timer=null;start.disabled=false;stop.disabled=true;pup.disabled=true;
+        if(fin){fb.textContent="🐶 3 minutes done! You brought your puppy back "+returns+(returns===1?" time":" times")+". Today is marked on your tracker.";mark()}else fb.textContent="Stopped. You can start again whenever you like.";t=180;paint()};
+      start.onclick=()=>{if(timer)return;returns=0;t=180;start.disabled=true;stop.disabled=false;pup.disabled=false;fb.textContent="Settle in. The timer is running.";
+        timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return}t--;if(t<=0){end(true);return}paint()},1000);paint()};
+      stop.onclick=()=>end(false);
+      pup.onclick=()=>{returns++;fb.textContent="Good catch! Puppy back "+returns+(returns===1?" time":" times")+". Each return makes your focus stronger."};
+      q("[data-cl-today]").onclick=()=>{mark();fb.textContent="✔ Today is marked on your tracker."};
+      paint();
+    })();
+
+    /* ---------- R2: cosmic blueprint ---------- */
+    (function(){
+      const fb=q("[data-cl-bfb]"),boxes=qa("[data-cl-box]"),labs=qa("[data-cl-label]");let sel=-1;
+      const paint=()=>{const used=new Set(Object.values(st.bp).map(Number));
+        boxes.forEach((bx,i)=>{const a=st.bp[i];bx.querySelector("[data-cl-ba]").textContent=a!=null?labels[a]:"Tap to place a label";bx.classList.toggle("ok",a!=null);bx.disabled=a!=null});
+        labs.forEach(l=>{const li=+l.dataset.clLabel;l.hidden=used.has(li);l.setAttribute("aria-pressed",li===sel?"true":"false")});
+        q("[data-cl-bdone]").hidden=!B.slots.every((_,i)=>st.bp[i]!=null)};
+      labs.forEach(l=>l.onclick=()=>{sel=+l.dataset.clLabel;fb.textContent="Now tap the box where “"+labels[sel]+"” belongs.";paint()});
+      boxes.forEach((bx,i)=>bx.onclick=()=>{if(sel<0){fb.textContent="First tap a label, then tap this box.";return}
+        if(sel===i){st.bp[i]=sel;save();sel=-1;fb.textContent="✅ That fits! "+(B.slots[i].why||"");progress()}
+        else fb.textContent=sel>=B.slots.length?"That label isn’t part of this verse’s blueprint. Leave it out.":"Not this box. Read the box’s question again and try another one.";
+        paint()});
+      q("[data-cl-breset]").onclick=()=>{st.bp={};sel=-1;save();fb.textContent="";paint();progress()};
+      q("[data-cl-bprint]").onclick=()=>{try{const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";f.setAttribute("aria-hidden","true");document.body.appendChild(f);
+        const d=f.contentWindow.document;d.open();d.write('<!doctype html><meta charset="utf-8"><title>'+esc(label(key))+' blueprint</title><body style="font-family:system-ui,sans-serif;padding:24px;max-width:720px"><h2>🧩 '+esc(label(key))+' · '+s.title+'</h2><p>'+B.intro+'</p><table style="width:100%;border-collapse:collapse">'+
+          B.slots.map((x,i)=>'<tr><td style="border:1px solid #999;padding:10px;width:45%"><b>'+x.q+'</b></td><td style="border:1px solid #999;padding:10px">'+(st.bp[i]!=null?labels[st.bp[i]]:"&nbsp;")+'</td></tr>').join("")+'</table><p style="margin-top:16px">Labels: '+labels.slice(0,B.slots.length).join(" · ")+'</p></body>');d.close();
+        setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch{fb.textContent="Printing is not allowed here."}setTimeout(()=>f.remove(),2000)},150)}catch{fb.textContent="Printing is not allowed here."}};
+      paint();
+    })();
+    progress();
+  }
+  function bind(root){
+    if(!root)return;const key=root.dataset.clKey;
+    load(key).then(s=>{if(root.isConnected)render(root,Object.assign({key},s))}).catch(()=>{if(root.isConnected)root.innerHTML='<p class="cl-load" role="status">This lesson could not load. Check your connection and refresh the page.</p>'});
+  }
+  return {define,bind,html,chip,match,DONE};
+})();
