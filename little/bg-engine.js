@@ -622,7 +622,8 @@ window.PIE_GITA=(()=>{
     "bg/18/34":"Sticking for Krishna, Not for Me",
     "bg/18/35":"Out of the Foggy Valley",
     "bg/18/36":"Three Kinds of Happy",
-    "bg/18/37":"Bitter First, Sweet Later"
+    "bg/18/37":"Bitter First, Sweet Later",
+    "bg/18/38":"Sweet Now, Sour Later"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
