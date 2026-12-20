@@ -363,7 +363,8 @@ window.PIE_GITA=(()=>{
     "bg/9/34":"Think, Love, Offer, Bow: Chapter 9 Recap",
     "bg/10/1":"Listen Again, Dear Friend",
     "bg/10/2":"Krishna Is the Source of Even the Wisest",
-    "bg/10/3":"Krishna Never Began"
+    "bg/10/3":"Krishna Never Began",
+    "bg/10/4-5":"Every Good Quality Comes From Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
