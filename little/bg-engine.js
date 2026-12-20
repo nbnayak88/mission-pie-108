@@ -624,7 +624,8 @@ window.PIE_GITA=(()=>{
     "bg/18/36":"Three Kinds of Happy",
     "bg/18/37":"Bitter First, Sweet Later",
     "bg/18/38":"Sweet Now, Sour Later",
-    "bg/18/39":"The Pyjama Day Puzzle"
+    "bg/18/39":"The Pyjama Day Puzzle",
+    "bg/18/40":"Even the Sky People"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
