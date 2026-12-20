@@ -242,7 +242,8 @@ window.PIE_GITA=(()=>{
     "bg/6/15":"The Journey to Krishna’s Glowing Home",
     "bg/6/16":"Not Too Much, Not Too Little",
     "bg/6/17":"A Balanced Day for Krishna",
-    "bg/6/18":"King Ambarīṣa’s Busy-for-Krishna Day"
+    "bg/6/18":"King Ambarīṣa’s Busy-for-Krishna Day",
+    "bg/6/19":"The Lamp Where No Wind Blows"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
