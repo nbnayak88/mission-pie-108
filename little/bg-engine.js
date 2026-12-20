@@ -646,7 +646,8 @@ window.PIE_GITA=(()=>{
     "bg/18/60":"Choose Krishna’s Boat",
     "bg/18/61":"Krishna, My Inside Guide",
     "bg/18/62":"Running into Krishna’s Arms",
-    "bg/18/63":"Think It Over, Then Choose"
+    "bg/18/63":"Think It Over, Then Choose",
+    "bg/18/64":"Krishna’s Secret for His Dear Friend"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
