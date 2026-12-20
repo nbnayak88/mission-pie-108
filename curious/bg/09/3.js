@@ -9,7 +9,7 @@ PIE_CURIOUS.define("bg/9/3",{
   "listener": "Arjuna",
   "place": "Arjuna’s chariot",
   "mood": "Serious",
-  "scene": "Kṛṣṇa says those without faith in this devotional service cannot attain Him, and so they return to the path of birth and death in this world."
+  "scene": "Kṛṣṇa says those without faith in this devotional service cannot attain Him, and so they return to this world again and again."
  },
  "facts": [
   {
