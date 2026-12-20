@@ -418,7 +418,8 @@ window.PIE_GITA=(()=>{
     "bg/11/16":"No Beginning, No Middle, No End",
     "bg/11/17":"Too Bright to Look At",
     "bg/11/18":"Krishna, the Resting Place of Everything",
-    "bg/11/19":"The Sun and Moon Are His Eyes"
+    "bg/11/19":"The Sun and Moon Are His Eyes",
+    "bg/11/20":"Krishna Fills Every Direction"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
