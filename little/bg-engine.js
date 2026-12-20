@@ -698,7 +698,7 @@ window.PIE_GITA=(()=>{
       CH.map((_,i)=>'<li class="'+(i+1===c?"glnow":"")+(stamp(i+1)?" glstamp":"")+'" title="Chapter '+(i+1)+(stamp(i+1)?" · stamp earned":"")+'">'+(stamp(i+1)?"✓":i+1)+'</li>').join("")+
       '</ol><small>A green stop is a chapter stamp: earn every badge in that chapter to collect it.</small><div class="glnav">'+
       (prev?'<button type="button" class="l33btn l33ghost" data-gl-go="'+prev+'">◀ '+esc(label(prev))+'</button>':"")+
-      (next?'<button type="button" class="l33btn l33ghost" data-gl-go="'+next+'">'+esc(label(next))+' ▶</button>':'<small>More Gita lessons are on the way.</small>')+'</div></nav>';
+      (next?'<button type="button" class="l33btn l33ghost" data-gl-go="'+next+'">'+esc(label(next))+' ▶</button>':(key==="bg/18/78"?'<small>🎉 You reached the end of the Bhagavad-gītā! Well done, Little Explorer.</small>':'<small>More Gita lessons are on the way.</small>'))+'</div></nav>';
   }
   const anchorP=t=>t?'<p class="l33anchor">'+t+'</p>':"";
   function hero(s){
