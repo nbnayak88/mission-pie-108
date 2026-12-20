@@ -369,7 +369,8 @@ window.PIE_GITA=(()=>{
     "bg/10/7":"The More I Know, the More I Love",
     "bg/10/8":"Everything Comes From Krishna",
     "bg/10/9":"Krishna Chats Make Us Happy",
-    "bg/10/10":"Krishna’s Whisper of Good Ideas"
+    "bg/10/10":"Krishna’s Whisper of Good Ideas",
+    "bg/10/11":"Krishna’s Lamp in My Heart"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
