@@ -9,7 +9,7 @@ PIE_CURIOUS.define("bg/7/15",{
   "listener": "Arjuna",
   "place": "Arjuna’s chariot",
   "mood": "Warning",
-  "scene": "Kṛṣṇa names four kinds of people who do not surrender to Him: the grossly foolish, the lowest among people, those whose knowledge is stolen by illusion, and those with a demoniac, atheistic nature."
+  "scene": "Kṛṣṇa names four kinds of people who do not turn to Him, including those whose knowledge is stolen by illusion. The verse’s stronger words are explained for grown-ups in the note below."
  },
  "facts": [
   {
@@ -218,7 +218,7 @@ PIE_CURIOUS.define("bg/7/15",{
  },
  "badge": "Lesson explored! You collected the facts, built the words, solved the Logic Battle and mapped BG 7.15.",
  "anchors": {
-  "c": "na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ, “the foolish and lowest do not surrender to Me”.",
+  "c": "na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ, “four kinds of people do not surrender to Me”.",
   "a": "The purport on the four kinds: the detective cases.",
   "r": "māyayāpahṛta-jñānā āsuraṁ bhāvam āśritāḥ, “their knowledge stolen by illusion, taking the demoniac nature”: the blueprint."
  },
