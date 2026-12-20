@@ -494,7 +494,8 @@ window.PIE_GITA=(()=>{
     "bg/13/29":"Krishna in Everyone Keeps My Mind Kind",
     "bg/13/30":"The Body Machine and Me",
     "bg/13/31":"One Big Family of Souls",
-    "bg/13/32":"The Soul Never Gets Stuck"
+    "bg/13/32":"The Soul Never Gets Stuck",
+    "bg/13/33":"Like the Sky, Never Muddy"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
