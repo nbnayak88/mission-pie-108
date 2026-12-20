@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="63",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="64",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -543,7 +543,26 @@ window.PIE_CURIOUS=(function(){
     "bg/15/17":"The One Who Holds Everyone",
     "bg/15/18":"Puruṣottama, the Very Best",
     "bg/15/19":"Know Him, Love Him",
-    "bg/15/20":"The Most Secret Treasure"
+    "bg/15/20":"The Most Secret Treasure",
+    "bg/16/1-3":"Twenty-Six Superpowers",
+    "bg/16/4":"Six Glitches",
+    "bg/16/5":"“Don’t Worry, Arjuna!”",
+    "bg/16/6":"Two Kinds of Players",
+    "bg/16/7":"Clean Outside, Clean Inside",
+    "bg/16/8":"Not by Accident!",
+    "bg/16/9":"Clever Hands That Help",
+    "bg/16/10":"The Never-Full Cup",
+    "bg/16/11-12":"Worries Without End",
+    "bg/16/13-15":"“Mine, Mine, Mine!”",
+    "bg/16/16":"Untangling the Knots",
+    "bg/16/17":"For Kṛṣṇa, Not for Show",
+    "bg/16/18":"Kṛṣṇa Lives in Every Heart",
+    "bg/16/19":"Kṛṣṇa Is in Charge",
+    "bg/16/20":"Kṛṣṇa Hates No One",
+    "bg/16/21":"Three Gates to Keep Shut",
+    "bg/16/22":"The Road Past the Gates",
+    "bg/16/23":"Knowing and Doing",
+    "bg/16/24":"Kṛṣṇa’s Book Is My Guide"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
