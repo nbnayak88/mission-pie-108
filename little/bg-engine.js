@@ -290,7 +290,8 @@ window.PIE_GITA=(()=>{
     "bg/7/19":"Vāsudeva Is Everything!",
     "bg/7/20":"Go Straight to the King",
     "bg/7/21":"Krishna Lets Me Choose",
-    "bg/7/22":"Every Gift Really Comes from Krishna"
+    "bg/7/22":"Every Gift Really Comes from Krishna",
+    "bg/7/23":"Feed the Tummy, Not the Ears!"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
