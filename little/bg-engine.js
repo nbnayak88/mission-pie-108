@@ -410,7 +410,8 @@ window.PIE_GITA=(()=>{
     "bg/11/7":"The Whole World in One Place",
     "bg/11/8":"Krishna’s Gift of Special Eyes",
     "bg/11/9":"And Then Krishna Showed It!",
-    "bg/11/10-11":"Garlands, Jewels and Sweet Fragrance"
+    "bg/11/10-11":"Garlands, Jewels and Sweet Fragrance",
+    "bg/11/12":"Brighter Than a Thousand Suns"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
