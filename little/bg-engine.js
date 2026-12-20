@@ -264,7 +264,8 @@ window.PIE_GITA=(()=>{
     "bg/6/40":"Nothing Good Is Ever Lost",
     "bg/6/41":"Krishna Gives a Fresh Start",
     "bg/6/42":"A Krishna-Loving Home from the Start",
-    "bg/6/43":"Krishna Keeps My Bookmark"
+    "bg/6/43":"Krishna Keeps My Bookmark",
+    "bg/6/44":"Pulled to Krishna Like a Magnet"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
