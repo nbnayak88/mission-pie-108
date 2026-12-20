@@ -252,7 +252,8 @@ window.PIE_GITA=(()=>{
     "bg/6/28":"Staying in Touch with Krishna",
     "bg/6/29":"Krishna in Every Heart",
     "bg/6/30":"Krishna Is Never Lost",
-    "bg/6/31":"One Sun, Shining Everywhere"
+    "bg/6/31":"One Sun, Shining Everywhere",
+    "bg/6/32":"Feeling with Others, Sharing Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
