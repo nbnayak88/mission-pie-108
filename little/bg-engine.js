@@ -277,7 +277,8 @@ window.PIE_GITA=(()=>{
     "bg/7/6":"Why Do I Grow? The Soul Inside!",
     "bg/7/7":"Pearls on Krishna’s Thread",
     "bg/7/8":"Krishna Is the Taste of Water",
-    "bg/7/9":"The Lovely Smell of the Earth"
+    "bg/7/9":"The Lovely Smell of the Earth",
+    "bg/7/10":"Krishna, the Seed of Everything"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
