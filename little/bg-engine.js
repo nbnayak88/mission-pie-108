@@ -319,7 +319,8 @@ window.PIE_GITA=(()=>{
     "bg/8/18":"The Universe Wakes Up and Goes to Sleep",
     "bg/8/19":"Off the Merry-Go-Round",
     "bg/8/20":"The World That Never Breaks",
-    "bg/8/21":"A Visit to Goloka Vṛndāvana"
+    "bg/8/21":"A Visit to Goloka Vṛndāvana",
+    "bg/8/22":"The Only Key Is Love"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
