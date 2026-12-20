@@ -266,7 +266,8 @@ window.PIE_GITA=(()=>{
     "bg/6/42":"A Krishna-Loving Home from the Start",
     "bg/6/43":"Krishna Keeps My Bookmark",
     "bg/6/44":"Pulled to Krishna Like a Magnet",
-    "bg/6/45":"The Long Trip Home Reaches Krishna"
+    "bg/6/45":"The Long Trip Home Reaches Krishna",
+    "bg/6/46":"“Be a Yogī, Arjuna!”"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
