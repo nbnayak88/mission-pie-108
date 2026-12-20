@@ -225,7 +225,8 @@ window.PIE_GITA=(()=>{
     "bg/5/24":"A Lamp That Shines Inside",
     "bg/5/25":"The Best Gift to Share",
     "bg/5/26":"The Tortoise Who Thinks of Her Eggs",
-    "bg/5/27-28":"Free From Fear, Anger and Grabbing"
+    "bg/5/27-28":"Free From Fear, Anger and Grabbing",
+    "bg/5/29":"Krishna, My Best Friend: Chapter 5 Recap"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
