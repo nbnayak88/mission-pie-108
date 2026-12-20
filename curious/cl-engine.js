@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="51",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="52",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -424,7 +424,20 @@ window.PIE_CURIOUS=(function(){
     "bg/11/19":"The Sun and Moon Are His Eyes",
     "bg/11/20":"Filling Every Direction",
     "bg/11/21":"“Svasti! May All Be Well!”",
-    "bg/11/22":"Everyone Is Watching in Wonder"
+    "bg/11/22":"Everyone Is Watching in Wonder",
+    "bg/11/23":"Honest About Feelings",
+    "bg/11/24":"Getting Steady Again",
+    "bg/11/25":"“Please Be Kind to Me”",
+    "bg/11/26-27":"Kṛṣṇa Knows How the Story Ends",
+    "bg/11/28":"Every River Reaches the Ocean",
+    "bg/11/29":"Stop and Think, Little Moth!",
+    "bg/11/30":"Light That Reaches Everywhere",
+    "bg/11/31":"“Please Tell Me Who You Are”",
+    "bg/11/32":"“I Am Time”",
+    "bg/11/33":"Kṛṣṇa’s Helper",
+    "bg/11/34":"“Don’t Worry, Do Your Part”",
+    "bg/11/35":"Bowing Again and Again",
+    "bg/11/36":"The Whole World Rejoices"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

@@ -218,7 +218,7 @@ PIE_CURIOUS.define("bg/11/20",{
  "anchors": {
   "c": "dyāv ā-pṛthivyor idam antaraṁ hi vyāptaṁ tvayaikena diśaś ca sarvāḥ, “You alone fill the space between sky and earth and all directions”.",
   "a": "The purport on others seeing the form: the detective cases.",
-  "r": "dṛṣṭvādbhutaṁ rūpam idaṁ tavograṁ loka-trayaṁ pravyathitaṁ mahātman, “seeing this wondrous form, the three worlds are moved, great one”: the blueprint."
+  "r": "dṛṣṭvādbhutaṁ rūpam idaṁ, “seeing this wonderful form”: the blueprint."
  },
  "note": {
   "paras": [
