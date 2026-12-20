@@ -470,7 +470,8 @@ window.PIE_GITA=(()=>{
     "bg/12/18-19":"Hot or Cold, Praise or Blame",
     "bg/12/20":"Very, Very Dear to Krishna: Chapter 12 Recap",
     "bg/13/1-2":"My Body Is My Garden, I Am the Gardener",
-    "bg/13/3":"Krishna Knows Every Garden"
+    "bg/13/3":"Krishna Knows Every Garden",
+    "bg/13/4":"“Now Listen Carefully”"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
