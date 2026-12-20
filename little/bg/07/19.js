@@ -22,8 +22,8 @@ PIE_GITA.define("bg/7/19",{
     title:"🫁 “What makes me able to talk and see?”",
     talk:[
       ["Child","How come I can talk, and see, and hear, and think?"],
-      ["Grown-up","Try holding your breath for just a second. Can you talk?"],
-      ["Child","Mm-mm! … Phew! No, I need my breath to talk!"],
+      ["Grown-up","Put your hand in front of your mouth and say “Hare Krishna.” What do you feel?"],
+      ["Child","Warm air! My breath comes out when I talk!"],
       ["Grown-up","Śrīla Prabhupāda says breath is the power behind talking, seeing and hearing. And Krishna, Vāsudeva, is the power behind everything."],
       ["Child","So Krishna is like the breath of the whole world?"],
       ["Grown-up","That’s a lovely way to say it!"],
@@ -80,7 +80,7 @@ PIE_GITA.define("bg/7/19",{
     paras:[
       "In Bhagavad-gītā 7.19, Kṛṣṇa says: After many births and deaths, he who is actually in knowledge surrenders unto Me, knowing Me to be the cause of all causes and all that is. Such a great soul is very rare.",
       "In the purport, Śrīla Prabhupāda explains how, after many births, one moves past impersonal ideas to see Kṛṣṇa’s mercy as everything and the material world as a perverted reflection of the spiritual. This universal vision of Vāsudeva leads to full surrender. He cites the Śvetāśvatara and Chāndogya Upaniṣads: as life air is central to speaking, seeing and hearing, Vāsudeva is central to everything.",
-      "For children, breath is used only in ordinary ways: there is no breath-holding beyond a moment of play, and children breathe normally.",
+      "For children, breath is only noticed, never held: children breathe normally throughout.",
       "Every movement is optional, and a seated version is fine."
     ],
     anchors:[
