@@ -306,7 +306,8 @@ window.PIE_GITA=(()=>{
     "bg/8/5":"Practise Remembering Krishna Every Day",
     "bg/8/6":"What I Think About Most",
     "bg/8/7":"Remember Krishna and Do My Job",
-    "bg/8/8":"The Caterpillar Who Thought of Butterflies"
+    "bg/8/8":"The Caterpillar Who Thought of Butterflies",
+    "bg/8/9":"Krishna Holds Up the Planets"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
