@@ -4,9 +4,9 @@ PIE_GITA.define("bg/10/31",{
   title:"The Fresh Wind and Mother Gaṅgā",
   source:"https://vedabase.io/en/library/bg/10/31/",
   who:"Krishna says to Arjuna: “Of things that make clean I am the wind, of protectors I am Lord Rāma, of fishes I am the makara, and of flowing rivers I am the Ganges.”",
-  teaches:"Krishna names the wind, which freshens and cleans everything, Lord Rāma, the greatest protector, the makara, one of the biggest creatures in the sea, and the holy Ganges, the greatest of rivers. Śrīla Prabhupāda explains that the makara is one of the largest and most powerful sea creatures, so it represents Krishna.",
+  teaches:"Krishna names the wind, which freshens and cleans everything, Lord Rāma, the greatest protector, the makara, one of the biggest creatures in the sea, and the holy Ganges, the greatest of rivers. Śrīla Prabhupāda explains that the makara is one of the largest, mightiest sea creatures, so it represents Krishna.",
   eee:["😌 Emotion · Fresh and clean, like a cool breeze after a hot day","🌬️ Exaggeration · A wind so fresh it blows every bit of dust off every leaf in the whole world, whoosh! And Mother Gaṅgā flows so long and so pure that she washes the hearts of everyone who touches her","🌬️ Embodiment · Blow a gentle breeze with your breath, then make a long wavy river with your arm: “Wind and Gaṅgā, from Krishna!”"],
-  prabhupada:"Śrīla Prabhupāda explains that of all the aquatics, the makara is one of the biggest and is certainly the most dangerous to man. Thus the makara represents Kṛṣṇa.",
+  prabhupada:"Śrīla Prabhupāda explains that of all the aquatics, the makara is one of the biggest and mightiest. Thus the makara represents Kṛṣṇa.",
   core:{
     title:"🌬️ A Breeze That Cleans the World",
     line:"The fresh wind, Lord Rāma, the great makara and the holy Ganges all show Krishna’s greatness!",
