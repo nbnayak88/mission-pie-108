@@ -491,7 +491,8 @@ window.PIE_GITA=(()=>{
     "bg/13/26":"Just Listen and You’ll Get There",
     "bg/13/27":"Garden Plus Gardener",
     "bg/13/28":"Seeing Three Things at Once",
-    "bg/13/29":"Krishna in Everyone Keeps My Mind Kind"
+    "bg/13/29":"Krishna in Everyone Keeps My Mind Kind",
+    "bg/13/30":"The Body Machine and Me"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
