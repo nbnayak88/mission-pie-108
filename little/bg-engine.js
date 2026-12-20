@@ -635,7 +635,8 @@ window.PIE_GITA=(()=>{
     "bg/18/47":"My Own Wobbly Best",
     "bg/18/48":"A Little Smoke, Still Warm",
     "bg/18/49":"It All Belongs to Krishna",
-    "bg/18/50":"The Highest Step"
+    "bg/18/50":"The Highest Step",
+    "bg/18/51-53":"Calm as the Ocean"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
