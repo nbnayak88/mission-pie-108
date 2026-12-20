@@ -52,7 +52,7 @@ PIE_GITA.define("bg/9/30",{
       {t:"🧸 Fix it, like giving the toy back",to:"up",msg:"Back up and shining!"},
       {t:"😆 Laugh at a friend who slipped",to:"stuck",msg:"Krishna says never make fun of someone who slipped."},
       {t:"🤝 Help a friend get back up",to:"up",msg:"So kind!"},
-      {t:"😈 Do the same oops again on purpose",to:"stuck",msg:"We never slip on purpose. Try again."}
+      {t:"😈 Do the same oops again on purpose",to:"stuck",msg:"Right. We never do wrong on purpose."}
     ],
     badge:"🏅 Shining Moon Badge! You learned that when we slip, Krishna helps us up, and we never make fun of someone who slipped.",
     ages35:"Play the first four cards in Easy mode. A grown-up reads each one and does the moon stretch with the child.",
