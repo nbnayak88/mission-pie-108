@@ -287,7 +287,8 @@ window.PIE_GITA=(()=>{
     "bg/7/16":"Four Knocks on Krishna’s Door",
     "bg/7/17":"Dear to Krishna, and Krishna Dear to Me",
     "bg/7/18":"Every Visitor Is a Great Soul",
-    "bg/7/19":"Vāsudeva Is Everything!"
+    "bg/7/19":"Vāsudeva Is Everything!",
+    "bg/7/20":"Go Straight to the King"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
