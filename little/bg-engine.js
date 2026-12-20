@@ -515,7 +515,8 @@ window.PIE_GITA=(()=>{
     "bg/14/15":"Choose Good Company",
     "bg/14/16":"Seeds and Fruits",
     "bg/14/17":"Three Roads, Three Results",
-    "bg/14/18":"The Goodness Lift"
+    "bg/14/18":"The Goodness Lift",
+    "bg/14/19":"Seeing Beyond the Modes"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
