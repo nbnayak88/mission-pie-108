@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="34",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="35",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -247,7 +247,19 @@ window.PIE_CURIOUS=(function(){
     "bg/6/17":"My Balanced Day Pie Chart",
     "bg/6/18":"King Ambarīṣa’s Job Board",
     "bg/6/19":"The Lamp Where No Wind Blows",
-    "bg/6/20-23":"The Treasure No One Can Steal"
+    "bg/6/20-23":"The Treasure No One Can Steal",
+    "bg/6/24":"The Sparrow and the Ocean",
+    "bg/6/25":"One Stair at a Time",
+    "bg/6/26":"Reel In the Kite",
+    "bg/6/27":"The Calm Lake",
+    "bg/6/28":"The Phone Line to Kṛṣṇa",
+    "bg/6/29":"Kṛṣṇa’s Address: Every Heart",
+    "bg/6/30":"Never Lost: Kṛṣṇa’s GPS",
+    "bg/6/31":"One Sun, Many Reflections",
+    "bg/6/32":"In Their Shoes",
+    "bg/6/33":"Arjuna’s Honest Question",
+    "bg/6/34":"The Chariot of the Body",
+    "bg/6/35":"Practice and Letting Go"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
