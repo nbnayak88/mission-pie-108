@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="56",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="59",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -483,7 +483,24 @@ window.PIE_CURIOUS=(function(){
     "bg/13/15":"The Caretaker of Everyone",
     "bg/13/16":"Far as the Stars, Near as a Heartbeat",
     "bg/13/17":"One Sun Above Every Town",
-    "bg/13/18":"The Light Behind All Lights"
+    "bg/13/18":"The Light Behind All Lights",
+    "bg/13/19":"Halfway Checkpoint",
+    "bg/13/20":"Two Energies, No Beginning",
+    "bg/13/21":"Two Friendly Birds",
+    "bg/13/22":"Swapping Spacesuits",
+    "bg/13/23":"The Friend Who Watches Over You",
+    "bg/13/24":"The Map Home",
+    "bg/13/25":"Different Doors, Same Home",
+    "bg/13/26":"Just Listen!",
+    "bg/13/27":"Suit Plus Astronaut",
+    "bg/13/28":"Seeing Three at Once",
+    "bg/13/29":"Kṛṣṇa in Everyone Keeps My Mind Kind",
+    "bg/13/30":"The Body Machine",
+    "bg/13/31":"One Big Family of Souls",
+    "bg/13/32":"The Soul Never Gets Stuck",
+    "bg/13/33":"Like the Sky",
+    "bg/13/34":"A Little Sun Inside",
+    "bg/13/35":"Eyes of Knowledge"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
