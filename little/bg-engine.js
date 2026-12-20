@@ -465,7 +465,8 @@ window.PIE_GITA=(()=>{
     "bg/12/12":"Steps to Peace",
     "bg/12/13-14":"A Heart Dear to Krishna",
     "bg/12/15":"Calm Inside, Kind Outside",
-    "bg/12/16":"Clean, Clever and Carefree"
+    "bg/12/16":"Clean, Clever and Carefree",
+    "bg/12/17":"Steady When I Win or Lose"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
