@@ -322,7 +322,8 @@ window.PIE_GITA=(()=>{
     "bg/8/21":"A Visit to Goloka Vṛndāvana",
     "bg/8/22":"The Only Key Is Love",
     "bg/8/23":"Safe in Krishna’s Hands",
-    "bg/8/24":"The Bright Times of Light"
+    "bg/8/24":"The Bright Times of Light",
+    "bg/8/25":"A Trip to the Moon and Back"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
