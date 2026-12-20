@@ -455,7 +455,8 @@ window.PIE_GITA=(()=>{
     "bg/11/55":"Work for Krishna, Be Kind to All: Chapter 11 Recap",
     "bg/12/1":"Arjuna’s Big Question",
     "bg/12/2":"Everything I Do, I Do for Krishna",
-    "bg/12/3-4":"A Soul in Everyone"
+    "bg/12/3-4":"A Soul in Everyone",
+    "bg/12/5":"The Right Post Box"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
