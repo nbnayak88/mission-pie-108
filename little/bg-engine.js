@@ -399,7 +399,8 @@ window.PIE_GITA=(()=>{
     "bg/10/38":"Fair Play, Quiet Time and Wisdom",
     "bg/10/39":"Krishna Is the Seed of Everything",
     "bg/10/40":"Just a Few Examples, and No End",
-    "bg/10/41":"Every Wow Is a Spark of Krishna"
+    "bg/10/41":"Every Wow Is a Spark of Krishna",
+    "bg/10/42":"One Little Part Holds Everything: Chapter 10 Recap"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
