@@ -222,7 +222,8 @@ window.PIE_GITA=(()=>{
     "bg/5/21":"The Happiness Well Inside",
     "bg/5/22":"The Ice Cream That Melts",
     "bg/5/23":"Riding the Big Wave of Feelings",
-    "bg/5/24":"A Lamp That Shines Inside"
+    "bg/5/24":"A Lamp That Shines Inside",
+    "bg/5/25":"The Best Gift to Share"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
