@@ -546,7 +546,8 @@ window.PIE_GITA=(()=>{
     "bg/16/5":"Don’t Worry, Krishna Says",
     "bg/16/6":"Following Krishna’s Guidance",
     "bg/16/7":"Clean Outside, Clean Inside",
-    "bg/16/8":"Not by Accident!"
+    "bg/16/8":"Not by Accident!",
+    "bg/16/9":"Clever Hands That Help"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
