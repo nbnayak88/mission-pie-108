@@ -3,10 +3,10 @@
 PIE_GITA.define("bg/10/28",{
   title:"The Cow That Never Runs Out of Milk",
   source:"https://vedabase.io/en/library/bg/10/28/",
-  who:"Krishna says to Arjuna: “Of mighty powers I am the thunderbolt, among cows I am the surabhi cow, of the causes of having children I am Kandarpa, and of serpents I am Vāsuki.”",
+  who:"Krishna says to Arjuna: “Of mighty powers I am the thunderbolt, among cows I am the surabhi cow, and of serpents I am Vāsuki.”",
   teaches:"Śrīla Prabhupāda explains that the thunderbolt is a sign of Krishna’s great power. In Krishna’s spiritual home there are surabhi cows who give as much milk as anyone wants, any time, and Krishna Himself looks after them. Vāsuki is the greatest of serpents.",
   eee:["🥰 Emotion · Cosy and well-fed, like a warm cup of milk at bedtime","🥛 Exaggeration · A surabhi cow in Goloka gives so much milk that the buckets overflow, the pots overflow, and rivers of creamy milk flow past Krishna, who just smiles and pats her head!","🐄 Embodiment · Pretend to pat a gentle cow and say, “Moo! Krishna’s surabhi!”"],
-  prabhupada:"Śrīla Prabhupāda explains that the thunderbolt, indeed a mighty weapon, represents Kṛṣṇa’s power. In Kṛṣṇaloka in the spiritual sky there are cows which can be milked at any time, and they give as much milk as one likes. Of course such cows do not exist in this material world, but there is mention of them in Kṛṣṇaloka. The Lord keeps many such cows, which are called surabhi. It is stated that the Lord is engaged in herding the surabhi cows. Kandarpa is the desire to beget good sons; therefore Kandarpa is the representative of Kṛṣṇa. Among serpents, Vāsuki is the chief.",
+  prabhupada:"Śrīla Prabhupāda explains that the thunderbolt, indeed a mighty weapon, represents Kṛṣṇa’s power. In Kṛṣṇaloka in the spiritual sky there are cows which can be milked at any time, and they give as much milk as one likes. Of course such cows do not exist in this material world, but there is mention of them in Kṛṣṇaloka. The Lord keeps many such cows, which are called surabhi. It is stated that the Lord is engaged in herding the surabhi cows. Among serpents, Vāsuki is the chief.",
   core:{
     title:"🥛 Rivers of Milk in Goloka",
     line:"Krishna looks after the surabhi cows, who give endless milk!",
