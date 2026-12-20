@@ -536,7 +536,8 @@ window.PIE_GITA=(()=>{
     "bg/15/13":"Krishna Holds the Planets",
     "bg/15/14":"Krishna Helps My Tummy",
     "bg/15/15":"Krishna in My Heart Helps Me Remember",
-    "bg/15/16":"Changing Here, Never-Changing There"
+    "bg/15/16":"Changing Here, Never-Changing There",
+    "bg/15/17":"The Greatest Person of All"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
