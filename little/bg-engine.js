@@ -542,7 +542,8 @@ window.PIE_GITA=(()=>{
     "bg/15/19":"Knowing Krishna, Loving Krishna",
     "bg/15/20":"The Most Secret Treasure: Chapter 15 Recap",
     "bg/16/1-3":"A Garden of Krishna’s Qualities",
-    "bg/16/4":"Pulling Out the Weeds"
+    "bg/16/4":"Pulling Out the Weeds",
+    "bg/16/5":"Don’t Worry, Krishna Says"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
