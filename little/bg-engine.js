@@ -359,7 +359,8 @@ window.PIE_GITA=(()=>{
     "bg/9/30":"The Moon Still Shines",
     "bg/9/31":"Say It Loud: Krishna’s Friends Are Never Lost",
     "bg/9/32":"Everyone Is Welcome Home",
-    "bg/9/33":"A Visit Here, My Home With Krishna"
+    "bg/9/33":"A Visit Here, My Home With Krishna",
+    "bg/9/34":"Think, Love, Offer, Bow: Chapter 9 Recap"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
