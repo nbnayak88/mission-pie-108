@@ -498,7 +498,8 @@ window.PIE_GITA=(()=>{
     "bg/13/33":"Like the Sky, Never Muddy",
     "bg/13/34":"My Soul Lights Up My Body",
     "bg/13/35":"Eyes of Knowledge: Chapter 13 Recap",
-    "bg/14/1":"The Best Knowledge of All"
+    "bg/14/1":"The Best Knowledge of All",
+    "bg/14/2":"Steady Like Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
