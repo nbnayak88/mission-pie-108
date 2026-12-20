@@ -220,9 +220,9 @@ PIE_CURIOUS.define("bg/9/32",{
  },
  "badge": "Lesson explored! You collected the facts, built the words, solved the Logic Battle and mapped BG 9.32.",
  "anchors": {
-  "c": "māṁ hi pārtha vyapāśritya ye ’pi syuḥ pāpa-yonayaḥ, “anyone who takes shelter of Me”.",
+  "c": "māṁ hi pārtha vyapāśritya, “taking full shelter of Me, O Pārtha”.",
   "a": "The purport on no distinctions: the detective cases.",
-  "r": "striyo vaiśyās tathā śūdrās te ’pi yānti parāṁ gatim, “women, merchants and workers too reach the highest goal”: the blueprint."
+  "r": "te ’pi yānti parāṁ gatim, “they too reach the highest goal”: the blueprint."
  },
  "note": {
   "paras": [
