@@ -655,7 +655,8 @@ window.PIE_GITA=(()=>{
     "bg/18/69":"Krishna’s Dearest Helper",
     "bg/18/70":"Studying Is Worship Too",
     "bg/18/71":"Just Listening Helps!",
-    "bg/18/72":"Did You Understand?"
+    "bg/18/72":"Did You Understand?",
+    "bg/18/73":"Arjuna Says Yes to Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
