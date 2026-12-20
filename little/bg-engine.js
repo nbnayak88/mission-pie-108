@@ -659,7 +659,8 @@ window.PIE_GITA=(()=>{
     "bg/18/73":"Arjuna Says Yes to Krishna",
     "bg/18/74":"Goosebumps of Wonder",
     "bg/18/75":"Hearing Through My Teacher",
-    "bg/18/76":"Remembering Again and Again"
+    "bg/18/76":"Remembering Again and Again",
+    "bg/18/77":"Wonder Again and Again"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
