@@ -505,7 +505,8 @@ window.PIE_GITA=(()=>{
     "bg/14/5":"The Three Ropes of Nature",
     "bg/14/6":"Goodness Is Bright, but Krishna Is Brighter",
     "bg/14/7":"The Wanting-More Wind",
-    "bg/14/8":"Out of the Fog"
+    "bg/14/8":"Out of the Fog",
+    "bg/14/9":"What Each Rope Ties Us To"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
