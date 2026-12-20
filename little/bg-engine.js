@@ -568,7 +568,8 @@ window.PIE_GITA=(()=>{
     "bg/17/7":"Learning to Tell the Difference",
     "bg/17/8":"Strong, Healthy and Happy",
     "bg/17/9":"Calm and Thankful at Mealtime",
-    "bg/17/10":"Krishna’s Plate First"
+    "bg/17/10":"Krishna’s Plate First",
+    "bg/17/11":"Offering Without Wanting a Prize"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
