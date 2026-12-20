@@ -270,7 +270,8 @@ window.PIE_GITA=(()=>{
     "bg/6/46":"“Be a Yogī, Arjuna!”",
     "bg/6/47":"The Top of the Mountain: Chapter 6 Recap",
     "bg/7/1":"Listen, and Know Krishna Completely",
-    "bg/7/2":"The Master Key That Opens Everything"
+    "bg/7/2":"The Master Key That Opens Everything",
+    "bg/7/3":"The Rarest Treasure: Really Knowing Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
