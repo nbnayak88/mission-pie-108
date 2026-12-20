@@ -6,9 +6,16 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
-    "bg/1/1":"The Question That Opens the Gītā"
+    "bg/1/1":"The Question That Opens the Gītā",
+    "bg/1/2":"The Fear Behind the Words",
+    "bg/1/3":"The Generous Teacher",
+    "bg/1/4":"Measuring Strength with Fear",
+    "bg/1/5":"The Hero Catalogue",
+    "bg/1/6":"Young and Brave",
+    "bg/1/7":"Take Note!",
+    "bg/1/8":"The Family Map"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -64,15 +71,12 @@ window.PIE_CURIOUS=(function(){
     h+='<aside class="cl-decoder" aria-label="What Śrīla Prabhupāda explains"><h4>📜 Purport Decoder · what Śrīla Prabhupāda explains</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
     h+=anc(s.anchors.c)+'</section>';
     /* A — Application */
-    const D=s.duel;
-    h+='<section class="cl-part" aria-labelledby="cl-a-h">'+sec("a","A","Application",'<span id="cl-a-h">'+D.title+'</span>',D.intro)+
-      '<div class="cl-duel" data-cl-duel><div class="cl-level" role="group" aria-label="Choose your level"><button type="button" data-cl-lvl="1">Level 1 · ages 8–9</button><button type="button" data-cl-lvl="2">Level 2 · ages 10–11</button></div>'+
-      '<div class="cl-meter"><span>Reasons found</span><b data-cl-dcount></b><progress data-cl-dprog max="1" value="0" aria-label="Reasons found"></progress></div>'+
-      '<div class="cl-claim" data-cl-claimbox><p class="cl-round" data-cl-round></p><p class="cl-claimtext" data-cl-claim></p>'+
-      '<div class="cl-vbtns" data-cl-vbtns><button type="button" class="cl-btn" data-cl-v="1">✅ True</button><button type="button" class="cl-btn" data-cl-v="0">❌ False</button></div>'+
-      '<div class="cl-why" data-cl-why hidden><p><b>Now pick the best reason:</b></p><div data-cl-whyopts></div></div>'+
-      '<div class="cl-explain" data-cl-explain hidden><p data-cl-exptext></p><span class="cl-src" data-cl-expsrc></span><button type="button" class="cl-btn" data-cl-next>Next claim ▶</button></div></div>'+
-      '<p class="cl-fb" data-cl-dfb role="status"></p><p class="cl-done" data-cl-ddone role="status" hidden>'+D.done+'</p><button type="button" class="cl-btn cl-ghost cl-small" data-cl-dreset>Play the duel again</button></div>'+anc(s.anchors.a);
+    const D=s.battle||Object.assign({type:"duel"},s.duel),BT={duel:["Logic Duel","Reasons found"],detective:["Detective Case","Cases solved"],chain:["Cause and Effect Chain","Chains built"]}[D.type]||["Logic Battle","Steps done"];
+    h+='<section class="cl-part" aria-labelledby="cl-a-h">'+sec("a","A","Application · Logic Battle",'<span id="cl-a-h">'+D.title+'</span>',D.intro)+
+      '<div class="cl-duel cl-bt-'+esc(D.type)+'" data-cl-duel><div class="cl-level" role="group" aria-label="Choose your level"><button type="button" data-cl-lvl="1">Level 1 · ages 8–9</button><button type="button" data-cl-lvl="2">Level 2 · ages 10–11</button></div>'+
+      '<div class="cl-meter"><span>'+BT[1]+'</span><b data-cl-dcount></b><progress data-cl-dprog max="1" value="0" aria-label="'+BT[1]+'"></progress></div>'+
+      '<div class="cl-claim" data-cl-claimbox><p class="cl-round" data-cl-round></p><div data-cl-stage></div></div>'+
+      '<p class="cl-fb" data-cl-dfb role="status"></p><p class="cl-done" data-cl-ddone role="status" hidden>'+D.done+'</p><button type="button" class="cl-btn cl-ghost cl-small" data-cl-dreset>Play again</button></div>'+anc(s.anchors.a);
     const M=s.mission;
     h+='<div class="cl-sub2 cl-mission"><h4>🗺️ '+M.title+'</h4><p>'+M.intro+'</p><fieldset><legend>Choose one mission for this week</legend>'+
       M.options.map((o,i)=>'<label><input type="radio" name="cl-mis-'+esc(key)+'" value="'+i+'" data-cl-mis> '+o+'</label>').join("")+'</fieldset>'+
@@ -83,7 +87,7 @@ window.PIE_CURIOUS=(function(){
     h+='<section class="cl-part" aria-labelledby="cl-r-h">'+sec("r","R","Record",'<span id="cl-r-h">Track your progress</span>',"Train your mind, map the verse and see how far you have come.");
     h+='<div class="cl-puppy" data-cl-puppy><h4>🐶 Mind-Puppy Challenge · 3 minutes</h4><p>Your mind is like a puppy: it runs off, and you gently bring it back. Each time you bring it back, your focus gets stronger. '+P.link+'</p>'+
       '<p class="cl-focus"><b>Today’s focus word:</b> <span lang="sa">'+P.focus+'</span>, '+P.focusMeans+'</p>'+
-      '<ol class="cl-stages">'+[["0:00","Settle","Sit tall and still. Notice three sounds around you."],["0:30","Breathe","Take slow, comfortable breaths and count five of them. Never hold your breath."],["1:15","Sound","Softly chant: Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare. Listen to each word."],["2:30","Check in","Think of the focus word for a moment. How does your mind feel now?"]].map((x,i)=>'<li data-cl-stage="'+i+'"><b>'+x[0]+' · '+x[1]+'</b> '+x[2]+'</li>').join("")+'</ol>'+
+      '<ol class="cl-stages">'+[["0:00","Settle","Sit tall and still. Notice three sounds around you."],["0:30","Breathe","Take slow, comfortable breaths and count five of them. Never hold your breath."],["1:15","Sound","Softly chant: Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare. Listen to each word."],["2:30","Check in","Think of the focus word for a moment. How does your mind feel now?"]].map((x,i)=>'<li data-cl-step="'+i+'"><b>'+x[0]+' · '+x[1]+'</b> '+x[2]+'</li>').join("")+'</ol>'+
       '<div class="cl-timer"><span class="cl-clock" data-cl-clock aria-live="off">3:00</span><button type="button" class="cl-btn" data-cl-start>▶ Start</button><button type="button" class="cl-btn cl-ghost" data-cl-stop disabled>■ Stop</button></div>'+
       '<button type="button" class="cl-btn cl-pup" data-cl-pup disabled>🐶 My puppy ran off, and I brought it back</button><p class="cl-fb" data-cl-pfb role="status"></p>'+
       '<div class="cl-week" role="group" aria-label="This week’s Mind-Puppy days"></div><button type="button" class="cl-btn cl-ghost cl-small" data-cl-today>✔ I did my 3 minutes today</button>'+
@@ -96,7 +100,7 @@ window.PIE_CURIOUS=(function(){
       '<div class="cl-row"><button type="button" class="cl-btn cl-ghost cl-small" data-cl-bprint>🖨️ Print the blueprint worksheet</button><button type="button" class="cl-btn cl-ghost cl-small" data-cl-breset>Clear the blueprint</button></div></div>';
     h+='<div class="cl-log"><h4>📈 My Progress Log</h4><div class="cl-stats">'+
       '<div><b data-cl-s1></b><span>facts collected in this lesson</span></div><div><b data-cl-s2></b><span>facts in your whole Fact Vault</span></div><div><b data-cl-s3></b><span>Mind-Puppy days this week</span></div><div><b data-cl-s4></b><span>lessons fully explored</span></div></div>'+
-      '<ul class="cl-checklist"><li data-cl-c1>Collect every fact</li><li data-cl-c2>Build every word</li><li data-cl-c3>Finish the Logic Duel</li><li data-cl-c4>Complete the blueprint</li><li data-cl-c5>Choose a Field Mission</li></ul>'+
+      '<ul class="cl-checklist"><li data-cl-c1>Collect every fact</li><li data-cl-c2>Build every word</li><li data-cl-c3>Finish the Logic Battle</li><li data-cl-c4>Complete the blueprint</li><li data-cl-c5>Choose a Field Mission</li></ul>'+
       '<p class="cl-done" data-cl-closed role="status" hidden>🏅 '+s.badge+'</p>'+
       '<div class="cl-nav">'+(prev?'<button type="button" class="cl-btn cl-ghost" data-cl-go="'+prev+'">◀ '+esc(label(prev))+'</button>':'')+(next?'<button type="button" class="cl-btn cl-ghost" data-cl-go="'+next+'">'+esc(label(next))+' ▶</button>':'<small>More Curious Learners lessons are on the way.</small>')+'</div></div>';
     h+=anc(s.anchors.r)+'</section>';
@@ -146,30 +150,47 @@ window.PIE_CURIOUS=(function(){
       if(st.words[i])n=w.tiles.length;paint();
     });
 
-    /* ---------- A1: logic duel ---------- */
+    /* ---------- A1: logic battle (duel · detective · chain) ---------- */
     (function(){
-      const box=q("[data-cl-duel]");let lvl=st.duel.lvl===2?2:1,r=0,found=0,phase="verdict";
-      const rounds=()=>D.rounds.filter(x=>lvl===2||x.lvl===1);
-      const fb=q("[data-cl-dfb]");
-      const meter=()=>{const n=rounds().length;q("[data-cl-dcount]").textContent=found+" of "+n;const pr=q("[data-cl-dprog]");pr.max=n;pr.value=found};
+      let lvl=st.duel.lvl===2?2:1,r=0,found=0,phase=0,link=0;
+      const items=()=>(D.rounds||D.cases||D.chains||[]).filter(x=>lvl===2||x.lvl===1);
+      const fb=q("[data-cl-dfb]"),stage=q("[data-cl-stage]");
+      const opts=(arr,seed,attr)=>perm(arr.length,seed).map(k=>'<button type="button" class="cl-btn cl-ghost cl-reason" '+attr+'="'+k+'">'+arr[k].t+'</button>').join("");
+      const explainBox=(txt,src)=>'<div class="cl-explain"><p>'+txt+'</p>'+(src?'<span class="cl-src">Evidence: '+src+'</span>':'')+'<button type="button" class="cl-btn" data-cl-next>Next ▶</button></div>';
       function paint(){
-        const R=rounds();qa("[data-cl-lvl]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.clLvl===lvl?"true":"false"));
-        meter();const over=r>=R.length;q("[data-cl-claimbox]").hidden=over;q("[data-cl-ddone]").hidden=!over;
-        if(over)return;const x=R[r];
-        q("[data-cl-round]").textContent="Claim "+(r+1)+" of "+R.length;q("[data-cl-claim]").textContent="“"+x.claim+"”";
-        q("[data-cl-vbtns]").hidden=phase!=="verdict";q("[data-cl-why]").hidden=phase!=="why";q("[data-cl-explain]").hidden=phase!=="explain";
-        if(phase==="why"){const o=q("[data-cl-whyopts]");o.innerHTML=perm(x.why.length,r+1).map(k=>'<button type="button" class="cl-btn cl-ghost cl-reason" data-cl-reason="'+k+'">'+x.why[k].t+'</button>').join("");
-          o.querySelectorAll("[data-cl-reason]").forEach(bt=>bt.onclick=()=>{const w=x.why[+bt.dataset.clReason];if(w.ok){found++;phase="explain";fb.textContent="🧠 Strong reasoning!";paint()}else{fb.textContent=w.msg||"That reason doesn’t hold up. Check the evidence and try another.";bt.disabled=true}})}
-        if(phase==="explain"){q("[data-cl-exptext]").textContent=x.explain;q("[data-cl-expsrc]").textContent="Evidence: "+x.src;}
+        const R=items(),n=R.length;qa("[data-cl-lvl]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.clLvl===lvl?"true":"false"));
+        q("[data-cl-dcount]").textContent=found+" of "+n;const pr=q("[data-cl-dprog]");pr.max=n;pr.value=found;
+        const over=r>=n;q("[data-cl-claimbox]").hidden=over;q("[data-cl-ddone]").hidden=!over;if(over){stage.innerHTML="";return}
+        const x=R[r];q("[data-cl-round]").textContent={duel:"Claim",detective:"Case",chain:"Chain"}[D.type]+" "+(r+1)+" of "+n;
+        let h="";
+        if(D.type==="duel"){
+          h='<p class="cl-claimtext" tabindex="-1">“'+x.claim+'”</p>';
+          if(phase===0)h+='<div class="cl-vbtns"><button type="button" class="cl-btn" data-cl-v="1">✅ True</button><button type="button" class="cl-btn" data-cl-v="0">❌ False</button></div>';
+          if(phase===1)h+='<div class="cl-why"><p><b>Now pick the best reason:</b></p>'+opts(x.why,r+1,"data-cl-reason")+'</div>';
+          if(phase===2)h+=explainBox(x.explain,x.src);
+        }else if(D.type==="detective"){
+          h='<p class="cl-case"><span aria-hidden="true">🔎</span> '+x.case+'</p><p class="cl-claimtext" tabindex="-1">'+x.ask+'</p>';
+          h+=phase<2?'<div class="cl-why">'+opts(x.opts,r+2,"data-cl-reason")+'</div>':explainBox("🧩 Clue: "+x.clue,x.src);
+        }else{
+          const done=x.links.slice(0,link).map(l=>l.opts.find(o=>o.ok).t);
+          h='<ol class="cl-chain"><li class="cl-start">'+x.start+'</li>'+done.map(t=>'<li>'+t+'</li>').join("")+(phase<2?'<li class="cl-next" aria-label="Next link">?</li>':'')+'</ol>';
+          h+=phase<2?'<p class="cl-claimtext" tabindex="-1">What happens next?</p><div class="cl-why">'+opts(x.links[link].opts,r+link+1,"data-cl-reason")+'</div>':explainBox(x.end,x.src);
+        }
+        stage.innerHTML=h;
+        stage.querySelectorAll("[data-cl-v]").forEach(bt=>bt.onclick=()=>{const v=bt.dataset.clV==="1";
+          if(v!==x.verdict){fb.textContent="Not quite. Read the claim again: is it really "+(v?"true":"false")+"? Try the other answer.";return}
+          if(lvl===2){phase=1;fb.textContent="Correct! Now prove it with a reason."}else{found++;phase=2;fb.textContent="Correct!"}paint()});
+        stage.querySelectorAll("[data-cl-reason]").forEach(bt=>bt.onclick=()=>{
+          const pool=D.type==="duel"?x.why:D.type==="detective"?x.opts:x.links[link].opts,o=pool[+bt.dataset.clReason];
+          if(!o.ok){fb.textContent=o.msg||"That doesn’t hold up. Check the evidence and try another.";bt.disabled=true;return}
+          if(D.type==="chain"){link++;if(link<x.links.length){fb.textContent="🔗 Linked! What comes after that?";paint();return}}
+          found++;phase=2;fb.textContent={duel:"🧠 Strong reasoning!",detective:"🕵️ Case solved!",chain:"🔗 Chain complete!"}[D.type];paint()});
+        const nx=stage.querySelector("[data-cl-next]");if(nx)nx.onclick=()=>{r++;phase=0;link=0;fb.textContent="";if(r>=items().length){st.duel.done=1;st.duel.lvl=lvl;save();progress()}paint();const c=stage.querySelector(".cl-claimtext");if(c&&c.focus)c.focus()};
       }
-      qa("[data-cl-v]").forEach(bt=>bt.onclick=()=>{const x=rounds()[r],v=bt.dataset.clV==="1";
-        if(v!==x.verdict){fb.textContent="Not quite. Read the claim again: is it really "+(v?"true":"false")+"? Try the other answer.";return}
-        if(lvl===2){phase="why";fb.textContent="Correct! Now prove it with a reason."}else{found++;phase="explain";fb.textContent="Correct!"}paint()});
-      q("[data-cl-next]").onclick=()=>{r++;phase="verdict";fb.textContent="";if(r>=rounds().length){st.duel.done=1;st.duel.lvl=lvl;save();progress()}paint();const c=q("[data-cl-claim]");if(c&&r<rounds().length)c.focus&&c.focus()};
-      qa("[data-cl-lvl]").forEach(bt=>bt.onclick=()=>{lvl=+bt.dataset.clLvl;r=0;found=0;phase="verdict";fb.textContent="Level "+lvl+" chosen. Here is the first claim.";paint()});
-      q("[data-cl-dreset]").onclick=()=>{r=0;found=0;phase="verdict";fb.textContent="";paint()};
-      if(st.duel.done){r=rounds().length;found=r}
-      q("[data-cl-claim]").setAttribute("tabindex","-1");paint();
+      qa("[data-cl-lvl]").forEach(bt=>bt.onclick=()=>{lvl=+bt.dataset.clLvl;r=0;found=0;phase=0;link=0;fb.textContent="Level "+lvl+" chosen. Here is the first one.";paint()});
+      q("[data-cl-dreset]").onclick=()=>{r=0;found=0;phase=0;link=0;fb.textContent="";paint()};
+      if(st.duel.done){r=items().length;found=r}
+      paint();
     })();
 
     /* ---------- A2: field mission ---------- */
@@ -185,7 +206,7 @@ window.PIE_CURIOUS=(function(){
     /* ---------- R1: mind-puppy ---------- */
     (function(){
       const wk=weekDays();q(".cl-week").innerHTML=wk.map((d,i)=>'<span role="img">'+DAYN[i]+'</span>').join("");
-      const clock=q("[data-cl-clock]"),start=q("[data-cl-start]"),stop=q("[data-cl-stop]"),pup=q("[data-cl-pup]"),fb=q("[data-cl-pfb]"),stages=qa("[data-cl-stage]");
+      const clock=q("[data-cl-clock]"),start=q("[data-cl-start]"),stop=q("[data-cl-stop]"),pup=q("[data-cl-pup]"),fb=q("[data-cl-pfb]"),stages=qa("[data-cl-step]");
       let t=180,timer=null,returns=0;const marks=[180,150,105,30];
       const fmt=x=>Math.floor(x/60)+":"+pad(x%60);
       const mark=()=>{const pd=store.get(G.puppy,{days:[]});const days=Array.isArray(pd.days)?pd.days:[];const d=dstr(new Date());if(!days.includes(d))days.push(d);pd.days=days.slice(-60);store.set(G.puppy,pd);progress()};

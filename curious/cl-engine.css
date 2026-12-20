@@ -120,3 +120,9 @@ body.dark .pie-cl .cl-pup{background:#0e7c7e;border-color:#0e7c7e}
 body.dark .pie-cl .cl-level button[aria-pressed="true"],body.dark .pie-cl .cl-week span.on{background:#0e7c7e;border-color:#0e7c7e;color:#fff}
 body.dark .pie-cl .cl-opt.right{background:#0f3d36;color:#bff3e6}
 body.dark .pie-cl .cl-checklist li.ok,body.dark .pie-cl .cl-checklist li.ok::before{color:#5eead4}
+.pie-cl .cl-case{background:var(--panel);border:1px dashed var(--cl-ind2);border-radius:3px;padding:10px 12px;line-height:1.55}
+.pie-cl .cl-chain{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:0}
+.pie-cl .cl-chain li{position:relative;background:var(--panel);border:2px solid var(--cl-teal);border-radius:4px;padding:9px 12px;font-weight:650;margin-bottom:22px}
+.pie-cl .cl-chain li:not(:last-child)::after{content:"⬇";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);color:var(--cl-teal);font-size:16px}
+.pie-cl .cl-chain li.cl-start{border-color:var(--cl-ind2);background:var(--panel2)}
+.pie-cl .cl-chain li.cl-next{border-style:dashed;text-align:center;color:var(--mut)}
