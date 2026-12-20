@@ -367,7 +367,8 @@ window.PIE_GITA=(()=>{
     "bg/10/4-5":"Every Good Quality Comes From Krishna",
     "bg/10/6":"The Universe’s Family Tree",
     "bg/10/7":"The More I Know, the More I Love",
-    "bg/10/8":"Everything Comes From Krishna"
+    "bg/10/8":"Everything Comes From Krishna",
+    "bg/10/9":"Krishna Chats Make Us Happy"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
