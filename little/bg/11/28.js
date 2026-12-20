@@ -6,7 +6,7 @@ PIE_GITA.define("bg/11/28",{
   who:"Arjuna uses a picture to describe what he sees in the universal form: just as the waves of many rivers flow into the ocean, so the great leaders of the world are moving into Krishna.",
   teaches:"This verse has no purport. In Śrīla Prabhupāda’s translation, Arjuna compares what he sees to many rivers rushing into the ocean. Every river, big or small, ends up in the great ocean, and everything in the world finally rests in Krishna.",
   eee:["🌊 Emotion · Peaceful and big, like standing at the seashore and hearing the waves","🏞️ Exaggeration · Every river on earth, the long ones, the wide ones and the tiny trickles, all flowing and flowing until they splash into one enormous ocean bigger than the whole sky!","🌊 Embodiment · Make wavy river arms, flowing forward, then spread your arms wide like the ocean and say, “Splash! Into the ocean!”"],
-  prabhupada:"This verse has no purport. In the translation Śrīla Prabhupāda writes that as the many waves of the rivers flow into the ocean, so all the great warriors were entering the Lord’s blazing mouths. The full translation is in the parent note.",
+  prabhupada:"This verse has no purport. In the translation Śrīla Prabhupāda uses Arjuna’s picture of the many waves of the rivers flowing into the ocean. The full translation is in the parent note.",
   core:{
     title:"🌊 Into the Great Ocean",
     line:"Every river flows to the ocean, and everything rests in Krishna!",
