@@ -442,7 +442,8 @@ window.PIE_GITA=(()=>{
     "bg/11/41-42":"“I’m Sorry, My Dear Friend”",
     "bg/11/43":"Father of All, Teacher of All",
     "bg/11/44":"Like a Patient Father, Like a Kind Friend",
-    "bg/11/45":"Glad and Wobbly at the Same Time"
+    "bg/11/45":"Glad and Wobbly at the Same Time",
+    "bg/11/46":"Please Show Me Your Four-Armed Form"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
