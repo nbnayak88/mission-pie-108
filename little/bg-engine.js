@@ -314,7 +314,8 @@ window.PIE_GITA=(()=>{
     "bg/8/13":"Oṁ and Hare Krishna, Krishna’s Own Sound",
     "bg/8/14":"Krishna Is Easy to Reach",
     "bg/8/15":"Home to Goloka, Never to Leave",
-    "bg/8/16":"The Up-and-Down Elevator"
+    "bg/8/16":"The Up-and-Down Elevator",
+    "bg/8/17":"Brahmā’s Super-Long Day"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
