@@ -204,7 +204,8 @@ window.PIE_GITA=(()=>{
     "bg/5/2":"Use It for Krishna",
     "bg/5/3":"A Drop of Krishna’s Ocean",
     "bg/5/4":"Find the Root, Water the Root",
-    "bg/5/5":"Two Doors, One Temple"
+    "bg/5/5":"Two Doors, One Temple",
+    "bg/5/6":"Busy Hands, Happy Heart"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
