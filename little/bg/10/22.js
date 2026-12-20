@@ -21,7 +21,7 @@ PIE_GITA.define("bg/10/22",{
   fix:{
     title:"🐜 “It’s just a little bug.”",
     talk:[
-      ["Child","There’s a little bug on the table. It’s just a bug, so I can squish it, right?"],
+      ["Child","There’s a little bug on the table. It’s just a bug, so it doesn’t matter, right?"],
       ["Grown-up","Let’s look closely. What is it doing?"],
       ["Child","It’s walking and waving its antennae."],
       ["Grown-up","It’s alive! Krishna says the living spark in every creature is His greatness. That bug has a soul too."],
