@@ -57,7 +57,7 @@ PIE_GITA.define("bg/13/21",{
       {t:"make a happy face, then a sad face, then a calm face.",says:true},
       {t:"Shout that you’re all alone!"},
       {t:"sing a soft tweet.",says:true},
-      {t:"Knock the nest out of the tree!"}
+      {t:"Wander off without your friend!"}
     ],
     badge:"🏅 Bird Friend Badge! You learned that Krishna stays beside you always, in happy times and sad times.",
     ages35:"Play Easy mode with five calls. A grown-up reads each call slowly and plays along.",
