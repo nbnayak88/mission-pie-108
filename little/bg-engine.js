@@ -508,7 +508,8 @@ window.PIE_GITA=(()=>{
     "bg/14/8":"Out of the Fog",
     "bg/14/9":"What Each Rope Ties Us To",
     "bg/14/10":"The Three-Way Tug-of-War",
-    "bg/14/11":"Light in All My Windows"
+    "bg/14/11":"Light in All My Windows",
+    "bg/14/12":"The Never-Enough Palace"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
