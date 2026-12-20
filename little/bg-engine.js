@@ -604,7 +604,8 @@ window.PIE_GITA=(()=>{
     "bg/18/16":"I Didn’t Do It All Alone",
     "bg/18/17":"Not the Boss of Everything",
     "bg/18/18":"Know, Think, Do",
-    "bg/18/19":"Sunshine, Whirlwind and Fog"
+    "bg/18/19":"Sunshine, Whirlwind and Fog",
+    "bg/18/20":"The Same Spark in Everyone"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
