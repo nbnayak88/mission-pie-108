@@ -6,7 +6,7 @@ PIE_GITA.define("bg/11/17",{
   who:"Arjuna says: “Your form is hard to look at because it shines so brightly, spreading everywhere like a blazing fire or the endless light of the sun. Still, I see this glowing form everywhere, decorated with shining crowns.”",
   teaches:"This verse has no purport. In his translation, Śrīla Prabhupāda describes Krishna’s form as glowing on all sides, so bright it is hard to look at, like blazing fire and the immeasurable light of the sun. Krishna’s splendour is beyond measure.",
   eee:["😲 Emotion · Dazzled, like walking out of a dark room into the brightest sunshine","👑 Exaggeration · Krishna’s crowns sparkled so brightly that if you put sunglasses on top of sunglasses on top of sunglasses, it would still be too bright to look at!","😎 Embodiment · Shade your eyes with your hand as if the light is too bright, then peek through your fingers and smile."],
-  prabhupada:"This verse has no purport. In the translation Śrīla Prabhupāda writes that Arjuna said Krishna’s form was difficult to see because of its glaring effulgence, spreading on all sides like blazing fire or the immeasurable radiance of the sun, and yet he saw this glowing form everywhere, adorned with various crowns, clubs and discs.",
+  prabhupada:"This verse has no purport. In the translation Śrīla Prabhupāda writes that Arjuna said Krishna’s form was difficult to see because of its glaring effulgence, spreading on all sides like blazing fire or the immeasurable radiance of the sun, and yet he saw this glowing form everywhere, adorned with shining crowns. The full translation is in the parent note.",
   core:{
     title:"😎 Shining Everywhere",
     line:"Krishna’s light is too bright to measure!",
