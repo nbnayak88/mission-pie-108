@@ -426,7 +426,8 @@ window.PIE_GITA=(()=>{
     "bg/11/24":"Finding My Steady Again",
     "bg/11/25":"“Please Be Kind to Me, Krishna”",
     "bg/11/26-27":"Krishna Knows How the Story Ends",
-    "bg/11/28":"Every River Flows to the Ocean"
+    "bg/11/28":"Every River Flows to the Ocean",
+    "bg/11/29":"Stop and Think, Little Moth!"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
