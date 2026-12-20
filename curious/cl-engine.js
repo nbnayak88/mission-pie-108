@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="48",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="49",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -385,7 +385,25 @@ window.PIE_CURIOUS=(function(){
     "bg/10/21":"Sky Treasures",
     "bg/10/22":"The Spark of Life",
     "bg/10/23":"Four More Wonders",
-    "bg/10/24":"Teacher, Leader, Ocean"
+    "bg/10/24":"Teacher, Leader, Ocean",
+    "bg/10/25":"The Sound Offering",
+    "bg/10/26":"Shade, Song and Wisdom",
+    "bg/10/27":"The Ocean’s Surprise Gifts",
+    "bg/10/28":"Thunder Power and the Endless-Milk Cows",
+    "bg/10/29":"The Endless Serpent and the Fair Rule-Keeper",
+    "bg/10/30":"Prahlāda, the Lion and Garuḍa",
+    "bg/10/31":"Wind, Rāma, Sea Giant and Gaṅgā",
+    "bg/10/32":"Looking for the Real Answer",
+    "bg/10/33":"Kṛṣṇa Is the Letter A",
+    "bg/10/34":"Seven Character Jewels",
+    "bg/10/35":"Kṛṣṇa’s Favourite Seasons",
+    "bg/10/36":"Strength, Splendour and Victory",
+    "bg/10/37":"Four Great Names",
+    "bg/10/38":"Doing Right, Quiet Time and Wisdom",
+    "bg/10/39":"The Seed of Everything",
+    "bg/10/40":"Just a Sample",
+    "bg/10/41":"The Wow Detector",
+    "bg/10/42":"One Little Part Holds Everything"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
