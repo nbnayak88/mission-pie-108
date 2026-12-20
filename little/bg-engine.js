@@ -433,7 +433,8 @@ window.PIE_GITA=(()=>{
     "bg/11/32":"“I Am Time”",
     "bg/11/33":"Krishna’s Little Helper",
     "bg/11/34":"“Don’t Worry, Do Your Part”",
-    "bg/11/35":"Bowing Again and Again"
+    "bg/11/35":"Bowing Again and Again",
+    "bg/11/36":"The Whole World Rejoices"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
