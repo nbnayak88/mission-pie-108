@@ -6,7 +6,7 @@ PIE_GITA.define("bg/11/32",{
   who:"Krishna answers Arjuna: “I am Time, mighty and great.” Krishna explains that what is about to happen in the battle is already part of His plan.",
   teaches:"Śrīla Prabhupāda explains that Arjuna was puzzled by the universal form and asked about its purpose. Krishna showed that He is Time, which moves everything in the world along according to His plan. Everything that comes, changes and goes does so by Krishna’s will.",
   eee:["⏰ Emotion · Calm and trusting, like knowing the sun will rise again tomorrow","🕰️ Exaggeration · Krishna as Time keeps the whole universe ticking, from the tiniest second to a billion years, making every sunrise, every season and every birthday come right on time!","🔄 Embodiment · Stand tall and slowly sweep one arm round like the hand of a big clock, and say, “Krishna is Time.”"],
-  prabhupada:"Śrīla Prabhupāda explains that although Arjuna knew Kṛṣṇa was his friend and the Supreme Lord, he was puzzled by the various forms Kṛṣṇa exhibited, and so he asked about the actual mission of this devastating force. Here the Lord reveals Himself as all-devouring time. Everything is happening according to His plan. The full purport is summarised in the parent note.",
+  prabhupada:"Śrīla Prabhupāda explains that although Arjuna knew Kṛṣṇa was his friend and the Supreme Lord, he was puzzled by the various forms Kṛṣṇa exhibited, and so he asked about the purpose of this mighty form. Here the Lord reveals Himself as time. Everything is happening according to His plan. The full purport is summarised in the parent note.",
   core:{
     title:"🕰️ The Great Clock of the Universe",
     line:"Krishna is Time, and everything moves along by His plan!",
