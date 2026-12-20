@@ -532,7 +532,8 @@ window.PIE_GITA=(()=>{
     "bg/15/9":"Keeping My Heart’s Water Clear",
     "bg/15/10":"Eyes That See the Driver",
     "bg/15/11":"More Than Stretching",
-    "bg/15/12":"Every Light Comes From Krishna"
+    "bg/15/12":"Every Light Comes From Krishna",
+    "bg/15/13":"Krishna Holds the Planets"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
