@@ -377,7 +377,8 @@ window.PIE_GITA=(()=>{
     "bg/10/16":"Arjuna Asks for Everyone",
     "bg/10/17":"How Can I Always Remember You?",
     "bg/10/18":"Krishna Stories Never Get Old",
-    "bg/10/19":"Greatness With No End"
+    "bg/10/19":"Greatness With No End",
+    "bg/10/20":"Krishna in Every Heart, Start to Finish"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
