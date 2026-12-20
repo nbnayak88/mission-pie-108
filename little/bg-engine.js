@@ -578,7 +578,8 @@ window.PIE_GITA=(()=>{
     "bg/17/17":"Body, Words and Mind for Krishna",
     "bg/17/18":"Praise Fades Like a Sparkler",
     "bg/17/19":"Practices Never Hurt",
-    "bg/17/20":"Giving the Best Way"
+    "bg/17/20":"Giving the Best Way",
+    "bg/17/21":"Giving With a Happy Heart"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
