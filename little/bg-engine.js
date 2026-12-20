@@ -522,7 +522,8 @@ window.PIE_GITA=(()=>{
     "bg/14/22-25":"Steady Through Everything",
     "bg/14/26":"Steady Devotion Is the Way",
     "bg/14/27":"Krishna, the Source of Happiness: Chapter 14 Recap",
-    "bg/15/1":"The Upside-Down Tree"
+    "bg/15/1":"The Upside-Down Tree",
+    "bg/15/2":"Branches, Twigs and Watering"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
