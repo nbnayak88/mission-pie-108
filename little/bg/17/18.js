@@ -47,7 +47,7 @@ PIE_GITA.define("bg/17/18",{
     winMsg:"Your lamp is glowing steadily! Praise fades like a sparkler, but doing good for Krishna glows forever.",
     stones:[
       {emoji:"✨",msg:"Hop! The path begins."},
-      {block:{text:"How long does a big ‘WOW’ last?",good:"A short time, like a sparkler.",bad:"Forever and ever.",goodMsg:"Calam, it flickers!",badMsg:"Praise fades quickly! Try again."}},
+      {block:{text:"How long does a big ‘WOW’ last?",good:"A short time, like a sparkler.",bad:"Forever and ever.",goodMsg:"Yes, it flickers out!",badMsg:"Praise fades quickly! Try again."}},
       {emoji:"✨",msg:"Hop! Walking on."},
       {block:{text:"Why do we help at home?",good:"For Krishna and our family.",bad:"Only so people praise me.",goodMsg:"A steady glow!",badMsg:"That’s the sparkler! Try again."}},
       {block:{text:"What glows like a lamp that stays?",good:"Doing good for Krishna.",bad:"Showing off.",goodMsg:"It stays!",badMsg:"Showing off fizzles out! Try again."}},
