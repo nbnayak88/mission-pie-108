@@ -259,7 +259,8 @@ window.PIE_GITA=(()=>{
     "bg/6/35":"Practice Makes My Mind Happy",
     "bg/6/36":"Don’t Pour Water on the Fire!",
     "bg/6/37":"What If I Wander Off the Path?",
-    "bg/6/38":"The Little Cloud’s Worry"
+    "bg/6/38":"The Little Cloud’s Worry",
+    "bg/6/39":"Only Krishna Can Snip This Doubt"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
