@@ -208,7 +208,8 @@ window.PIE_GITA=(()=>{
     "bg/5/6":"Busy Hands, Happy Heart",
     "bg/5/7":"Dear to Everyone",
     "bg/5/8-9":"My Senses Are Krishna’s Helpers",
-    "bg/5/10":"Like a Lotus Leaf in the Water"
+    "bg/5/10":"Like a Lotus Leaf in the Water",
+    "bg/5/11":"All of Me for Krishna"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
