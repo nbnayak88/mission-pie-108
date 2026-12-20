@@ -404,7 +404,8 @@ window.PIE_GITA=(()=>{
     "bg/11/1":"The Fog Is Gone!",
     "bg/11/2":"O Lotus-Eyed Krishna!",
     "bg/11/3":"“Please Show Me Your Universal Form!”",
-    "bg/11/4":"“Only If You Think I’m Ready”"
+    "bg/11/4":"“Only If You Think I’m Ready”",
+    "bg/11/5":"Thousands of Colourful Forms"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
