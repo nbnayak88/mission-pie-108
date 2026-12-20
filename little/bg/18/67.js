@@ -5,17 +5,17 @@ PIE_GITA.define("bg/18/67",{
   source:"https://vedabase.io/en/library/bg/18/67/",
   who:"Krishna says: “This secret teaching should not be explained to those who aren’t ready: who don’t practise self-control, who aren’t devoted, who don’t want to serve, or who are jealous of Me.”",
   teaches:"Śrīla Prabhupāda explains that the Gītā’s most secret teaching is best understood by people who are ready to hear it with devotion, through a pure devotee. Someone who doesn’t accept Krishna as the Supreme, or who is jealous of Him, can’t really understand it. Krishna’s words are a precious treasure, so we handle them with care and respect.",
-  eee:["💎 Emotion · Careful and respectful, like carrying a fragile treasure in both hands","🥚 Exaggeration · Imagine carrying a golden egg so precious that you tiptoe across a whole town holding it in both hands, and even the birds stop singing so you don’t drop it","💎 Embodiment · Hold a pretend treasure gently in both hands, tiptoe a few steps, then place it carefully on a pretend altar"],
+  eee:["💎 Emotion · Careful and respectful, like carrying a fragile treasure in both hands","🏺 Exaggeration · Imagine carrying a golden pot so precious that you tiptoe across a whole town holding it in both hands, and even the birds stop singing so you don’t drop it","💎 Embodiment · Hold a pretend treasure gently in both hands, tiptoe a few steps, then place it carefully on a pretend altar"],
   prabhupada:"Śrīla Prabhupāda explains that persons who have not undergone the austerities of religious process, who have never attempted devotional service, who have not served a pure devotee, and especially those who think of Kṛṣṇa only as a historical person or who are envious of His greatness should not be told this most confidential part of knowledge. Those who are faithless cannot understand Bhagavad-gītā or Kṛṣṇa; one should not comment upon it without understanding Kṛṣṇa from the authority of a pure devotee. The full purport is summarised in the parent note.",
   core:{
-    title:"🥚 The Golden Egg Tiptoe",
+    title:"🏺 The Golden Pot Tiptoe",
     line:"Krishna’s words are a precious treasure, and I handle them with care!",
     story:[
-      "Imagine carrying a golden egg so precious that you tiptoe across a whole town holding it in both hands, and even the birds stop singing so you don’t drop it",
+      "Imagine carrying a golden pot so precious that you tiptoe across a whole town holding it in both hands, and even the birds stop singing so you don’t drop it",
       "Krishna told Arjuna that His secret teaching is for those who are ready to hear it with devotion. Śrīla Prabhupāda says it is best understood through a pure devotee, with respect and faith."
     ],
     tryIt:"Hold a pretend treasure gently in both hands, tiptoe a few steps, then place it carefully on a pretend altar.",
-    eee:"Emotion: careful and respectful. Exaggeration: a golden egg carried across a town. Embodiment: holding, tiptoeing and placing the treasure.",
+    eee:"Emotion: careful and respectful. Exaggeration: a golden pot carried across a town. Embodiment: holding, tiptoeing and placing the treasure.",
     anchor:"Verse connection: idaṁ te nātapaskāya nābhaktāya kadācana — not to one without self-control, nor to one without devotion."
   },
   fix:{

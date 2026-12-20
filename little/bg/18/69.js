@@ -53,7 +53,7 @@ PIE_GITA.define("bg/18/69",{
       {emoji:"🥁",name:"Singing kīrtan for everyone",target:true,found:"Singing kīrtan for everyone! Does this make Krishna happy?",tell:{right:"Yes, the happiest!",silly:"No, not at all.",sillyMsg:"Sharing Krishna makes Him so happy! Try again."}},
       {emoji:"🪁",name:"A kite",msg:"Just a kite. Keep looking!"},
       {emoji:"🖼️",name:"Giving out Krishna pictures",target:true,found:"Giving out Krishna pictures! Does this make Krishna happy?",tell:{right:"Yes, the happiest!",silly:"No, not at all.",sillyMsg:"Sharing Krishna makes Him so happy! Try again."}},
-      {emoji:"🌭",name:"A food stall sign",msg:"Just a sign. Keep looking!"},
+      {emoji:"🏮",name:"A lantern",msg:"Just a lantern. Keep looking!"},
       {emoji:"💌",name:"Inviting a friend to the festival",target:true,found:"Inviting a friend! Does this make Krishna happy?",tell:{right:"Yes, the happiest!",silly:"No, not at all.",sillyMsg:"Sharing Krishna makes Him so happy! Try again."}},
       {emoji:"🎠",name:"A merry-go-round",msg:"Just a merry-go-round. Keep looking!"},
       {emoji:"🌳",name:"A tree",msg:"Just a tree. Keep looking!"}
