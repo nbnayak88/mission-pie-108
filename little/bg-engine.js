@@ -575,7 +575,8 @@ window.PIE_GITA=(()=>{
     "bg/17/14":"Good Habits for My Body",
     "bg/17/15":"Words That Are True, Kind and Helpful",
     "bg/17/16":"A Calm, Clear Pond",
-    "bg/17/17":"Body, Words and Mind for Krishna"
+    "bg/17/17":"Body, Words and Mind for Krishna",
+    "bg/17/18":"Praise Fades Like a Sparkler"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
