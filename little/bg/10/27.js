@@ -1,7 +1,7 @@
-/* Little Explorers · BG 10.27 · The Flying Horse, the White Elephant and the Good King
+/* Little Explorers · BG 10.27 · The White Horse, the White Elephant and the Good King
    Source: https://vedabase.io/en/library/bg/10/27/ (verse, word meanings and purport). Paraphrased, not quoted. */
 PIE_GITA.define("bg/10/27",{
-  title:"The Flying Horse, the White Elephant and the Good King",
+  title:"The White Horse, the White Elephant and the Good King",
   source:"https://vedabase.io/en/library/bg/10/27/",
   who:"Krishna says to Arjuna: “Of horses know Me to be Uccaiḥśravā, who came out of the ocean when it was churned for nectar. Of royal elephants I am Airāvata, and among people I am the king.”",
   teaches:"Śrīla Prabhupāda explains that when the ocean was churned for nectar, wonderful beings came out of it, like the horse Uccaiḥśravā and the elephant Airāvata, so they show Krishna’s greatness. A good king also shows Krishna, because Krishna looks after the whole universe and a good king looks after his people, like Lord Rāma, Yudhiṣṭhira and Parīkṣit.",
