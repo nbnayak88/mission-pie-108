@@ -1,7 +1,7 @@
-/* Little Explorers · BG 09.29 · Krishna Is Fair to All, and Close to Those Who Love Him
+/* Little Explorers · BG 09.29 · Krishna Is Fair to All
    Source: https://vedabase.io/en/library/bg/9/29/ (verse, word meanings and purport). Paraphrased, not quoted. */
 PIE_GITA.define("bg/9/29",{
-  title:"Krishna Is Fair to All, and Close to Those Who Love Him",
+  title:"Krishna Is Fair to All",
   source:"https://vedabase.io/en/library/bg/9/29/",
   who:"Krishna tells Arjuna: “I am the same to everyone. I dislike no one, and I don’t play favourites. But whoever serves Me with love is in Me, and I am in them too.”",
   teaches:"Śrīla Prabhupāda explains that Krishna takes care of every living being, just as rain falls on rock, land and water alike. But those who love Him get His special loving care, like a ring of gold and a diamond that make each other shine. Love goes both ways: Krishna even becomes the devotee of His devotees.",
