@@ -9,7 +9,7 @@ PIE_CURIOUS.define("bg/8/16",{
   "listener": "Arjuna",
   "place": "Arjuna’s chariot",
   "mood": "Clear",
-  "scene": "Kṛṣṇa says from the highest planet to the lowest, all are places where birth and death repeat; but one who reaches His abode never takes birth again."
+  "scene": "Kṛṣṇa says from the highest planet to the lowest, all are places where beings come and go again and again; but one who reaches His abode never takes birth again."
  },
  "facts": [
   {
