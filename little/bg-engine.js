@@ -451,7 +451,8 @@ window.PIE_GITA=(()=>{
     "bg/11/51":"“Now I Feel Like Me Again”",
     "bg/11/52":"Even the Demigods Long to See Him",
     "bg/11/53":"Not by Books Alone",
-    "bg/11/54":"Know, See and Come Close by Love"
+    "bg/11/54":"Know, See and Come Close by Love",
+    "bg/11/55":"Work for Krishna, Be Kind to All: Chapter 11 Recap"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
