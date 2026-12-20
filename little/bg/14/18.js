@@ -21,7 +21,7 @@ PIE_GITA.define("bg/14/18",{
   fix:{
     title:"🤔 “Someone who made mistakes can’t go up.”",
     talk:[
-      ["Child","That boy is always naughty. He can never go up the magic lift."],
+      ["Child","My friend made lots of mistakes today. Maybe he can never go up the magic lift."],
       ["Grown-up","Hmm. Who can press the Krishna button?"],
       ["Child","Only good people?"],
       ["Grown-up","Śrīla Prabhupāda says anyone can be lifted up by Krishna consciousness, whatever level they’re on."],
