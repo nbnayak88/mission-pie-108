@@ -216,7 +216,7 @@ PIE_CURIOUS.define("bg/11/46",{
  },
  "badge": "Lesson explored! You collected the facts, built the words, solved the Logic Battle and mapped BG 11.46.",
  "anchors": {
-  "c": "kirīṭinaṁ … cakra-hastam icchāmi tvāṁ draṣṭum ahaṁ tathaiva, “I wish to see You just so, crowned”.",
+  "c": "kirīṭinaṁ … icchāmi tvāṁ draṣṭum ahaṁ tathaiva, “I wish to see You just so, crowned”.",
   "a": "The purport on the Lord’s youthfulness: the detective cases.",
   "r": "tenaiva rūpeṇa catur-bhujena sahasra-bāho bhava viśva-mūrte, “appear in that four-armed form, O thousand-armed universal form”: the blueprint."
  },
