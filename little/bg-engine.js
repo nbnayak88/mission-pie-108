@@ -407,7 +407,8 @@ window.PIE_GITA=(()=>{
     "bg/11/4":"“Only If You Think I’m Ready”",
     "bg/11/5":"Thousands of Colourful Forms",
     "bg/11/6":"Wonders Nobody Has Seen Before",
-    "bg/11/7":"The Whole World in One Place"
+    "bg/11/7":"The Whole World in One Place",
+    "bg/11/8":"Krishna’s Gift of Special Eyes"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
