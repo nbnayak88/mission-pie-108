@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="44",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="45",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -351,7 +351,19 @@ window.PIE_CURIOUS=(function(){
     "bg/9/19":"The Weather Controller",
     "bg/9/20":"The Real Prize of Studying",
     "bg/9/21":"Good-Deed Points Run Out",
-    "bg/9/22":"Kṛṣṇa’s Delivery Promise"
+    "bg/9/22":"Kṛṣṇa’s Delivery Promise",
+    "bg/9/23":"Every Gift Reaches the Root",
+    "bg/9/24":"The Real Enjoyer of the Party",
+    "bg/9/25":"Where the Compass Points",
+    "bg/9/26":"The Smallest Gift, the Biggest Love",
+    "bg/9/27":"Whatever You Do",
+    "bg/9/28":"Untangled",
+    "bg/9/29":"Fair to All, Close to Friends",
+    "bg/9/30":"The Moon Still Shines",
+    "bg/9/31":"Say It Loud!",
+    "bg/9/32":"Everyone Is Welcome",
+    "bg/9/33":"A Visit Here, Home With Kṛṣṇa",
+    "bg/9/34":"Chapter 9 Recap: Head, Heart, Hands, Bow"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
