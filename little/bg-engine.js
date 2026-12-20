@@ -557,7 +557,8 @@ window.PIE_GITA=(()=>{
     "bg/16/19":"Krishna Arranges Everything",
     "bg/16/20":"Krishna Hates No One",
     "bg/16/21":"Closing the Three Grumpy Gates",
-    "bg/16/22":"The Happy Road Past the Gates"
+    "bg/16/22":"The Happy Road Past the Gates",
+    "bg/16/23":"Knowing It and Doing It"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
