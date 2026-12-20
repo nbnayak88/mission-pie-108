@@ -279,7 +279,8 @@ window.PIE_GITA=(()=>{
     "bg/7/8":"Krishna Is the Taste of Water",
     "bg/7/9":"The Lovely Smell of the Earth",
     "bg/7/10":"Krishna, the Seed of Everything",
-    "bg/7/11":"Strong to Protect, Not to Push"
+    "bg/7/11":"Strong to Protect, Not to Push",
+    "bg/7/12":"Krishna Makes the Weather but Never Gets Wet"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
