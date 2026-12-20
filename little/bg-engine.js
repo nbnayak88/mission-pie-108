@@ -334,7 +334,8 @@ window.PIE_GITA=(()=>{
     "bg/9/5":"Krishna Never Gets Tired",
     "bg/9/6":"The Wind Inside the Sky",
     "bg/9/7":"Krishna’s Big Toy Basket",
-    "bg/9/8":"Mahā-Viṣṇu Breathes Out Universes"
+    "bg/9/8":"Mahā-Viṣṇu Breathes Out Universes",
+    "bg/9/9":"Krishna the Fair Referee"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
