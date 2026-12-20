@@ -235,7 +235,8 @@ window.PIE_GITA=(()=>{
     "bg/6/6":"Training My Puppy-Mind",
     "bg/6/7":"Steady in Sun and Rain",
     "bg/6/8":"Knowing Krishna for Real",
-    "bg/6/9":"Krishna Glasses for Everyone"
+    "bg/6/9":"Krishna Glasses for Everyone",
+    "bg/6/10":"My Quiet Krishna Corner"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
