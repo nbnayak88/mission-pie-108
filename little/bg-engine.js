@@ -611,7 +611,8 @@ window.PIE_GITA=(()=>{
     "bg/18/23":"Work Like the Sunrise",
     "bg/18/24":"Huffing and Puffing",
     "bg/18/25":"Stop and Think First",
-    "bg/18/26":"Steady and Keen"
+    "bg/18/26":"Steady and Keen",
+    "bg/18/27":"The Yo-Yo Heart"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
