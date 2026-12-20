@@ -47,7 +47,7 @@ PIE_GITA.define("bg/11/8",{
       {a:{emoji:"🎁",label:"Krishna"},b:{emoji:"🤲",label:"Gives the special eyes"},msg:"Dadāmi te, I give to you!"},
       {a:{emoji:"🐄",label:"Krishna’s cowherd friends"},b:{emoji:"⚽",label:"Just want to play with Him"},msg:"Love, not shows!"},
       {a:{emoji:"🪈",label:"A pure devotee"},b:{emoji:"💙",label:"Loves Krishna’s two-armed form"},msg:"With His flute and smile!"},
-      {a:{emoji:"🏹",label:"Arjuna’s vision"},b:{emoji:"📜",label:"Helps people in the future believe"},msg:"For everyone after him!"}
+      {a:{emoji:"🙏",label:"Arjuna’s vision"},b:{emoji:"📜",label:"Helps people in the future believe"},msg:"For everyone after him!"}
     ],
     easy:[0,1,2],
     startMsg:"Tap a card on the left first.",
