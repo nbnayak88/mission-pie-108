@@ -247,7 +247,8 @@ window.PIE_GITA=(()=>{
     "bg/6/20-23":"The Happiest Treasure, a Shiny Clean Mirror",
     "bg/6/24":"The Little Sparrow Who Never Gave Up",
     "bg/6/25":"Step by Step, Śanaiḥ Śanaiḥ",
-    "bg/6/26":"Bring the Butterfly-Mind Back"
+    "bg/6/26":"Bring the Butterfly-Mind Back",
+    "bg/6/27":"Resting at Krishna’s Lotus Feet"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
