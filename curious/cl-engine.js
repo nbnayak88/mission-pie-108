@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="4",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -15,7 +15,12 @@ window.PIE_CURIOUS=(function(){
     "bg/1/5":"The Hero Catalogue",
     "bg/1/6":"Young and Brave",
     "bg/1/7":"Take Note!",
-    "bg/1/8":"The Family Map"
+    "bg/1/8":"The Family Map",
+    "bg/1/9":"Whose Side Are You On?",
+    "bg/1/10":"The Bragging Balloon",
+    "bg/1/11":"Everyone at Their Post",
+    "bg/1/12":"The Lion’s Roar Message",
+    "bg/1/13":"The Great Sound"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
