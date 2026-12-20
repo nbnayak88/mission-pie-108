@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="8",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="9",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -42,7 +42,11 @@ window.PIE_CURIOUS=(function(){
     "bg/1/39":"Elders Keep the Lamp Lit",
     "bg/1/40":"Protected Families, Peaceful World",
     "bg/1/41":"One Offering, Many Blessings",
-    "bg/1/42":"Leaders Who Know the Way"
+    "bg/1/42":"Leaders Who Know the Way",
+    "bg/1/43":"Knowledge by Hearing",
+    "bg/1/44":"Stop and Think",
+    "bg/1/45":"Fair Play and a Soft Heart",
+    "bg/1/46":"Ready to Hear: Chapter 1 Blueprint"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
