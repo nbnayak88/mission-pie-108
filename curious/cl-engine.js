@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="31",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="32",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -220,7 +220,16 @@ window.PIE_CURIOUS=(function(){
     "bg/5/16":"The Sun Comes Up Inside",
     "bg/5/17":"Every Arrow Points to Kṛṣṇa",
     "bg/5/18":"Seeing Kṛṣṇa’s Friend in Everyone",
-    "bg/5/19":"The Balanced Heart"
+    "bg/5/19":"The Balanced Heart",
+    "bg/5/20":"Steady Like a Tree Trunk",
+    "bg/5/21":"The Happiness Well Inside",
+    "bg/5/22":"The Ice Cream That Melts",
+    "bg/5/23":"Riding the Big Wave of Feelings",
+    "bg/5/24":"A Lamp That Shines Inside",
+    "bg/5/25":"The Best Gift to Share",
+    "bg/5/26":"The Tortoise Who Thinks of Her Eggs",
+    "bg/5/27-28":"Free From Fear, Anger and Grabbing",
+    "bg/5/29":"Chapter 5 Recap: Kṛṣṇa, My Best Friend"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
