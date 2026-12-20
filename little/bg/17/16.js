@@ -50,7 +50,7 @@ PIE_GITA.define("bg/17/16",{
     rounds:[
       {q:"😩 You feel bored and restless.",good:"Read a Krishna story.",bad:"Demand something more exciting."},
       {q:"🤫 Someone tells a secret to trick a friend.",good:"Be honest and kind.",bad:"Join the trick."},
-      {q:"🍪 You really want more and more treats.",good:"Feel content with what I have.",bad:"Grab every one."},
+      {q:"🧸 You really want more and more toys.",good:"Feel content with what I have.",bad:"Demand every one."},
       {q:"💙 What makes the mind calm and clear?",good:"Thinking of Krishna.",bad:"Chasing more fun."}
     ],
     badge:"🏅 Calm Pond Badge! You learned that thinking of Krishna makes the mind calm, clear and happy.",
