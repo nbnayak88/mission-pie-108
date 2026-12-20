@@ -586,7 +586,8 @@ window.PIE_GITA=(()=>{
     "bg/17/25":"Tat: All for the Journey Home",
     "bg/17/26-27":"Sat: Good Work for Krishna",
     "bg/17/28":"Faith Makes It Last: Chapter 17 Recap",
-    "bg/18/1":"Arjuna’s Last Big Question"
+    "bg/18/1":"Arjuna’s Last Big Question",
+    "bg/18/2":"For Krishna, Not for a Prize"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
