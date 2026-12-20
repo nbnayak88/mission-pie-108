@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="50",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="51",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -412,7 +412,19 @@ window.PIE_CURIOUS=(function(){
     "bg/11/6":"Never Seen Before",
     "bg/11/7":"Everything in One Place",
     "bg/11/8":"The Gift of Divine Eyes",
-    "bg/11/9":"And Then He Showed It"
+    "bg/11/9":"And Then He Showed It",
+    "bg/11/10-11":"Dressed in Wonder",
+    "bg/11/12":"A Thousand Suns at Once",
+    "bg/11/13":"Planets of Gold and Jewels",
+    "bg/11/14":"Goosebumps and Folded Hands",
+    "bg/11/15":"From the Serpent Bed to Brahmā’s Lotus",
+    "bg/11/16":"No Edges Anywhere",
+    "bg/11/17":"Crowns of Light",
+    "bg/11/18":"“This Is What I Believe”",
+    "bg/11/19":"The Sun and Moon Are His Eyes",
+    "bg/11/20":"Filling Every Direction",
+    "bg/11/21":"“Svasti! May All Be Well!”",
+    "bg/11/22":"Everyone Is Watching in Wonder"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
