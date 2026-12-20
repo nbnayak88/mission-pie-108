@@ -482,7 +482,8 @@ window.PIE_GITA=(()=>{
     "bg/13/17":"One Sun Over Every Town",
     "bg/13/18":"The Light of All Lights",
     "bg/13/19":"Devotees Understand It All",
-    "bg/13/20":"Nature and the Soul, Always There"
+    "bg/13/20":"Nature and the Soul, Always There",
+    "bg/13/21":"Two Birds in One Tree"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
