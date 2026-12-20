@@ -298,7 +298,8 @@ window.PIE_GITA=(()=>{
     "bg/7/27":"Off the Like-and-Don’t-Like Seesaw",
     "bg/7/28":"Steady Steps with Devotee Friends",
     "bg/7/29":"The Soul Never Gets Old",
-    "bg/7/30":"Knowing Krishna Always: Chapter 7 Recap"
+    "bg/7/30":"Knowing Krishna Always: Chapter 7 Recap",
+    "bg/8/1":"Arjuna’s Big Questions"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
