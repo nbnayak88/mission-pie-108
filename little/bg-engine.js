@@ -590,7 +590,8 @@ window.PIE_GITA=(()=>{
     "bg/18/2":"For Krishna, Not for a Prize",
     "bg/18/3":"Keep the Good Things Going",
     "bg/18/4":"Krishna Gives the Final Answer",
-    "bg/18/5":"Washing the Heart Clean"
+    "bg/18/5":"Washing the Heart Clean",
+    "bg/18/6":"Because It’s Right"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
