@@ -274,7 +274,8 @@ window.PIE_GITA=(()=>{
     "bg/7/3":"The Rarest Treasure: Really Knowing Krishna",
     "bg/7/4":"Krishna’s Eight Building Blocks",
     "bg/7/5":"I Am Krishna’s Higher Energy",
-    "bg/7/6":"Why Do I Grow? The Soul Inside!"
+    "bg/7/6":"Why Do I Grow? The Soul Inside!",
+    "bg/7/7":"Pearls on Krishna’s Thread"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
