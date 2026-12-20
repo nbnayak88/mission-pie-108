@@ -608,7 +608,8 @@ window.PIE_GITA=(()=>{
     "bg/18/20":"The Same Spark in Everyone",
     "bg/18/21":"More Than the Outside",
     "bg/18/22":"The Tiny Window",
-    "bg/18/23":"Work Like the Sunrise"
+    "bg/18/23":"Work Like the Sunrise",
+    "bg/18/24":"Huffing and Puffing"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
