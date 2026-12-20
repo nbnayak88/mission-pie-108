@@ -302,7 +302,8 @@ window.PIE_GITA=(()=>{
     "bg/8/1":"Arjuna’s Big Questions",
     "bg/8/2":"My Swan-Mind Loves the Lotus",
     "bg/8/3":"Who Am I, Really?",
-    "bg/8/4":"The Sun and Moon Are Krishna’s Eyes"
+    "bg/8/4":"The Sun and Moon Are Krishna’s Eyes",
+    "bg/8/5":"Practise Remembering Krishna Every Day"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
