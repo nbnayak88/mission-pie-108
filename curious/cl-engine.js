@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="49",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="50",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -403,7 +403,16 @@ window.PIE_CURIOUS=(function(){
     "bg/10/39":"The Seed of Everything",
     "bg/10/40":"Just a Sample",
     "bg/10/41":"The Wow Detector",
-    "bg/10/42":"One Little Part Holds Everything"
+    "bg/10/42":"One Little Part Holds Everything",
+    "bg/11/1":"The Fog Lifts",
+    "bg/11/2":"Lotus Eyes",
+    "bg/11/3":"The Proof Request",
+    "bg/11/4":"“Only If You Think I’m Ready”",
+    "bg/11/5":"A Thousand Colours",
+    "bg/11/6":"Never Seen Before",
+    "bg/11/7":"Everything in One Place",
+    "bg/11/8":"The Gift of Divine Eyes",
+    "bg/11/9":"And Then He Showed It"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
