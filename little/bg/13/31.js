@@ -50,7 +50,7 @@ PIE_GITA.define("bg/13/31",{
     rounds:[
       {q:"🐕 You see a dog in the street.",good:"“A soul, just like me.”",bad:"“Just an animal, it doesn’t count.”"},
       {q:"🧒 A new child joins your class.",good:"“Another soul. Let’s be friends!”",bad:"“They look different, so I’ll ignore them.”"},
-      {q:"🐞 A ladybird lands on your hand.",good:"“Hello, little soul!” and let it fly away.",bad:"Squish it."},
+      {q:"🐞 A ladybird lands on your hand.",good:"“Hello, little soul!” and let it fly away.",bad:"Brush it off roughly."},
       {q:"👵 You meet a very old person.",good:"“A soul, the same as me inside.”",bad:"“They’re too old to matter.”"}
     ],
     badge:"🏅 Family of Souls Badge! You learned that every living being is a soul, and we’re all one family in Krishna.",
