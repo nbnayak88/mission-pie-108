@@ -460,7 +460,8 @@ window.PIE_GITA=(()=>{
     "bg/12/6-7":"Krishna Lifts His Devotees Home",
     "bg/12/8":"Mind and Heart on Krishna",
     "bg/12/9":"Practice Makes Love Grow",
-    "bg/12/10":"Helping Krishna’s Work"
+    "bg/12/10":"Helping Krishna’s Work",
+    "bg/12/11":"Giving the Fruits Away"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
