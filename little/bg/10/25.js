@@ -39,7 +39,7 @@ PIE_GITA.define("bg/10/25",{
     seated:"Hold pretend beads. Say each word as you tap it, and move a bead at the end.",
     play:"Copy the pattern of the holy names, then move to the next bead! Say each word as you tap it.",
     board:"The Japa Pattern",
-    buttons:[{id:"hare",emoji:"🌸",label:"Hare"},{id:"krishna",emoji:"🪈",label:"Krishna"},{id:"rama",emoji:"🏹",label:"Rāma"},{id:"bead",emoji:"📿",label:"Next bead"}],
+    buttons:[{id:"hare",emoji:"🌸",label:"Hare"},{id:"krishna",emoji:"🪈",label:"Krishna"},{id:"rama",emoji:"👑",label:"Rāma"},{id:"bead",emoji:"📿",label:"Next bead"}],
     rounds:[["hare","krishna","hare","krishna"],["krishna","krishna","hare","hare"],["hare","rama","hare","rama"],["rama","rama","hare","hare","bead"]],
     startMsg:"Look at the pattern, then copy it, saying each word.",
     wrongMsg:"Oops, that wasn’t the next one. Let’s try this pattern again from the start.",
