@@ -5,7 +5,7 @@ PIE_GITA.define("bg/10/37",{
   source:"https://vedabase.io/en/library/bg/10/37/",
   who:"Krishna says to Arjuna: “Of the Vṛṣṇi family I am Vāsudeva, of the Pāṇḍavas I am Arjuna, of the sages I am Vyāsa, and of great thinkers I am Uśanā.”",
   teaches:"Śrīla Prabhupāda explains that Krishna and His brother Baladeva (Balarāma) were both sons of Vasudeva; here Vāsudeva means Balarāma, Krishna’s first expansion. Arjuna is the best of men. Vyāsa, an incarnation of Krishna, explained the Vedas so everyone in this age could understand. Uśanā was a very sharp, far-seeing thinker.",
-  eee:["🥰 Emotion · Warm and proud, like being part of a big, special family","📚 Exaggeration · Vyāsa writes and writes and writes until his library is taller than the Himālayas, so that every child in every town can understand Krishna!","✍️ Embodiment · Pretend to write in a big book like Vyāsa, then hold up your arm like Arjuna holding his bow: “Krishna’s family!”"],
+  eee:["🥰 Emotion · Warm and proud, like being part of a big, special family","📚 Exaggeration · Vyāsa writes and writes and writes until his library is taller than the Himālayas, so that every child in every town can understand Krishna!","✍️ Embodiment · Pretend to write in a big book like Vyāsa, then stand tall like Arjuna: “Krishna’s family!”"],
   prabhupada:"Śrīla Prabhupāda explains that Kṛṣṇa is the original Supreme Personality of Godhead, and Baladeva is Kṛṣṇa’s immediate expansion. Both Lord Kṛṣṇa and Baladeva appeared as sons of Vasudeva, so both of Them may be called Vāsudeva. From another point of view, because Kṛṣṇa never leaves Vṛndāvana, all the forms of Kṛṣṇa that appear elsewhere are His expansions. Vāsudeva is Kṛṣṇa’s immediate expansion, so Vāsudeva is not different from Kṛṣṇa. It is to be understood that the Vāsudeva referred to in this verse is Baladeva, or Balarāma, because He is the original source of all incarnations. The immediate expansions of the Lord are called svāṁśa, and there are also expansions called vibhinnāṁśa. Amongst the sons of Pāṇḍu, Arjuna is famous as Dhanañjaya. He is the best of men and therefore represents Kṛṣṇa. Among the munis, the learned men conversant in Vedic knowledge, Vyāsa is the greatest because he explained Vedic knowledge in many different ways for the understanding of the common mass of people in this age of Kali. And Vyāsa is also known as an incarnation of Kṛṣṇa. Kavis are those who are capable of thinking thoroughly on any subject matter. Among the kavis, Uśanā, Śukrācārya, was a very intelligent, far-seeing political leader. Thus Śukrācārya is another representative of the opulence of Kṛṣṇa.",
   core:{
     title:"📚 Vyāsa’s Library Taller Than Mountains",
@@ -45,7 +45,7 @@ PIE_GITA.define("bg/10/37",{
     winMsg:"You found every pair! Balarāma, Arjuna, Vyāsa and Uśanā each show Krishna’s greatness.",
     pairs:[
       {emoji:"🌾",label:"Balarāma, Krishna’s brother",msg:"Vāsudeva, the source of incarnations!"},
-      {emoji:"🏹",label:"Arjuna, best of the Pāṇḍavas",msg:"Krishna’s dear friend!"},
+      {emoji:"🙏",label:"Arjuna, best of the Pāṇḍavas",msg:"Krishna’s dear friend!"},
       {emoji:"✍️",label:"Vyāsa, greatest of sages",msg:"He wrote the Vedas for everyone!"},
       {emoji:"🧠",label:"Uśanā, a deep thinker",msg:"Uśanā kaviḥ!"},
       {emoji:"🐄",label:"Krishna in Vṛndāvana",msg:"He never leaves Vṛndāvana!"},
