@@ -527,7 +527,8 @@ window.PIE_GITA=(()=>{
     "bg/15/3-4":"Finding the Real Root",
     "bg/15/5":"Ready for Krishna’s Kingdom",
     "bg/15/6":"Krishna’s Home Shines by Itself",
-    "bg/15/7":"My Forever Part of Krishna"
+    "bg/15/7":"My Forever Part of Krishna",
+    "bg/15/8":"Like the Breeze Carries Fragrance"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
