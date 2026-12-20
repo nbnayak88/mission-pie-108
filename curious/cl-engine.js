@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="55",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="56",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -471,7 +471,19 @@ window.PIE_CURIOUS=(function(){
     "bg/12/16":"Clean, Skilful, Carefree",
     "bg/12/17":"Steady When You Win or Lose",
     "bg/12/18-19":"Hot or Cold, Praise or Blame",
-    "bg/12/20":"Very, Very Dear"
+    "bg/12/20":"Very, Very Dear",
+    "bg/13/1-2":"The Spacesuit and the Astronaut",
+    "bg/13/3":"Two Knowers in Every Body",
+    "bg/13/4":"Six Questions",
+    "bg/13/5":"Many Witnesses Agree",
+    "bg/13/6-7":"What the Suit Is Made Of",
+    "bg/13/8-12":"The Twenty Habits of a Wise Heart",
+    "bg/13/13":"The Soul Has No Birthday",
+    "bg/13/14":"Hands and Ears Everywhere",
+    "bg/13/15":"The Caretaker of Everyone",
+    "bg/13/16":"Far as the Stars, Near as a Heartbeat",
+    "bg/13/17":"One Sun Above Every Town",
+    "bg/13/18":"The Light Behind All Lights"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
