@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="62",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="63",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -524,7 +524,26 @@ window.PIE_CURIOUS=(function(){
     "bg/14/21":"Three Sharp Questions",
     "bg/14/22-25":"Steady Through Every Light",
     "bg/14/26":"The One Way Above",
-    "bg/14/27":"The Source of Happiness"
+    "bg/14/27":"The Source of Happiness",
+    "bg/15/1":"The Tree With Roots in the Sky",
+    "bg/15/2":"Branches, Twigs and Watering",
+    "bg/15/3-4":"Tracing the Root",
+    "bg/15/5":"Packing for Kṛṣṇa’s Kingdom",
+    "bg/15/6":"The Home That Shines by Itself",
+    "bg/15/7":"Forever Part of Kṛṣṇa",
+    "bg/15/8":"What the Breeze Carries",
+    "bg/15/9":"A Clean Window",
+    "bg/15/10":"Trained Eyes",
+    "bg/15/11":"More Than Stretching",
+    "bg/15/12":"Where Light Comes From",
+    "bg/15/13":"Who Holds the Planets?",
+    "bg/15/14":"The Fire in Your Tummy",
+    "bg/15/15":"The Helper in Your Heart",
+    "bg/15/16":"Changing Here, Never-Changing There",
+    "bg/15/17":"The One Who Holds Everyone",
+    "bg/15/18":"Puruṣottama, the Very Best",
+    "bg/15/19":"Know Him, Love Him",
+    "bg/15/20":"The Most Secret Treasure"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

@@ -217,7 +217,7 @@ PIE_CURIOUS.define("bg/14/15",{
  },
  "badge": "Lesson explored! You collected the facts, built the words, solved the Logic Battle and mapped BG 14.15.",
  "anchors": {
-  "c": "rajasi pralayaṁ gatvā karma-saṅgiṣu jāyate, “passion leads to birth among those attached to work”.",
+  "c": "karma-saṅgiṣu jāyate, “one comes among those attached to work”.",
   "a": "The purport on good association: the detective cases.",
   "r": "Śrīla Prabhupāda’s remedy of goodness and Kṛṣṇa consciousness: the blueprint."
  },
