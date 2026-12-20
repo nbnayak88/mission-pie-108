@@ -374,7 +374,8 @@ window.PIE_GITA=(()=>{
     "bg/10/12-13":"Arjuna Says, “You Are the One!”",
     "bg/10/14":"Everything You Say Is True",
     "bg/10/15":"Only Krishna Fully Knows Krishna",
-    "bg/10/16":"Arjuna Asks for Everyone"
+    "bg/10/16":"Arjuna Asks for Everyone",
+    "bg/10/17":"How Can I Always Remember You?"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
