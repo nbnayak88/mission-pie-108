@@ -619,7 +619,8 @@ window.PIE_GITA=(()=>{
     "bg/18/31":"The Mixed-Up Compass",
     "bg/18/32":"The Upside-Down Glasses",
     "bg/18/33":"The Unbreakable Rope",
-    "bg/18/34":"Sticking for Krishna, Not for Me"
+    "bg/18/34":"Sticking for Krishna, Not for Me",
+    "bg/18/35":"Out of the Foggy Valley"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
