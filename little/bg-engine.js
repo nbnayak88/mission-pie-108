@@ -230,7 +230,8 @@ window.PIE_GITA=(()=>{
     "bg/6/1":"The Real Yogī Is a Helper",
     "bg/6/2":"Two Names, One Treasure",
     "bg/6/3":"The Yoga Ladder",
-    "bg/6/4":"A Heart Full of Krishna"
+    "bg/6/4":"A Heart Full of Krishna",
+    "bg/6/5":"My Mind Can Be My Friend"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
