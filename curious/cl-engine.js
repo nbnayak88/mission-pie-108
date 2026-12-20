@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="35",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="36",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -259,7 +259,19 @@ window.PIE_CURIOUS=(function(){
     "bg/6/32":"In Their Shoes",
     "bg/6/33":"Arjuna’s Honest Question",
     "bg/6/34":"The Chariot of the Body",
-    "bg/6/35":"Practice and Letting Go"
+    "bg/6/35":"Practice and Letting Go",
+    "bg/6/36":"Fire and Water",
+    "bg/6/37":"Arjuna’s What-If Question",
+    "bg/6/38":"The Little Cloud’s Worry",
+    "bg/6/39":"The Doubt Cutter",
+    "bg/6/40":"Nothing Good Is Ever Lost",
+    "bg/6/41":"A Fresh Start From Kṛṣṇa",
+    "bg/6/42":"A Wise Family: A Rare Gift",
+    "bg/6/43":"Kṛṣṇa Saves Your Page",
+    "bg/6/44":"The Magnet of the Holy Name",
+    "bg/6/45":"The Long Journey Reaches Home",
+    "bg/6/46":"Be a Yogī, Arjuna!",
+    "bg/6/47":"Chapter 6 Recap: Everest of Yoga"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
