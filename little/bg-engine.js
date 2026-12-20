@@ -416,7 +416,8 @@ window.PIE_GITA=(()=>{
     "bg/11/14":"Goosebumps and Folded Hands",
     "bg/11/15":"Brahmā on His Lotus",
     "bg/11/16":"No Beginning, No Middle, No End",
-    "bg/11/17":"Too Bright to Look At"
+    "bg/11/17":"Too Bright to Look At",
+    "bg/11/18":"Krishna, the Resting Place of Everything"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
