@@ -501,7 +501,8 @@ window.PIE_GITA=(()=>{
     "bg/14/1":"The Best Knowledge of All",
     "bg/14/2":"Steady Like Krishna",
     "bg/14/3":"Krishna Gives Life to Everyone",
-    "bg/14/4":"Krishna Is Everyone’s Father"
+    "bg/14/4":"Krishna Is Everyone’s Father",
+    "bg/14/5":"The Three Ropes of Nature"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
