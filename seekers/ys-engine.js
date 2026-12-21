@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="46",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="47",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -639,7 +639,20 @@ window.PIE_SEEKERS=(function(){
     "bg/18/48":"Roses Have Thorns",
     "bg/18/49":"The Library Book",
     "bg/18/50":"The Summit Map",
-    "bg/18/51-53":"The Light Backpack"
+    "bg/18/51-53":"The Light Backpack",
+    "bg/18/54":"Full Battery",
+    "bg/18/55":"Knowing a Friend",
+    "bg/18/56":"The All-Access Pass",
+    "bg/18/57":"The Co-Pilot",
+    "bg/18/58":"The Bridge",
+    "bg/18/59":"The Coach’s Plan",
+    "bg/18/60":"Feather or Bird?",
+    "bg/18/61":"The Friend Who Remembers Everything",
+    "bg/18/62":"Home Base",
+    "bg/18/63":"The Invitation",
+    "bg/18/64":"The Best-Friend Letter",
+    "bg/18/65":"Four Moves of Love",
+    "bg/18/66":"The Safety Net"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
