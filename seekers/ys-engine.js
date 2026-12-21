@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="11",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="12",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -132,7 +132,22 @@ window.PIE_SEEKERS=(function(){
     "bg/3/12":"Give Back",
     "bg/3/13":"Kṛṣṇa’s Plate First",
     "bg/3/14":"The Wheel of Rain and Grain",
-    "bg/3/15":"From the Lord’s Breath"
+    "bg/3/15":"From the Lord’s Breath",
+    "bg/3/16":"Don’t Waste This Life",
+    "bg/3/17":"Full From Within",
+    "bg/3/18":"Under Kṛṣṇa’s Shelter",
+    "bg/3/19":"Acting for the Supreme",
+    "bg/3/20":"Someone Is Watching You",
+    "bg/3/21":"Influence",
+    "bg/3/22":"He Has Everything, Yet He Helps",
+    "bg/3/23":"Wide Awake and Careful",
+    "bg/3/24":"Follow, Don’t Copy",
+    "bg/3/25":"Same Outside, Different Inside",
+    "bg/3/26":"Invite, Don’t Lecture",
+    "bg/3/27":"“I Did It All Myself”?",
+    "bg/3/28":"Knowing Who You Are",
+    "bg/3/29":"Quiet Practice, Kind Sharing",
+    "bg/3/30":"Nothing Is Mine"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
