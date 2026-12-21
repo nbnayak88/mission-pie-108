@@ -1,0 +1,34 @@
+/* PIE 108 · Gītā lens (adult personas) */
+.pie-wl{--wl:#0f3d5e;--wl2:#0e9f8a;margin:18px 0;font-family:'DM Sans',system-ui,sans-serif;color:#1e293b}
+.pie-wl .wl-load{padding:14px;color:#64748b}
+.wl-hero{background:linear-gradient(135deg,var(--wl),color-mix(in srgb,var(--wl) 70%,#000));color:#fff;border-radius:16px;padding:20px 22px}
+.wl-tag{font-size:12px;letter-spacing:.04em;opacity:.85}
+.wl-hero h2{margin:6px 0 4px;font-size:24px;color:#fff}
+.wl-hook{margin:0 0 12px;opacity:.95}
+.wl-desk{margin:0;background:rgba(255,255,255,.12);border-left:4px solid var(--wl2);border-radius:8px;padding:10px 12px;font-weight:600}
+.wl-desk span{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:2px}
+.wl-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-top:12px}
+.wl-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.wl-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--wl);color:#fff;display:grid;place-items:center;font-weight:700}
+.wl-step h3{margin:2px 0;font-size:17px;color:var(--wl)}
+.wl-sub{margin:2px 0;color:#64748b;font-size:14px}
+.wl-line{background:#f8fafc;border-radius:8px;padding:8px 10px}.wl-line span{font-size:11px;text-transform:uppercase;color:var(--wl2);font-weight:700;margin-right:6px}
+.wl-gloss{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.wl-gloss div{background:#f1f5f9;border-radius:8px;padding:6px 10px}.wl-gloss dt{font-weight:700;font-style:italic}.wl-gloss dd{margin:0;font-size:14px}
+.wl-card h4{margin:12px 0 2px}
+.wl-ev{list-style:none;padding:0;margin:6px 0}.wl-ev li{margin:6px 0}.wl-ev label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.wl-cell{display:flex;flex-direction:column;gap:3px;background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid var(--wl2);border-radius:10px;padding:10px}
+.wl-cell span{font-size:13px;color:#64748b}
+.pie-wl textarea,.pie-wl input[type=text]{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit}
+.wl-field{display:flex;flex-direction:column;gap:4px;margin:8px 0}.wl-field span{font-weight:600;font-size:14px}
+.wl-obj{font-style:italic;background:#fff7ed;border-radius:8px;padding:10px}
+.wl-pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wl-pills button,.wl-btn{border:1px solid var(--wl);background:#fff;color:var(--wl);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.wl-pills button.on,.wl-btn{background:var(--wl);color:#fff}.wl-btn.g{background:#fff;color:var(--wl)}
+.wl-ans,.wl-take{background:#ecfdf5;border-left:4px solid var(--wl2);border-radius:8px;padding:10px;margin-top:8px}
+.wl-case{background:#f8fafc;border-radius:8px;padding:10px}
+.wl-days{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.wl-fb{color:var(--wl);font-weight:600;min-height:1em}
+.wl-mantra{font-weight:700;color:var(--wl)}
+.wl-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.wl-nav{margin-left:auto;display:flex;gap:8px}
+.pie-wl button:focus-visible,.pie-wl input:focus-visible,.pie-wl textarea:focus-visible{outline:3px solid var(--wl2);outline-offset:2px}

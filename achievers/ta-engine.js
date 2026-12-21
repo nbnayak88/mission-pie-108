@@ -887,5 +887,5 @@ window.PIE_ACHIEVERS=(function(){
     if(!root)return;const key=root.dataset.taKey;
     load(key).then(s=>{if(root.isConnected)render(root,Object.assign({key},s))}).catch(()=>{if(root.isConnected)root.innerHTML='<p class="ta-load" role="status">This lesson could not load. Check your connection and refresh the page.</p>'});
   }
-  return {define,bind,html,chip,match,DONE};
+  return {define,bind,html,chip,match,DONE,load};
 })();
