@@ -1,0 +1,83 @@
+/* Young Seekers (NEP-C, ages 11–14) · Bhagavad-gītā lessons. Studio/feed look, scoped to .pie-ys. */
+.pie-ys{--ys-night:#111827;--ys-slate:#1f2937;--ys-em:#059669;--ys-lime:#a3e635;--ys-vio:#7c3aed;--ys-soft:rgba(5,150,105,.08);
+  margin:18px 0 24px;padding:clamp(10px,2vw,18px);border:1px solid var(--bd);border-radius:18px;color:var(--ink);overflow-wrap:anywhere;background:var(--panel)}
+.pie-ys *{box-sizing:border-box}
+.pie-ys p{margin:7px 0;line-height:1.55}
+.pie-ys h3{margin:2px 0 4px;font-size:clamp(20px,3vw,26px);line-height:1.2}
+.pie-ys h4{margin:0 0 6px;font-size:18px}
+.pie-ys .ys-load{padding:14px}
+.pie-ys .ys-hero{background:radial-gradient(circle at 85% 10%,rgba(163,230,53,.25),transparent 40%),linear-gradient(135deg,var(--ys-night),var(--ys-slate) 60%,#064e3b);color:#f9fafb;border-radius:14px;padding:clamp(16px,3.5vw,26px)}
+.pie-ys .ys-tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ys-lime)}
+.pie-ys h2{margin:8px 0;font-size:clamp(25px,4.4vw,38px);line-height:1.12;color:#fff}
+.pie-ys .ys-hook{font-size:clamp(16px,2.4vw,19px);font-weight:650;opacity:.96}
+.pie-ys .ys-msg{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px 14px 14px 4px;padding:12px;margin:12px 0}
+.pie-ys .ys-av{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ys-lime);color:var(--ys-night);font-weight:800;font-size:18px}
+.pie-ys .ys-who{margin:0;font-size:14px}.pie-ys .ys-who span{opacity:.8}
+.pie-ys .ys-said{margin:4px 0 0}
+.pie-ys .ys-line{font-size:14px;border-left:3px solid var(--ys-lime);padding-left:10px;opacity:.95}
+.pie-ys .ys-line span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ys-lime)}
+.pie-ys .ys-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pie-ys .ys-jump button{font:inherit;font-weight:700;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pie-ys .ys-jump button:hover{background:rgba(255,255,255,.12)}
+.pie-ys .ys-part{margin-top:16px;padding:clamp(12px,2.6vw,20px);background:var(--panel);border:1px solid var(--bd);border-radius:14px}
+.pie-ys .ys-sechead{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;scroll-margin-top:80px}
+.pie-ys .ys-letter{flex:0 0 46px;height:46px;display:grid;place-items:center;background:var(--ys-night);color:var(--ys-lime);font-weight:900;font-size:24px;border-radius:12px}
+.pie-ys .ys-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ys-em)}
+.pie-ys .ys-sub{color:var(--mut);font-size:14px;margin:2px 0}
+.pie-ys .ys-block,.pie-ys .ys-real,.pie-ys .ys-receipts{margin-top:14px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--panel)}
+.pie-ys .ys-real{background:var(--ys-soft);border-color:rgba(5,150,105,.35)}
+.pie-ys .ys-bridge{font-size:15px}
+.pie-ys .ys-receipts{border-style:dashed}
+.pie-ys .ys-receipts ol{margin:6px 0;padding-left:22px}.pie-ys .ys-receipts li{margin:4px 0}
+.pie-ys .ys-receipts small,.pie-ys .ys-note small{color:var(--mut)}
+.pie-ys .ys-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.pie-ys .ys-term{position:relative;border:1px solid var(--bd);border-radius:12px;padding:10px 40px 10px 10px;background:var(--panel2)}
+.pie-ys .ys-term.open{border-color:var(--ys-em)}
+.pie-ys .ys-flip{font:inherit;font-weight:800;font-size:18px;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px 0;text-align:left;min-height:40px}
+.pie-ys .ys-mean{margin:2px 0 0;font-size:14px}
+.pie-ys .ys-star{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--panel);color:var(--ys-vio);font-size:18px;cursor:pointer}
+.pie-ys .ys-opts,.pie-ys .ys-modes,.pie-ys .ys-calm,.pie-ys .ys-scale{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pie-ys .ys-opt{font:inherit;text-align:left;flex:1 1 220px;padding:10px 12px;min-height:44px;border:1px solid var(--bd);border-radius:12px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.pie-ys .ys-opt:hover:not(:disabled){border-color:var(--ys-em)}
+.pie-ys .ys-opt.good{border-color:var(--ys-em);background:rgba(5,150,105,.14)}
+.pie-ys .ys-opt.bad{opacity:.6;text-decoration:line-through}
+.pie-ys .ys-opt:disabled{cursor:default}
+.pie-ys .ys-fb{font-weight:700;min-height:1.2em;color:var(--ys-em)}
+.pie-ys .ys-why,.pie-ys .ys-take{background:var(--ys-soft);border-radius:10px;padding:10px 12px}
+.pie-ys .ys-sit{font-weight:650}
+.pie-ys .ys-out p{margin:8px 0 0}.pie-ys .ys-hint{color:var(--mut);font-size:14px}
+.pie-ys .ys-aud{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}
+.pie-ys .ys-stmt{font-weight:650}
+.pie-ys .ys-scale button,.pie-ys .ys-modes button,.pie-ys .ys-calm button{font:inherit;font-size:14px;font-weight:700;padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid var(--bd);background:var(--panel2);color:var(--ink);cursor:pointer}
+.pie-ys .ys-scale button.on,.pie-ys .ys-modes button.on,.pie-ys .ys-calm button.on{background:var(--ys-night);color:var(--ys-lime);border-color:var(--ys-night)}
+.pie-ys .ys-ins{font-size:14px;background:var(--ys-soft);border-radius:10px;padding:8px 10px}
+.pie-ys .ys-ask,.pie-ys .ys-field{display:block;margin-top:12px}
+.pie-ys .ys-ask span,.pie-ys .ys-field span{display:block;font-weight:700;margin-bottom:4px}
+.pie-ys textarea,.pie-ys input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--panel2);color:var(--ink)}
+.pie-ys .ys-eco{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;position:relative}
+.pie-ys .ys-core{grid-column:1/-1;justify-self:center;text-align:center;background:var(--ys-night);color:var(--ys-lime);font-weight:800;border-radius:999px;padding:10px 18px}
+.pie-ys .ys-core small{color:#e5e7eb;font-weight:600}
+.pie-ys .ys-node{display:block;border:1px solid var(--bd);border-radius:14px;padding:10px;background:var(--panel2)}
+.pie-ys .ys-node b{display:block;color:var(--ys-em)}.pie-ys .ys-node span{display:block;font-size:14px;margin:2px 0 6px}
+@media (max-width:560px){.pie-ys .ys-eco{grid-template-columns:1fr}}
+.pie-ys .ys-btn{font:inherit;font-weight:800;background:var(--ys-night);color:var(--ys-lime);border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:10px}
+.pie-ys .ys-ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+.pie-ys .ys-small{font-size:14px;padding:6px 12px;min-height:36px}
+.pie-ys .ys-week{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pie-ys .ys-week span{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:1px dashed var(--bd);font-size:13px;font-weight:700}
+.pie-ys .ys-week span.on{background:var(--ys-em);color:#fff;border-style:solid}
+.pie-ys .ys-week small{font-size:11px;opacity:.9}
+.pie-ys .ys-task{background:var(--ys-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.pie-ys .ys-check{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700}
+.pie-ys .ys-check input{width:22px;height:22px}
+.pie-ys .ys-card{margin-top:12px;border-radius:14px;padding:14px;background:linear-gradient(135deg,var(--ys-night),#064e3b);color:#fff;font-weight:700}
+.pie-ys .ys-checks{list-style:none;padding:0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.pie-ys .ys-checks li::before{content:"○ ";color:var(--mut)}
+.pie-ys .ys-checks li.ok::before{content:"● ";color:var(--ys-em)}
+.pie-ys .ys-closed{background:var(--ys-night);color:var(--ys-lime);font-weight:800;border-radius:12px;padding:12px}
+.pie-ys .ys-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pie-ys .ys-stats div{border:1px solid var(--bd);border-radius:12px;padding:8px 12px}
+.pie-ys .ys-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pie-ys .ys-note{margin-top:16px;padding:14px;border-radius:12px;background:var(--panel2);font-size:15px}
+.pie-ys .ys-note h3{font-size:18px}
+.pie-ys button:focus-visible,.pie-ys input:focus-visible,.pie-ys textarea:focus-visible{outline:3px solid var(--ys-vio);outline-offset:2px}

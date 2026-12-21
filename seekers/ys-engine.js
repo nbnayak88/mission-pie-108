@@ -1,0 +1,176 @@
+/* Young Seekers (NEP-C, ages 11–14) · Bhagavad-gītā lessons · R-I-O engine
+   Relatability (Real Talk, Decode the Verse, Receipts, Signal Check)
+   Identity Inquiry (Dilemma Decoder, Clout Audit)
+   Ownership (Ecosystem Map, Vibe Shift 7-day sound swap, Own It action, takeaway card).
+   Lessons live in seekers/bg/CC/V.js and call PIE_SEEKERS.define(key, spec).
+   Everything is saved only in this browser. No accounts, no likes, no scores against others. */
+window.PIE_SEEKERS=(function(){
+  "use strict";
+  const PERSONA="nep-c",VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const DONE={
+    "bg/1/1":"Whose Side Are You On?"
+  };
+  const defs={},loading={};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad=n=>String(n).padStart(2,"0");
+  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
+  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const order=Object.keys(DONE);
+  const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d)?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const G={owned:"pie108.ys.owned",vibe:"pie108.ys.vibe"};
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const perm=(n,off=1)=>{const m=[2,5,7,3,11,13,1].find(x=>gcd(x,n)===1&&(n<3||x%n!==1));return [...Array(n).keys()].map(i=>(i*(m||1)+off)%n)};
+  const match=(key,id)=>id===PERSONA&&Object.prototype.hasOwnProperty.call(DONE,key);
+  const chip=(key,id)=>match(key,id)?'<span class="chip ok">🎧 '+esc(DONE[key])+' · Dive in</span>':"";
+  const html=(key,id)=>match(key,id)?'<section id="pie-seekers" class="pie-ys" data-ys-key="'+esc(key)+'" aria-labelledby="pie-ys-title" lang="en"><p class="ys-load" role="status">Opening the Young Seekers lesson…</p></section>':"";
+  function define(key,spec){defs[key]=spec}
+  function load(key){
+    if(defs[key])return Promise.resolve(defs[key]);
+    if(loading[key])return loading[key];
+    return loading[key]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=file(key);s.async=true;
+      s.onload=()=>defs[key]?res(defs[key]):rej(new Error("missing"));s.onerror=()=>{delete loading[key];rej(new Error("load"))};document.head.appendChild(s)});
+  }
+  const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const weekDays=()=>{const t=new Date();const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return [...Array(7).keys()].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})};
+  const DAYN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const ECO=[["me","Me"],["friends","My friends"],["family","My family"],["world","My world"]];
+  const MODES=[["solo","Solo"],["squad","With friends"],["family","With family"]];
+  const RATE=["Not me","A little","Sometimes","Often","Very me"];
+  const CALM=["Wired","Restless","Okay","Settled","Peaceful"];
+
+  function render(root,s){
+    const key=s.key,LK="pie108.ys."+key.split("/").slice(1).join(".");
+    const st=Object.assign({g:{},sig:{},dd:{},ca:{},eco:{},own:{}},store.get(LK,{}));
+    ["g","sig","dd","ca","eco","own"].forEach(k=>{if(!st[k]||typeof st[k]!=="object"||Array.isArray(st[k]))st[k]={}});
+    if(!Array.isArray(st.g.flip))st.g.flip=[];if(!Array.isArray(st.sig.tried))st.sig.tried=[];if(!Array.isArray(st.dd.tried))st.dd.tried=[];
+    if(!st.ca.r||typeof st.ca.r!=="object")st.ca.r={};
+    const save=()=>store.set(LK,st);
+    const q=sel=>root.querySelector(sel),qa=sel=>[...root.querySelectorAll(sel)];
+    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    const sec=(id,letter,word,title,sub)=>'<div class="ys-sechead" id="ys-'+id+'"><span class="ys-letter" aria-hidden="true">'+letter+'</span><div><div class="ys-kicker">'+word+'</div><h3>'+title+'</h3>'+(sub?'<p class="ys-sub">'+sub+'</p>':"")+'</div></div>';
+    const b=s.setup;
+    /* ---------- markup ---------- */
+    let h='<header class="ys-hero"><div class="ys-tag">'+esc(label(key))+' · Persona 03 · Young Seekers · Ages 11–14 · R-I-O</div>'+
+      '<h2 id="pie-ys-title">'+s.title+'</h2><p class="ys-hook">'+s.hook+'</p>'+
+      '<div class="ys-msg"><span class="ys-av" aria-hidden="true">'+esc(String(b.speaker).replace(/^(Lord |Śrī )/,"").charAt(0))+'</span><div><p class="ys-who"><b>'+b.speaker+'</b> <span>→ '+b.listener+' · '+b.place+'</span></p><p class="ys-said">'+b.scene+'</p></div></div>'+
+      (s.line?'<p class="ys-line"><span>Verse line</span> '+s.line+'</p>':"")+
+      '<nav class="ys-jump" aria-label="Lesson parts"><button type="button" data-ys-jump="r">R · Relate</button><button type="button" data-ys-jump="i">I · Inquire</button><button type="button" data-ys-jump="o">O · Own it</button></nav></header>';
+    /* R — Relatability */
+    h+='<section class="ys-part" aria-labelledby="ys-r-h">'+sec("r","R","Relatability","<span id=\"ys-r-h\">This is about your life too</span>","Start where you are. Then decode the verse and check the receipts.");
+    h+='<div class="ys-real"><h4>💬 Real talk</h4><p>'+s.real.scene+'</p><p class="ys-bridge"><b>Where the verse meets it:</b> '+s.real.bridge+'</p></div>';
+    h+='<div class="ys-block"><h4>🔍 Decode the verse</h4><p class="ys-sub">Tap each word to decode it, then star the one that hits hardest for you. Meanings come from Vedabase’s word-for-word list.</p><div class="ys-terms">'+
+      s.words.map((w,i)=>'<div class="ys-term" data-ys-term="'+i+'"><button type="button" class="ys-flip" data-ys-flip="'+i+'" aria-expanded="false"><span lang="sa">'+w.sa+'</span></button><p class="ys-mean" data-ys-mean hidden>'+w.means+'</p><button type="button" class="ys-star" data-ys-star="'+i+'" aria-pressed="false" aria-label="Star '+esc(w.sa)+'">☆</button></div>').join("")+
+      '</div><p class="ys-fb" data-ys-gfb role="status"></p></div>';
+    h+='<aside class="ys-receipts" aria-label="What Śrīla Prabhupāda explains"><h4>🧾 Receipts · what Śrīla Prabhupāda actually says</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+='<div class="ys-block ys-signal"><h4>📡 Signal check</h4><p class="ys-sub">Your radar for fake is sharp. One of these is a real receipt from this verse; the other two are noise. Which is real?</p><div class="ys-opts" role="group" aria-label="Signal or noise">'+
+      perm(s.signal.opts.length,2).map(o=>'<button type="button" class="ys-opt" data-ys-sig="'+o+'">'+s.signal.opts[o]+'</button>').join("")+'</div><p class="ys-fb" data-ys-sfb role="status"></p><p class="ys-why" data-ys-swhy hidden>'+s.signal.why+'</p></div>';
+    h+='</section>';
+    /* I — Identity Inquiry */
+    h+='<section class="ys-part" aria-labelledby="ys-i-h">'+sec("i","I","Identity inquiry","<span id=\"ys-i-h\">Who do you want to be here?</span>","No lectures. Test the choices, then audit yourself honestly.");
+    h+='<div class="ys-block"><h4>🧭 Dilemma decoder</h4><p class="ys-sit">'+s.dilemma.situation+'</p><div class="ys-opts" role="group" aria-label="Choose a path">'+
+      perm(s.dilemma.paths.length,1).map(o=>'<button type="button" class="ys-opt" data-ys-dd="'+o+'">'+s.dilemma.paths[o].t+'</button>').join("")+'</div><div class="ys-out" data-ys-dout role="status"></div><p class="ys-take" data-ys-dtake hidden><b>The verse’s angle:</b> '+s.dilemma.takeaway+'</p></div>';
+    h+='<div class="ys-block"><h4>📊 Clout audit</h4><p class="ys-sub">Be honest: how true is each one for you right now? Only you can see this.</p>'+
+      s.audit.items.map((it,i)=>'<div class="ys-aud" data-ys-aud="'+i+'"><p class="ys-stmt">“'+it.s+'”</p><div class="ys-scale" role="group" aria-label="How true for me">'+RATE.map((r,n)=>'<button type="button" data-ys-rate="'+i+'" data-n="'+n+'" aria-pressed="false">'+r+'</button>').join("")+'</div><p class="ys-ins" data-ys-ins hidden><b>Anchor check:</b> '+it.insight+'</p></div>').join("")+
+      '<label class="ys-ask"><span>'+s.audit.question+'</span><textarea data-ys-ask rows="3" placeholder="Write it for yourself. Nobody else sees this."></textarea></label></div>';
+    h+='</section>';
+    /* O — Ownership */
+    h+='<section class="ys-part" aria-labelledby="ys-o-h">'+sec("o","O","Ownership","<span id=\"ys-o-h\">Make it yours</span>","Map it to your world, run the sound swap, and do one real thing.");
+    h+='<div class="ys-block"><h4>🌐 Ecosystem map</h4><p class="ys-sub">'+s.eco.theme+' Write one short line for at least three circles.</p><div class="ys-eco"><div class="ys-core">'+esc(label(key))+'<br><small>'+s.title+'</small></div>'+
+      ECO.map(([k,l])=>'<label class="ys-node ys-'+k+'"><b>'+l+'</b><span>'+s.eco[k]+'</span><input type="text" maxlength="140" data-ys-eco="'+k+'" placeholder="My line…"></label>').join("")+
+      '</div><p class="ys-fb" data-ys-ecocount role="status"></p><button type="button" class="ys-btn ys-ghost ys-small" data-ys-ecocopy>Copy my map</button></div>';
+    h+='<div class="ys-block ys-vibe"><h4>🎧 Vibe Shift · 7-day sound swap</h4><p>This week’s swap: turn down <b>'+s.vibe.out+'</b> and turn up <b>'+s.vibe.in+'</b>. '+s.vibe.why+'</p>'+
+      '<p class="ys-sub">Each day you do your swap (about 10 minutes), log how settled you feel afterwards. Volume low, with a grown-up’s OK, and stop any time.</p>'+
+      '<div class="ys-calm" role="group" aria-label="How settled do I feel today">'+CALM.map((c,n)=>'<button type="button" data-ys-calm="'+(n+1)+'" aria-pressed="false">'+(n+1)+' · '+c+'</button>').join("")+'</div>'+
+      '<button type="button" class="ys-btn" data-ys-today>✔ I did my swap today</button><p class="ys-fb" data-ys-vfb role="status"></p>'+
+      '<div class="ys-week" role="group" aria-label="This week’s swap days"></div></div>';
+    h+='<div class="ys-block"><h4>✅ Own it · your action</h4><p class="ys-sub">Pick how you’ll do it. Same idea, your setting.</p><div class="ys-modes" role="group" aria-label="Choose a setting">'+
+      MODES.map(([k,l])=>'<button type="button" data-ys-mode="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
+      '<p class="ys-task" data-ys-task role="status">Choose a setting to see your action.</p>'+
+      '<label class="ys-field"><span>When will you do it?</span><input type="text" maxlength="80" data-ys-when placeholder="For example: Thursday after school"></label>'+
+      '<label class="ys-check"><input type="checkbox" data-ys-done> I did it</label><p class="ys-fb" data-ys-ofb role="status"></p>'+
+      '<label class="ys-field"><span>What did you notice?</span><textarea data-ys-noticed rows="2" maxlength="400"></textarea></label>'+
+      '<label class="ys-field"><span>My takeaway, in one line of my own</span><input type="text" maxlength="140" data-ys-take placeholder="I own this: …"></label>'+
+      '<div class="ys-card" data-ys-takecard hidden></div></div>';
+    h+='<div class="ys-block ys-log"><h4>📈 Seeker log</h4><ul class="ys-checks">'+
+      ["Decode every word","Pass the signal check","Decode the dilemma","Finish the clout audit","Map three circles or more","Own your action"].map((t,i)=>'<li data-ys-c'+(i+1)+'>'+t+'</li>').join("")+'</ul>'+
+      '<p class="ys-closed" data-ys-closed hidden>'+s.badge+'</p>'+
+      '<div class="ys-stats"><div><b data-ys-s1></b> lessons owned</div><div><b data-ys-s2></b> swap days this week</div></div>'+
+      '<div class="ys-nav">'+(prev?'<button type="button" class="ys-btn ys-ghost" data-ys-go="'+prev+'">◀ '+esc(label(prev))+'</button>':'')+
+      (next?'<button type="button" class="ys-btn ys-ghost" data-ys-go="'+next+'">'+esc(label(next))+' ▶</button>':(key==="bg/18/78"?'<small>🎉 You reached the end of the Bhagavad-gītā. Respect, Young Seeker.</small>':'<small>More Young Seekers lessons are on the way.</small>'))+'</div></div>';
+    h+='</section>';
+    h+='<div class="ys-note"><h3>For parents & mentors</h3>'+s.note.paras.map(p=>'<p>'+p+'</p>').join("")+'<p><a href="'+s.source+'" target="_blank" rel="noopener">Read the original verse, word meanings, translation and purport on Vedabase ↗</a></p><small>No microphone, account or AI service is needed. Progress stays in this browser when storage is available.</small></div>';
+    root.innerHTML=h;
+
+    /* ---------- behaviour ---------- */
+    const setMsg=(el,t)=>{if(el)el.textContent=t};
+    const tick=(n,on)=>{const li=q("[data-ys-c"+n+"]");if(li)li.classList.toggle("ok",!!on)};
+    const doneFlags=()=>[st.g.flip.length>=s.words.length,!!st.sig.done,!!st.dd.done,Object.keys(st.ca.r).length>=s.audit.items.length,ecoCount()>=3,!!(st.own.done&&st.own.mode)];
+    const ecoCount=()=>ECO.filter(([k])=>typeof st.eco[k]==="string"&&st.eco[k].trim()).length;
+    function refresh(){
+      const f=doneFlags();f.forEach((v,i)=>tick(i+1,v));
+      const all=f.every(Boolean);const owned=store.get(G.owned,{});
+      if(all&&!owned[key]){owned[key]=1;store.set(G.owned,owned)}
+      q("[data-ys-closed]").hidden=!all;
+      q("[data-ys-s1]").textContent=String(Object.keys(store.get(G.owned,{})).length);
+      const V=vibe();const wk=weekDays().map(dstr);q("[data-ys-s2]").textContent=wk.filter(d=>V.days[d]&&V.days[d].done).length+"/7";
+    }
+    /* decode words */
+    const drawWords=()=>{s.words.forEach((w,i)=>{const box=q('[data-ys-term="'+i+'"]');const on=st.g.flip.includes(i);box.classList.toggle("open",on);box.querySelector("[data-ys-mean]").hidden=!on;box.querySelector("[data-ys-flip]").setAttribute("aria-expanded",on?"true":"false");
+      const star=box.querySelector("[data-ys-star]");const isS=st.g.star===i;star.textContent=isS?"★":"☆";star.setAttribute("aria-pressed",isS?"true":"false")});
+      const n=st.g.flip.length;setMsg(q("[data-ys-gfb]"),n>=s.words.length?(typeof st.g.star==="number"?"All decoded. You starred “"+s.words[st.g.star].sa+"”: keep that word with you this week.":"All decoded. Now star the one that hits hardest."):n+" of "+s.words.length+" decoded.")};
+    qa("[data-ys-flip]").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.ysFlip;if(!st.g.flip.includes(i))st.g.flip.push(i);save();drawWords();refresh()}));
+    qa("[data-ys-star]").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.ysStar;if(!st.g.flip.includes(i)){setMsg(q("[data-ys-gfb]"),"Decode that word first, then star it.");return}st.g.star=st.g.star===i?null:i;save();drawWords()}));
+    /* signal check: option 0 is the real receipt */
+    const drawSig=()=>{st.sig.tried.forEach(o=>{const bt=q('[data-ys-sig="'+o+'"]');if(bt){bt.disabled=true;bt.classList.add(o===0?"good":"bad")}});
+      if(st.sig.done){qa("[data-ys-sig]").forEach(bt=>bt.disabled=true);q("[data-ys-swhy]").hidden=false;setMsg(q("[data-ys-sfb]"),st.sig.tried.length===1?"Signal found on the first try. That radar works.":"Signal found. Noise often sounds confident, so check the source.")}};
+    qa("[data-ys-sig]").forEach(bt=>bt.addEventListener("click",()=>{const o=+bt.dataset.ysSig;if(st.sig.done)return;if(!st.sig.tried.includes(o))st.sig.tried.push(o);
+      if(o===0)st.sig.done=true;else setMsg(q("[data-ys-sfb]"),"That’s noise. It sounds plausible, but it isn’t what this verse or purport says. Try again.");save();drawSig();refresh()}));
+    /* dilemma: path 0 is the one the verse supports */
+    const drawDD=()=>{const out=q("[data-ys-dout]");const last=st.dd.tried[st.dd.tried.length-1];
+      st.dd.tried.forEach(o=>{const bt=q('[data-ys-dd="'+o+'"]');if(bt){bt.disabled=true;bt.classList.add(o===0?"good":"bad")}});
+      if(typeof last==="number"&&s.dilemma.paths[last]){out.innerHTML='<p><b>'+(last===0?"This path:":"What happens:")+'</b> '+s.dilemma.paths[last].out+'</p>'+(last===0?"":'<p class="ys-hint">Try another path.</p>')}
+      if(st.dd.done){qa("[data-ys-dd]").forEach(bt=>bt.disabled=true);q("[data-ys-dtake]").hidden=false}};
+    qa("[data-ys-dd]").forEach(bt=>bt.addEventListener("click",()=>{const o=+bt.dataset.ysDd;if(st.dd.done)return;if(!st.dd.tried.includes(o))st.dd.tried.push(o);if(o===0)st.dd.done=true;save();drawDD();refresh()}));
+    /* clout audit */
+    const drawAud=()=>{s.audit.items.forEach((_,i)=>{const v=st.ca.r[i];const box=q('[data-ys-aud="'+i+'"]');box.querySelectorAll("[data-ys-rate]").forEach(bt=>{const on=+bt.dataset.n===v;bt.setAttribute("aria-pressed",on?"true":"false");bt.classList.toggle("on",on)});box.querySelector("[data-ys-ins]").hidden=typeof v!=="number"})};
+    qa("[data-ys-rate]").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.ysRate,n=+bt.dataset.n;st.ca.r[i]=n;save();drawAud();refresh()}));
+    const ask=q("[data-ys-ask]");ask.value=typeof st.ca.ask==="string"?st.ca.ask:"";ask.addEventListener("input",()=>{st.ca.ask=ask.value.slice(0,1200);save()});
+    /* ecosystem */
+    const drawEco=()=>{const n=ecoCount();setMsg(q("[data-ys-ecocount]"),n+" of 4 circles mapped"+(n>=3?". Your verse now has a home in your world.":"."))};
+    qa("[data-ys-eco]").forEach(inp=>{const k=inp.dataset.ysEco;inp.value=typeof st.eco[k]==="string"?st.eco[k]:"";inp.addEventListener("input",()=>{st.eco[k]=inp.value.slice(0,140);save();drawEco();refresh()})});
+    q("[data-ys-ecocopy]").addEventListener("click",()=>{const t=label(key)+" · "+s.title.replace(/<[^>]*>/g,"")+"\n"+ECO.map(([k,l])=>l+": "+(st.eco[k]||"")).join("\n");
+      try{navigator.clipboard.writeText(t).then(()=>setMsg(q("[data-ys-ecocount]"),"Map copied."),()=>setMsg(q("[data-ys-ecocount]"),"Copy didn’t work here. Select the lines instead."))}catch{setMsg(q("[data-ys-ecocount]"),"Copy didn’t work here. Select the lines instead.")}});
+    /* vibe shift (global week log) */
+    function vibe(){const v=store.get(G.vibe,{});if(!v.days||typeof v.days!=="object"||Array.isArray(v.days))v.days={};return v}
+    let calmPick=null;
+    const drawVibe=()=>{const V=vibe(),today=dstr(new Date()),t=V.days[today];
+      qa("[data-ys-calm]").forEach(bt=>{const n=+bt.dataset.ysCalm;const on=(calmPick!=null?calmPick:(t&&t.calm))===n;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      q(".ys-week").innerHTML=weekDays().map((d,i)=>{const e=V.days[dstr(d)];return '<span class="'+(e&&e.done?"on":"")+'" role="img" aria-label="'+DAYN[i]+': '+(e&&e.done?"swapped"+(e.calm?", settled "+e.calm+" of 5":""):"not yet")+'">'+DAYN[i]+(e&&e.calm?'<small>'+e.calm+'</small>':"")+'</span>'}).join("")};
+    qa("[data-ys-calm]").forEach(bt=>bt.addEventListener("click",()=>{calmPick=+bt.dataset.ysCalm;const V=vibe(),today=dstr(new Date());if(V.days[today]){V.days[today].calm=calmPick;store.set(G.vibe,V)}drawVibe()}));
+    q("[data-ys-today]").addEventListener("click",()=>{const V=vibe(),today=dstr(new Date());const prevE=V.days[today]||{};V.days[today]={done:true,calm:calmPick!=null?calmPick:(prevE.calm||null)};
+      const keep=new Set(weekDays().map(dstr).concat(Object.keys(V.days).sort().slice(-60)));Object.keys(V.days).forEach(k=>{if(!keep.has(k))delete V.days[k]});store.set(G.vibe,V);
+      setMsg(q("[data-ys-vfb]"),V.days[today].calm?"Logged. Settled level today: "+V.days[today].calm+" of 5.":"Logged. Tap a number to note how settled you feel.");drawVibe();refresh()});
+    /* own it */
+    const T={solo:s.own.solo,squad:s.own.squad,family:s.own.family};
+    const drawOwn=()=>{qa("[data-ys-mode]").forEach(bt=>{const on=bt.dataset.ysMode===st.own.mode;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      q("[data-ys-task]").innerHTML=st.own.mode&&T[st.own.mode]?'<b>Your action:</b> '+T[st.own.mode]:"Choose a setting to see your action.";
+      q("[data-ys-done]").checked=!!st.own.done;
+      const tk=q("[data-ys-takecard]");const tv=typeof st.own.take==="string"?st.own.take.trim():"";tk.hidden=!tv;tk.textContent=tv?"🪪 My takeaway · "+label(key)+": "+tv:""};
+    qa("[data-ys-mode]").forEach(bt=>bt.addEventListener("click",()=>{st.own.mode=bt.dataset.ysMode;save();drawOwn();refresh()}));
+    const when=q("[data-ys-when]"),noticed=q("[data-ys-noticed]"),take=q("[data-ys-take]");
+    when.value=typeof st.own.when==="string"?st.own.when:"";noticed.value=typeof st.own.noticed==="string"?st.own.noticed:"";take.value=typeof st.own.take==="string"?st.own.take:"";
+    when.addEventListener("input",()=>{st.own.when=when.value.slice(0,80);save()});noticed.addEventListener("input",()=>{st.own.noticed=noticed.value.slice(0,400);save()});
+    take.addEventListener("input",()=>{st.own.take=take.value.slice(0,140);save();drawOwn()});
+    q("[data-ys-done]").addEventListener("change",e=>{if(e.target.checked&&!st.own.mode){e.target.checked=false;setMsg(q("[data-ys-ofb]"),"Pick a setting first, so you know exactly what you’re doing.");return}
+      st.own.done=e.target.checked;save();setMsg(q("[data-ys-ofb]"),st.own.done?"Owned. That counts more than any like.":"");drawOwn();refresh()});
+    /* nav */
+    qa("[data-ys-jump]").forEach(bt=>bt.addEventListener("click",()=>{const t=q("#ys-"+bt.dataset.ysJump);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})}));
+    qa("[data-ys-go]").forEach(bt=>bt.onclick=()=>{const [,c,v]=bt.dataset.ysGo.split("/");if(typeof setVerse==="function")setVerse("bg",[c,v],true);else location.hash="bg-"+c+"-"+v});
+    drawWords();drawSig();drawDD();drawAud();drawEco();drawVibe();drawOwn();refresh();
+  }
+  function bind(root){
+    if(!root)return;const key=root.dataset.ysKey;
+    load(key).then(s=>{if(root.isConnected)render(root,Object.assign({key},s))}).catch(()=>{if(root.isConnected)root.innerHTML='<p class="ys-load" role="status">This lesson could not load. Check your connection and refresh the page.</p>'});
+  }
+  return {define,bind,html,chip,match,DONE};
+})();
