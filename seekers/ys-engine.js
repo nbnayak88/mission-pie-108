@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="18",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="19",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -229,7 +229,20 @@ window.PIE_SEEKERS=(function(){
     "bg/5/25":"The Best Help",
     "bg/5/26":"Thinking of Them From Far",
     "bg/5/27-28":"Free From Fear, Anger and Grabbing",
-    "bg/5/29":"Chapter 5 Recap: The Peace Formula"
+    "bg/5/29":"Chapter 5 Recap: The Peace Formula",
+    "bg/6/1":"The Real Yogī Shows Up",
+    "bg/6/2":"Two Names, One Treasure",
+    "bg/6/3":"The Yoga Ladder",
+    "bg/6/4":"Already Full",
+    "bg/6/5":"Friend or Enemy?",
+    "bg/6/6":"Win Your Mind",
+    "bg/6/7":"Steady in Sun and Rain",
+    "bg/6/8":"From Map to Journey",
+    "bg/6/9":"The Fair Referee",
+    "bg/6/10":"Your Quiet Kṛṣṇa Space",
+    "bg/6/11-12":"The Right Seat",
+    "bg/6/13-14":"Unafraid",
+    "bg/6/15":"Where Yoga Leads"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
