@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="7",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="8",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -73,7 +73,22 @@ window.PIE_SEEKERS=(function(){
     "bg/2/24":"Souls Everywhere",
     "bg/2/25":"Invisible but Real",
     "bg/2/26":"Kṛṣṇa Answers Every “What If”",
-    "bg/2/27":"Accept and Act"
+    "bg/2/27":"Accept and Act",
+    "bg/2/28":"Built Up, Packed Away",
+    "bg/2/29":"Mind-Blown by the Soul",
+    "bg/2/30":"Every Body Has Someone Inside",
+    "bg/2/31":"Your Duty, No Wobbling",
+    "bg/2/32":"A Lucky Chance to Help",
+    "bg/2/33":"Earned, Not Posted",
+    "bg/2/34":"Courage With a Friend",
+    "bg/2/35":"Kindness or Fear?",
+    "bg/2/36":"Words That Shouldn’t Be Said",
+    "bg/2/37":"Win or Learn",
+    "bg/2/38":"Do It for Kṛṣṇa",
+    "bg/2/39":"Untying the Knots",
+    "bg/2/40":"Nothing Is Wasted",
+    "bg/2/41":"Water the Root",
+    "bg/2/42-43":"Pretty Isn’t Always Good"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
