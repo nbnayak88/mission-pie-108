@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="5",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="6",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -46,7 +46,21 @@ window.PIE_ACHIEVERS=(function(){
     "bg/1/43":"How Do You Actually Know?",
     "bg/1/44":"Stop Before You Start",
     "bg/1/45":"Soft Heart, Unfinished Thinking",
-    "bg/1/46":"Chapter 1 Debrief: Sitting Down to Listen"
+    "bg/1/46":"Chapter 1 Debrief: Sitting Down to Listen",
+    "bg/2/1":"Rescue the Swimmer, Not the Shirt",
+    "bg/2/2":"Who Is Actually Speaking?",
+    "bg/2/3":"Uttiṣṭha: Stand Up",
+    "bg/2/4":"Respect Under Pressure",
+    "bg/2/5":"Teachers Who Lost Their Way",
+    "bg/2/6":"When Both Options Look Bad",
+    "bg/2/7":"The Moment You Ask for Help",
+    "bg/2/8":"What Success Can’t Solve",
+    "bg/2/9":"Silence Before the Turn",
+    "bg/2/10":"The Smile of a Friend Turned Teacher",
+    "bg/2/11":"Learned Words, Missing Knowledge",
+    "bg/2/12":"Never Not Existing",
+    "bg/2/13":"Same Self, Changing Body",
+    "bg/2/14":"Weather Doesn’t Cancel Duty"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
