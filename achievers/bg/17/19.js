@@ -56,8 +56,8 @@ PIE_ACHIEVERS.define("bg/17/19",{
   "situation": "You feel you should punish yourself.",
   "opts": [
    "Choose a kind practice and talk to a trusted adult right away.",
-   "Hurt yourself.",
-   "Hide it."
+   "Keep being harsh on yourself.",
+   "Keep it to yourself."
   ],
   "verdict": "Kṛṣṇa’s way is kind and safe."
  },
