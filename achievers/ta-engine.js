@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="10",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="11",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -137,7 +137,30 @@ window.PIE_ACHIEVERS=(function(){
     "bg/3/17":"Full From Within",
     "bg/3/18":"No Outside Approval Needed",
     "bg/3/19":"Duty Without the Clinging",
-    "bg/3/20":"Someone Is Learning From You"
+    "bg/3/20":"Someone Is Learning From You",
+    "bg/3/21":"Leaders Are Copied",
+    "bg/3/22":"Nothing to Gain, Still Working",
+    "bg/3/23":"Careful Because Others Copy",
+    "bg/3/24":"Follow, Don’t Imitate",
+    "bg/3/25":"Same Action, Different Heart",
+    "bg/3/26":"Don’t Shake People Up",
+    "bg/3/27":"Who Really Did It?",
+    "bg/3/28":"Knowing Which Work Is Which",
+    "bg/3/29":"Patience With People Still Asleep",
+    "bg/3/30":"Like a Cashier Counting Millions",
+    "bg/3/31":"Faith Beats Perfection",
+    "bg/3/32":"How Envy Blocks the Path",
+    "bg/3/33":"You Can’t Repress Your Nature",
+    "bg/3/34":"Likes and Dislikes Aren’t the Boss",
+    "bg/3/35":"Your Own Part, Even Imperfectly",
+    "bg/3/36":"Why Do I Do What I Don’t Want To?",
+    "bg/3/37":"The Real Enemy: Selfish Wanting",
+    "bg/3/38":"Clean the Mirror",
+    "bg/3/39":"A Fire That’s Never Full",
+    "bg/3/40":"Where the Enemy Hides",
+    "bg/3/41":"Stop It Early",
+    "bg/3/42":"The Ladder Inside You",
+    "bg/3/43":"Chapter 3 Debrief: Spiritual Strength"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
