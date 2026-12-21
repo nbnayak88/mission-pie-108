@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="47",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="48",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -652,7 +652,19 @@ window.PIE_SEEKERS=(function(){
     "bg/18/63":"The Invitation",
     "bg/18/64":"The Best-Friend Letter",
     "bg/18/65":"Four Moves of Love",
-    "bg/18/66":"The Safety Net"
+    "bg/18/66":"The Safety Net",
+    "bg/18/67":"The Treasure Case",
+    "bg/18/68":"The Story Chain",
+    "bg/18/69":"Kṛṣṇa’s Favourite Messenger",
+    "bg/18/70":"Study as an Offering",
+    "bg/18/71":"The Listening Gift",
+    "bg/18/72":"The Thumbs-Up Check",
+    "bg/18/73":"Found the Lost Key",
+    "bg/18/74":"A Sky Full of Stars",
+    "bg/18/75":"The Live Broadcast",
+    "bg/18/76":"The Song That Gets Sweeter",
+    "bg/18/77":"The Kaleidoscope",
+    "bg/18/78":"Wherever Kṛṣṇa Is: Chapter 18 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
