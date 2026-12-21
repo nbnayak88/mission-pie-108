@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="22",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="23",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -286,7 +286,22 @@ window.PIE_SEEKERS=(function(){
     "bg/7/12":"Above the Weather",
     "bg/7/13":"Behind the Costume",
     "bg/7/14":"Three Strong Ropes",
-    "bg/7/15":"Four Traps"
+    "bg/7/15":"Four Traps",
+    "bg/7/16":"Four Reasons to Knock",
+    "bg/7/17":"Dear Both Ways",
+    "bg/7/18":"Every Visitor Is Great",
+    "bg/7/19":"Vāsudeva Is Everything",
+    "bg/7/20":"Go Straight to the King",
+    "bg/7/21":"Free to Choose",
+    "bg/7/22":"One Sender",
+    "bg/7/23":"Feed the Stomach",
+    "bg/7/24":"His Form Is Forever",
+    "bg/7/25":"The Curtain Lifts for Love",
+    "bg/7/26":"He Knows Past, Present and Future",
+    "bg/7/27":"Off the Seesaw",
+    "bg/7/28":"A Steady Promise",
+    "bg/7/29":"The Soul Never Gets Old",
+    "bg/7/30":"Chapter 7 Recap: Knowing Kṛṣṇa Always"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
