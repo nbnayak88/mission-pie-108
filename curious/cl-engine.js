@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="75",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="78",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -665,7 +665,7 @@ window.PIE_CURIOUS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is",
-    "sb/3/3/1":"The Son Who Ended the Worry","sb/3/3/2":"The Student Who Heard It Once"
+    "sb/3/3/1":"The Son Who Ended the Worry","sb/3/3/2":"The Student Who Heard It Once","sb/3/3/3":"The Letter Kṛṣṇa Answered","sb/3/3/4":"The Bull-Taming Challenge","sb/3/3/5":"The Flower Tree From Heaven"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -718,7 +718,7 @@ window.PIE_CURIOUS=(function(){
       s.words.map((w,i)=>{const tiles=w.tiles.concat(w.extra||[]);return '<div class="cl-word" data-cl-word="'+i+'"><p class="cl-clue"><b>Clue:</b> '+w.clue+'</p><div class="cl-slots" aria-live="polite">'+w.tiles.map(()=>'<span class="cl-slot">?</span>').join("")+'</div>'+
         '<div class="cl-tiles" role="group" aria-label="Sound pieces">'+perm(tiles.length,i+2).map(t=>'<button type="button" class="cl-tile" data-cl-tile="'+t+'" lang="sa">'+tiles[t]+'</button>').join("")+'</div>'+
         '<p class="cl-wmsg" data-cl-wmsg role="status"></p><button type="button" class="cl-btn cl-ghost cl-small" data-cl-wreset>Start this word again</button></div>'}).join("")+'</div></div>';
-    h+='<aside class="cl-decoder" aria-label="What Śrīla Prabhupāda explains"><h4>📜 Purport Decoder · what Śrīla Prabhupāda explains</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+='<aside class="cl-decoder" aria-label="What Śrīla Prabhupāda explains"><h4>'+(s.purport.head||"📜 Purport Decoder · what Śrīla Prabhupāda explains")+'</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
     h+=anc(s.anchors.c)+'</section>';
     /* A — Application */
     const D=s.battle||Object.assign({type:"duel"},s.duel),BT={duel:["Logic Duel","Reasons found"],detective:["Detective Case","Cases solved"],chain:["Cause and Effect Chain","Chains built"]}[D.type]||["Logic Battle","Steps done"];

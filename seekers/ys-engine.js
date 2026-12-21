@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="53",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="56",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -665,7 +665,7 @@ window.PIE_SEEKERS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is: Chapter 18 Recap",
-    "sb/3/3/1":"Showing Up for Your Parents","sb/3/3/2":"Learning That Says Thank You"
+    "sb/3/3/1":"Showing Up for Your Parents","sb/3/3/2":"Learning That Says Thank You","sb/3/3/3":"Speak Up, Be Heard","sb/3/3/4":"Pride Breaks, Grace Wins","sb/3/3/5":"Anger Makes You Blind"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -718,7 +718,7 @@ window.PIE_SEEKERS=(function(){
     h+='<div class="ys-block"><h4>🔍 Decode the verse</h4><p class="ys-sub">Tap each word to decode it, then star the one that hits hardest for you. Meanings come from Vedabase’s word-for-word list.</p><div class="ys-terms">'+
       s.words.map((w,i)=>'<div class="ys-term" data-ys-term="'+i+'"><button type="button" class="ys-flip" data-ys-flip="'+i+'" aria-expanded="false"><span lang="sa">'+w.sa+'</span></button><p class="ys-mean" data-ys-mean hidden>'+w.means+'</p><button type="button" class="ys-star" data-ys-star="'+i+'" aria-pressed="false" aria-label="Star '+esc(w.sa)+'">☆</button></div>').join("")+
       '</div><p class="ys-fb" data-ys-gfb role="status"></p></div>';
-    h+='<aside class="ys-receipts" aria-label="What Śrīla Prabhupāda explains"><h4>🧾 Receipts · what Śrīla Prabhupāda actually says</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+='<aside class="ys-receipts" aria-label="What Śrīla Prabhupāda explains"><h4>'+(s.purport.head||"🧾 Receipts · what Śrīla Prabhupāda actually says")+'</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A simple retelling of the purport, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
     h+='<div class="ys-block ys-signal"><h4>📡 Signal check</h4><p class="ys-sub">Your radar for fake is sharp. One of these is a real receipt from this verse; the other two are noise. Which is real?</p><div class="ys-opts" role="group" aria-label="Signal or noise">'+
       perm(s.signal.opts.length,2).map(o=>'<button type="button" class="ys-opt" data-ys-sig="'+o+'">'+s.signal.opts[o]+'</button>').join("")+'</div><p class="ys-fb" data-ys-sfb role="status"></p><p class="ys-why" data-ys-swhy hidden>'+s.signal.why+'</p></div>';
     h+='</section>';

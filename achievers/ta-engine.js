@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="32",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="35",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -665,7 +665,7 @@ window.PIE_ACHIEVERS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is",
-    "sb/3/3/1":"The Worthy Son Test","sb/3/3/2":"The Gratitude Ledger"
+    "sb/3/3/1":"The Worthy Son Test","sb/3/3/2":"The Gratitude Ledger","sb/3/3/3":"Who Gets to Choose?","sb/3/3/4":"Meet the Bar, Drop the Ego","sb/3/3/5":"The Misjudgement"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
@@ -749,7 +749,7 @@ window.PIE_ACHIEVERS=(function(){
     h+='<div class="ta-block"><h4>🔐 Concept lock</h4><p class="ta-sub">Match each Sanskrit word to its meaning, then lock it in. Meanings come from Vedabase’s word-for-word list.</p><div class="ta-locks">'+
       s.words.map((w,i)=>'<div class="ta-lock" data-ta-lock="'+i+'"><label><span lang="sa">'+w.sa+'</span><select data-ta-sel="'+i+'" aria-label="Meaning of '+esc(w.sa)+'"><option value="">Choose a meaning…</option>'+meanOrder.map(j=>'<option value="'+j+'">'+esc(s.words[j].means)+'</option>').join("")+'</select></label><button type="button" class="ta-btn ta-small" data-ta-try="'+i+'">Lock</button><span class="ta-lk" data-ta-lk aria-hidden="true"></span></div>').join("")+
       '</div><p class="ta-fb" data-ta-lockfb role="status"></p></div>';
-    h+='<aside class="ta-source" aria-label="What Śrīla Prabhupāda explains"><h4>📚 Primary source · Śrīla Prabhupāda’s purport</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A summary in plain words, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+='<aside class="ta-source" aria-label="What Śrīla Prabhupāda explains"><h4>'+(s.purport.head||"📚 Primary source · Śrīla Prabhupāda’s purport")+'</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A summary in plain words, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
     h+='<div class="ta-block"><h4>⚖️ Cross-examination</h4><p class="ta-obj"><span>The objection</span>“'+s.cross.objection+'”</p>'+
       '<label class="ta-field"><span>Your rebuttal. Write it before you look.</span><textarea data-ta-reb rows="3" maxlength="800" placeholder="Here is why that doesn’t hold…"></textarea></label>'+
       '<button type="button" class="ta-btn" data-ta-reveal disabled>Reveal the purport’s angle</button><p class="ta-fb" data-ta-cxfb role="status"></p>'+
