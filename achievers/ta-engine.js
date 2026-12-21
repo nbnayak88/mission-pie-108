@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="6",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="7",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -60,7 +60,23 @@ window.PIE_ACHIEVERS=(function(){
     "bg/2/11":"Learned Words, Missing Knowledge",
     "bg/2/12":"Never Not Existing",
     "bg/2/13":"Same Self, Changing Body",
-    "bg/2/14":"Weather Doesn’t Cancel Duty"
+    "bg/2/14":"Weather Doesn’t Cancel Duty",
+    "bg/2/15":"Equal in Wins and Losses",
+    "bg/2/16":"Two Kinds of Real",
+    "bg/2/17":"Consciousness Is the Clue",
+    "bg/2/18":"Temporary Container, Priceless Contents",
+    "bg/2/19":"Knowledge Never Licenses Harm",
+    "bg/2/20":"Unborn, Unchanging, You",
+    "bg/2/21":"Knowledge Decides the Use",
+    "bg/2/22":"New Clothes, Same Wearer",
+    "bg/2/23":"Untouchable Core",
+    "bg/2/24":"Souls Everywhere You Look",
+    "bg/2/25":"Invisible, Not Imaginary",
+    "bg/2/26":"Even on Your Terms",
+    "bg/2/27":"Accept What You Can’t Change",
+    "bg/2/28":"From Unseen to Seen to Unseen",
+    "bg/2/29":"Amazing, If You Look",
+    "bg/2/30":"The Lesson on the Soul, Concluded"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
