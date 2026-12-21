@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="15",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="16",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -248,7 +248,30 @@ window.PIE_ACHIEVERS=(function(){
     "bg/6/18":"Every Sense With a Job",
     "bg/6/19":"A Flame in Still Air",
     "bg/6/20-23":"The Treasure Nothing Can Take",
-    "bg/6/24":"Determined Like the Sparrow"
+    "bg/6/24":"Determined Like the Sparrow",
+    "bg/6/25":"Step by Step, by Conviction",
+    "bg/6/26":"Bring It Back, Every Time",
+    "bg/6/27":"Calm Beyond Passion",
+    "bg/6/28":"In Touch with the Supreme",
+    "bg/6/29":"Seeing Kṛṣṇa in Everyone",
+    "bg/6/30":"Never Lost",
+    "bg/6/31":"One Lord in Every Heart",
+    "bg/6/32":"In Someone Else’s Shoes",
+    "bg/6/33":"“That Sounds Impossible”",
+    "bg/6/34":"Harder Than the Wind",
+    "bg/6/35":"Practice and Letting Go",
+    "bg/6/36":"Fire and Water",
+    "bg/6/37":"What If I Fall Off?",
+    "bg/6/38":"The Little Cloud’s Worry",
+    "bg/6/39":"The Doubt Cutter",
+    "bg/6/40":"Nothing Good Is Ever Lost",
+    "bg/6/41":"A Fresh Start",
+    "bg/6/42":"A Wise Family",
+    "bg/6/43":"Kṛṣṇa Saves Your Progress",
+    "bg/6/44":"Drawn Like a Magnet",
+    "bg/6/45":"The Long Journey Reaches Home",
+    "bg/6/46":"Be a Yogī",
+    "bg/6/47":"The Highest Yogī"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
