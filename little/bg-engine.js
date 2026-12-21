@@ -2,7 +2,7 @@
    One shared engine; each lesson lives in little/bg/CC/V.js and is loaded only when it is opened.
    Lesson files call PIE_GITA.define(key, spec). Scripture paraphrases link to Vedabase; no text is copied. */
 window.PIE_GITA=(()=>{
-  const PERSONA="nep-a",VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
+  const PERSONA="nep-a",VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
   /* Built lessons, in Gita order: key -> title. Add one line per finished lesson. */
   const DONE={
     "bg/1/1":"Sañjaya’s Faraway Eyes",
@@ -661,7 +661,9 @@ window.PIE_GITA=(()=>{
     "bg/18/75":"Hearing Through My Teacher",
     "bg/18/76":"Remembering Again and Again",
     "bg/18/77":"Wonder Again and Again",
-    "bg/18/78":"Wherever Krishna Is: Chapter 18 Recap"
+    "bg/18/78":"Wherever Krishna Is: Chapter 18 Recap",
+    /* Śrīmad-Bhāgavatam lessons: lesson files in little/sb/CC/CC/V.js */
+    "sb/1/1/1":"Where Everything Begins"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];
@@ -670,13 +672,14 @@ window.PIE_GITA=(()=>{
   const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
   const BADGES="pie108.bg.nep-a.badges";
   const badges=()=>{const b=store.get(BADGES,{});return b&&typeof b==="object"?b:{}};
-  const chOf=key=>+key.split("/")[1];
+  const isSB=key=>key.split("/")[0]==="sb";
+  const chOf=key=>isSB(key)?0:+key.split("/")[1];
   const pad=n=>String(n).padStart(2,"0");
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   /* A fixed shuffle that is always a true reordering of 0..n-1. */
   const perm=(n,off=1)=>{const m=[5,7,3,11,1].find(x=>gcd(x,n)===1);return [...Array(n).keys()].map(i=>(i*m+off)%n)};
-  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(x=>pad(x)).join("–")};
-  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const label=key=>{if(isSB(key))return "SB "+key.split("/").slice(1).join(".");const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(x=>pad(x)).join("–")};
+  const file=key=>{if(isSB(key)){const p=key.split("/");return BASE+"sb/"+pad(p[1])+"/"+pad(p[2])+"/"+p[3]+".js?v="+VER}const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
   const order=Object.keys(DONE);
   const match=(key,id)=>id===PERSONA&&Object.prototype.hasOwnProperty.call(DONE,key);
   const chip=(key,id)=>match(key,id)?'<span class="chip ok">✨ '+esc(DONE[key])+' · Play now</span>':"";
@@ -690,10 +693,18 @@ window.PIE_GITA=(()=>{
   function define(key,spec){defs[key]=spec}
   function game(type,impl){games[type]=impl}
   /* ---------- shared blocks ---------- */
+  function sbJourney(key){
+    const b=badges(),p=key.split("/"),same=order.filter(k=>isSB(k)),mine=same.filter(k=>b[k]).length;
+    const idx=same.indexOf(key),prev=same[idx-1],next=same[idx+1];
+    return '<nav class="gljourney" aria-label="Bhāgavatam journey map"><b>🗺️ My Bhāgavatam Journey</b> <small>Canto '+p[1]+', Chapter '+p[2]+' · '+label(key)+' · Bhāgavatam badges earned: <span data-gl-count>'+mine+'</span></small><div class="glnav">'+
+      (prev?'<button type="button" class="l33btn l33ghost" data-gl-go="'+prev+'">◀ '+esc(label(prev))+'</button>':"")+
+      (next?'<button type="button" class="l33btn l33ghost" data-gl-go="'+next+'">'+esc(label(next))+' ▶</button>':'<small>More Bhāgavatam lessons are on the way.</small>')+'</div></nav>';
+  }
   function journey(key){
-    const b=badges(),c=chOf(key),mine=Object.keys(b).filter(k=>b[k]).length;
+    if(isSB(key))return sbJourney(key);
+    const b=badges(),c=chOf(key),mine=Object.keys(b).filter(k=>b[k]&&!isSB(k)).length;
     const stamp=n=>Object.keys(b).filter(k=>b[k]&&chOf(k)===n).length>=CH[n-1];
-    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    const bgo=order.filter(k=>!isSB(k)),idx=bgo.indexOf(key),prev=bgo[idx-1],next=bgo[idx+1];
     return '<nav class="gljourney" aria-label="Gita journey map"><b>🗺️ My Gita Journey</b> <small>Chapter '+c+' of 18 · '+label(key)+' · Gita badges earned: <span data-gl-count>'+mine+'</span></small><ol>'+
       CH.map((_,i)=>'<li class="'+(i+1===c?"glnow":"")+(stamp(i+1)?" glstamp":"")+'" title="Chapter '+(i+1)+(stamp(i+1)?" · stamp earned":"")+'">'+(stamp(i+1)?"✓":i+1)+'</li>').join("")+
       '</ol><small>A green stop is a chapter stamp: earn every badge in that chapter to collect it.</small><div class="glnav">'+
@@ -718,9 +729,9 @@ window.PIE_GITA=(()=>{
       '<article class="l33card" data-gl-game><div class="l33ey">03 · The Living Nature Walk / Physical Game · 3–5 minutes</div><h3>'+s.game.title+'</h3><p><b>Walk first:</b> '+s.game.walk+' <b>Sitting down?</b> '+s.game.seated+'</p><p><b>Then play:</b> '+s.game.play+'</p>'+(g?g.html(s.game):'<p>This game could not load.</p>')+'<p><b>Ages 3–5:</b> '+s.game.ages35+' <b>Ages 6–8:</b> '+s.game.ages68+'</p>'+anchorP(s.game.anchor)+'</article>'+
       sound(s.sound)+word(s.word)+home(s.home,s)+note(s.note,s);
     const q=sel=>root.querySelector(sel);
-    root.querySelectorAll("[data-gl-go]").forEach(b=>b.onclick=()=>{const [,c,v]=b.dataset.glGo.split("/");if(typeof setVerse==="function")setVerse("bg",[c,v],true);else location.hash="bg-"+c+"-"+v});
-    const api={key:s.key,store:"pie108.bg."+s.key.split("/").slice(1).join(".")+".nep-a."+s.game.type,
-      win(){const b=badges();if(!b[s.key]){b[s.key]=1;store.set(BADGES,b)}const n=q("[data-gl-count]");if(n)n.textContent=Object.keys(badges()).filter(k=>badges()[k]).length}};
+    root.querySelectorAll("[data-gl-go]").forEach(b=>b.onclick=()=>{const [bk,...pp]=b.dataset.glGo.split("/");if(typeof setVerse==="function")setVerse(bk,pp,true);else location.hash=bk+"-"+pp.join("-")});
+    const api={key:s.key,store:"pie108."+s.key.split("/").join(".")+".nep-a."+s.game.type,
+      win(){const b=badges();if(!b[s.key]){b[s.key]=1;store.set(BADGES,b)}const n=q("[data-gl-count]");if(n)n.textContent=Object.keys(badges()).filter(k=>badges()[k]&&isSB(k)===isSB(s.key)).length}};
     if(g)g.bind(q("[data-gl-game]"),s.game,api);
     /* sound drill: three tapped rounds, never claims to hear */
     let r=0;const pr=s.sound.prompts;

@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="79",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="80",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -665,6 +665,7 @@ window.PIE_SEEKERS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is: Chapter 18 Recap",
+    "sb/1/1/1":"Who’s Behind It All?",
     "sb/3/3/1":"Showing Up for Your Parents","sb/3/3/2":"Learning That Says Thank You","sb/3/3/3":"Speak Up, Be Heard","sb/3/3/4":"Pride Breaks, Grace Wins","sb/3/3/5":"Anger Makes You Blind","sb/3/3/6":"Your Circle Shapes You","sb/3/3/7":"The One Who Shows Up","sb/3/3/8":"Fully Present","sb/3/3/9":"What You Inherit, What You Choose","sb/3/3/10":"Share the Spotlight","sb/3/3/11":"The Protector and His Team","sb/3/3/12":"How Quarrels Grow","sb/3/3/13":"Who’s in Your Ear?","sb/3/3/14":"What Makes Life Heavy?","sb/3/3/15":"Clear Head, Calm Heart","sb/3/3/16":"Show the Way","sb/3/3/17":"You Are Not Your Body","sb/3/3/18":"Team Brothers","sb/3/3/19":"Enjoy Without Getting Stuck","sb/3/3/20":"Words Like Nectar","sb/3/3/21":"Make Time for Your People","sb/3/3/22":"Growing Up, Letting Go","sb/3/3/23":"Who’s Really in Control?","sb/3/3/24":"It Was Only a Joke?","sb/3/3/25":"You Don’t See the Whole Story","sb/3/3/26":"Who Do You Owe?","sb/3/3/27":"Who Looks After the Helpers?","sb/3/3/28":"Food With Gratitude"
   };
   const defs={},loading={};
