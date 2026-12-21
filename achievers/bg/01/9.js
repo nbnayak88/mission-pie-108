@@ -3,7 +3,7 @@
 PIE_ACHIEVERS.define("bg/1/9",{
  "title": "Ready to Give Everything for the Wrong Cause",
  "source": "https://vedabase.io/en/library/bg/1/9/",
- "hook": "Many heroes are ready to give their all for Duryodhana. The purport says that choice decided their fate.",
+ "hook": "Many heroes are ready to give their all for Duryodhana. The purport says that choice settled the outcome.",
  "setup": {
   "speaker": "Duryodhana",
   "listener": "Droṇācārya",

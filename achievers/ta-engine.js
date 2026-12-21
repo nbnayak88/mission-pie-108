@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="4",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -22,7 +22,19 @@ window.PIE_ACHIEVERS=(function(){
     "bg/1/12":"The Grandfather Who Knew",
     "bg/1/13":"When Everyone Gets Loud",
     "bg/1/14":"White Horses, Different Sound",
-    "bg/1/15":"Names You Earn"
+    "bg/1/15":"Names You Earn",
+    "bg/1/16-18":"The Tactful Messenger",
+    "bg/1/19":"Same Sound, Two Reactions",
+    "bg/1/20":"The Flag Says Who You Serve",
+    "bg/1/21-22":"Kṛṣṇa Takes the Reins",
+    "bg/1/23":"Know Who You’re Facing",
+    "bg/1/24":"The One Who Conquered Sleep",
+    "bg/1/25":"A Friend Who Reads Your Mind",
+    "bg/1/26":"Familiar Faces Everywhere",
+    "bg/1/27":"Compassion That Overwhelms",
+    "bg/1/28":"Soft-Hearted, Not Weak",
+    "bg/1/29":"Which Kind of Trembling?",
+    "bg/1/30":"Spinning Mind, Real Self-Interest"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
