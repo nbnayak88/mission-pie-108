@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="29",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="30",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -389,7 +389,21 @@ window.PIE_SEEKERS=(function(){
     "bg/10/25":"The Sound Offering",
     "bg/10/26":"Shade, Song and Wisdom",
     "bg/10/27":"The Ocean’s Surprise Gifts",
-    "bg/10/28":"The Endless-Milk Cows"
+    "bg/10/28":"The Endless-Milk Cows",
+    "bg/10/29":"The Endless Serpent and the Fair Rule-Keeper",
+    "bg/10/30":"Brave Prahlāda",
+    "bg/10/31":"Wind, Rāma and Gaṅgā",
+    "bg/10/32":"Winning vs Finding the Truth",
+    "bg/10/33":"The Letter A",
+    "bg/10/34":"Seven Character Jewels",
+    "bg/10/35":"Kṛṣṇa’s Favourite Seasons",
+    "bg/10/36":"Splendour and Victory",
+    "bg/10/37":"Four Great Names",
+    "bg/10/38":"Doing Right, Quiet Time, Wisdom",
+    "bg/10/39":"The Seed of Everything",
+    "bg/10/40":"Just a Sample",
+    "bg/10/41":"The Wow Detector",
+    "bg/10/42":"One Part Holds Everything: Chapter 10 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
