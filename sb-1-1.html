@@ -45,8 +45,8 @@ const copy=(s,m)=>navigator.clipboard.writeText(s).then(()=>toast(m),()=>toast('
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.classList.contains('cp'))copy(b.dataset.u,'Link copied');
 else if(b.classList.contains('sh'))copy(b.dataset.u,'Share link copied');
-else if(b.classList.contains('pall'))copy([...document.querySelectorAll('#p-'+b.dataset.p+' .cp')].map(x=>x.dataset.u).join('\n'),'28 links copied');
-else if(b.id==='all')copy([...document.querySelectorAll('.cp')].map(x=>x.dataset.u).join('\n'),'All 448 links copied');
+else if(b.classList.contains('pall'))copy([...document.querySelectorAll('#p-'+b.dataset.p+' .cp')].map(x=>x.dataset.u).join('\n'),'23 links copied');
+else if(b.id==='all')copy([...document.querySelectorAll('.cp')].map(x=>x.dataset.u).join('\n'),'All 368 links copied');
 else if(b.id==='csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CSV],{type:'text/csv'}));a.download='sb-1-1-all-personas-links.csv';a.click();}});
 </script>
 <!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->
