@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="28",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="29",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -588,7 +588,47 @@ window.PIE_ACHIEVERS=(function(){
     "bg/17/24":"The Start Button",
     "bg/17/25":"Destination Pin: Tat",
     "bg/17/26-27":"The Sat Stamp",
-    "bg/17/28":"Faith Is the Glue"
+    "bg/17/28":"Faith Is the Glue",
+    "bg/18/1":"The Season Finale",
+    "bg/18/2":"Unplug and Hand Over",
+    "bg/18/3":"The Debate Club",
+    "bg/18/4":"The Final Word",
+    "bg/18/5":"The Heart Wash",
+    "bg/18/6":"Duty Without Expectation",
+    "bg/18/7":"Don’t Drop the Baton",
+    "bg/18/8":"The Climbing Wall",
+    "bg/18/9":"Duty in Goodness",
+    "bg/18/10":"Neither Hate Nor Cling",
+    "bg/18/11":"Give Up Fruits, Not Work",
+    "bg/18/12":"No Receipts",
+    "bg/18/13":"Behind the Scenes",
+    "bg/18/14":"The Film Crew",
+    "bg/18/15":"Body, Mind and Speech",
+    "bg/18/16":"Roll the Credits",
+    "bg/18/17":"Free From False Ego",
+    "bg/18/18":"Three Sparks, Three Parts",
+    "bg/18/19":"Three Stations",
+    "bg/18/20":"One Current, Many Bulbs",
+    "bg/18/21":"Covers and Stories",
+    "bg/18/22":"One Puzzle Piece",
+    "bg/18/23":"The Steady Clock",
+    "bg/18/24":"Revving the Engine",
+    "bg/18/25":"The Pause Button",
+    "bg/18/26":"The Marathon Runner",
+    "bg/18/27":"The Rollercoaster Heart",
+    "bg/18/28":"Tomorrow’s Mountain",
+    "bg/18/29":"Navigator and Anchor",
+    "bg/18/30":"The Labelled Map",
+    "bg/18/31":"The Blurry Signpost",
+    "bg/18/32":"Mirror Writing",
+    "bg/18/33":"Deep Roots",
+    "bg/18/34":"The Prize Magnet",
+    "bg/18/35":"The Stuck Song",
+    "bg/18/36":"Chewing the Chewed",
+    "bg/18/37":"Scales Before Songs",
+    "bg/18/38":"The Dizzy Ride",
+    "bg/18/39":"The Couch Magnet",
+    "bg/18/40":"Waves on Every Shore"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
