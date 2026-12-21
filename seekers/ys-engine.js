@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="9",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="10",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -103,7 +103,21 @@ window.PIE_SEEKERS=(function(){
     "bg/2/55":"Full Inside",
     "bg/2/56":"Sun or Storm",
     "bg/2/57":"Steady on the Seesaw",
-    "bg/2/58":"Tortoise Mode"
+    "bg/2/58":"Tortoise Mode",
+    "bg/2/59":"The Higher Taste",
+    "bg/2/60":"When the Pull Is Strong",
+    "bg/2/61":"Every Sense for Kṛṣṇa",
+    "bg/2/62":"The Wanting Chain",
+    "bg/2/63":"Anger Fog",
+    "bg/2/64":"What Would Kṛṣṇa Like?",
+    "bg/2/65":"Happy Heart, Clear Head",
+    "bg/2/66":"The Peace Formula",
+    "bg/2/67":"One Wind Can Turn the Boat",
+    "bg/2/68":"A Sādhaka With Strong Helpers",
+    "bg/2/69":"Awake When Others Sleep",
+    "bg/2/70":"Calm as the Ocean",
+    "bg/2/71":"Change the Want",
+    "bg/2/72":"Chapter 2 Recap: Live in His Kingdom Now"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
