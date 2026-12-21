@@ -13,7 +13,7 @@ PIE_SEEKERS.define("bg/2/42-43",{
  "line": "yām imāṁ puṣpitāṁ vācaṁ pravadanty avipaścitaḥ, “the flowery words spoken by those of small knowledge”",
  "real": {
   "scene": "An advert promises you’ll be happy, popular and attractive if you buy the product. Pretty words, empty promise.",
-  "bridge": "The purport says people are attracted to flowery words about temporary pleasures, like fools attracted to flowers on a poisonous tree."
+  "bridge": "The purport says people are attracted to flowery words about temporary pleasures, like being drawn to flowers on a poisonous tree."
  },
  "words": [
   {
@@ -29,14 +29,14 @@ PIE_SEEKERS.define("bg/2/42-43",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Due to ignorance, some people are attached to the fruitive rituals of the Vedas and think that is their whole purpose.",
-   "Śrīla Prabhupāda compares them to fools attracted to the flowers of poisonous trees.",
+   "Śrīla Prabhupāda compares this to being attracted by the flowers of poisonous trees.",
    "They seek temporary enjoyments and have no faith in liberation.",
    "The wise are not carried away by flowery promises."
   ]
  },
  "signal": {
   "opts": [
-   "Such people are like fools attracted to the flowers of poisonous trees.",
+   "Such attraction is like being drawn to the flowers of poisonous trees.",
    "Śrīla Prabhupāda says flowery promises always lead to liberation.",
    "Puṣpitām means “plain and simple”."
   ],

@@ -29,7 +29,7 @@ PIE_SEEKERS.define("bg/2/32",{
   "intro": "Here we share the purport’s main points for ages 8–11.",
   "points": [
    "Kṛṣṇa corrects Arjuna’s attitude. Arjuna had said he saw no good in doing his duty, but this was due to ignorance.",
-   "Arjuna wanted to give up his specific duty, which for a protector is foolish.",
+   "Arjuna wanted to give up his specific duty, which for a protector is not wise.",
    "The Parāśara-smṛti says a kṣatriya’s duty is to protect citizens from difficulties and to rule on religious principles.",
    "So Arjuna had no reason to refrain from his duty."
   ]

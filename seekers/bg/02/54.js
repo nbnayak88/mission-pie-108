@@ -13,7 +13,7 @@ PIE_SEEKERS.define("bg/2/54",{
  "line": "sthita-prajñasya kā bhāṣā samādhi-sthasya keśava, “what is the language of one of steady wisdom, Keśava?”",
  "real": {
   "scene": "You can tell a lot about someone within a minute of hearing them talk: what they care about, what they’re anxious about.",
-  "bridge": "The purport says a fool is undiscovered until he speaks, and the immediate sign of a Kṛṣṇa conscious person is that he speaks of Kṛṣṇa."
+  "bridge": "The purport says a person’s ignorance stays hidden until they speak, and the immediate sign of a Kṛṣṇa conscious person is that he speaks of Kṛṣṇa."
  },
  "words": [
   {
@@ -36,7 +36,7 @@ PIE_SEEKERS.define("bg/2/54",{
  },
  "signal": {
   "opts": [
-   "Speech is the most important quality; a fool is undiscovered until he speaks.",
+   "Speech is the most important quality; what we are shows as soon as we speak.",
    "Śrīla Prabhupāda says words reveal nothing about a person.",
    "Sthita-prajña means “a person who walks fast”."
   ],
@@ -94,7 +94,7 @@ PIE_SEEKERS.define("bg/2/54",{
  "note": {
   "paras": [
    "In Bhagavad-gītā 2.54, Arjuna asks Kṛṣṇa what the symptoms are of one whose consciousness is merged in transcendence: how does he speak, what is his language, how does he sit and how does he walk?",
-   "In the purport, Śrīla Prabhupāda explains that just as a rich man, a diseased man or a learned man has particular symptoms, a man in Kṛṣṇa consciousness has specific symptoms in talking, walking, thinking and feeling, which can be known from the Bhagavad-gītā. Speech is the most important quality; a fool is undiscovered until he speaks. The immediate symptom of a Kṛṣṇa conscious person is that he speaks only of Kṛṣṇa and matters relating to Him; other symptoms follow automatically, as the following verses describe.",
+   "In the purport, Śrīla Prabhupāda explains that just as a rich man, a diseased man or a learned man has particular symptoms, a man in Kṛṣṇa consciousness has specific symptoms in talking, walking, thinking and feeling, which can be known from the Bhagavad-gītā. Speech is the most important quality; what we are shows as soon as we speak. The immediate symptom of a Kṛṣṇa conscious person is that he speaks only of Kṛṣṇa and matters relating to Him; other symptoms follow automatically, as the following verses describe.",
    "Approach for ages 11–14 (R-I-O): we focus on Arjuna’s question and on speech as the first sign of consciousness.",
    "The real-talk scenes, dilemmas, audit statements, ecosystem prompts and actions are teaching tools, not statements of the verse. The Vibe Shift swap is optional: about ten minutes of kīrtana, japa or Gītā audio at low volume, with a grown-up’s OK; the settled scale is a simple self-check, not a measure of anxiety. Nothing is shared or scored, and progress stays only in this browser. If a young person writes something worrying in a reflection, respond with care and involve a trusted adult or professional."
   ]

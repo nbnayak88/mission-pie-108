@@ -38,7 +38,7 @@ PIE_SEEKERS.define("bg/4/16",{
   "opts": [
    "Without following bona fide devotees in the succession, even the intelligent are bewildered.",
    "Śrīla Prabhupāda says intelligence alone is enough to understand action.",
-   "Kavayaḥ means “the foolish”."
+   "Kavayaḥ means “the beginners”."
   ],
   "why": "The purport says religion is laid down by the Lord, and we follow authorities like Brahmā, Śiva, Nārada and Prahlāda."
  },

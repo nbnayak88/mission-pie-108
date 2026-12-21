@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="7",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="8",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -76,7 +76,26 @@ window.PIE_ACHIEVERS=(function(){
     "bg/2/27":"Accept What You Can’t Change",
     "bg/2/28":"From Unseen to Seen to Unseen",
     "bg/2/29":"Amazing, If You Look",
-    "bg/2/30":"The Lesson on the Soul, Concluded"
+    "bg/2/30":"The Lesson on the Soul, Concluded",
+    "bg/2/31":"Your Role Has a Purpose",
+    "bg/2/32":"An Unasked-For Opportunity",
+    "bg/2/33":"Reputation You Earned",
+    "bg/2/34":"Running Isn’t Mercy",
+    "bg/2/35":"How It Will Look",
+    "bg/2/36":"When the Insults Come",
+    "bg/2/37":"Either Way, You Gain",
+    "bg/2/38":"Acting Because Kṛṣṇa Wants It",
+    "bg/2/39":"From Theory to Practice",
+    "bg/2/40":"Never Lost, Never Wasted",
+    "bg/2/41":"Water the Root",
+    "bg/2/42-43":"Flowery Promises",
+    "bg/2/44":"Why the Mind Won’t Fix",
+    "bg/2/45":"Above the Tug of War",
+    "bg/2/46":"The Lake and the Well",
+    "bg/2/47":"Effort Is Yours, Results Are His",
+    "bg/2/48":"Balance Is the Skill",
+    "bg/2/49":"Don’t Be a Miser With Your Life",
+    "bg/2/50":"The Art of All Work"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
