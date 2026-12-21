@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="26",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="27",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -562,7 +562,33 @@ window.PIE_ACHIEVERS=(function(){
     "bg/16/21":"Three Gates to Keep Shut",
     "bg/16/22":"The Road Past the Gates",
     "bg/16/23":"Knowing and Doing",
-    "bg/16/24":"Kṛṣṇa’s Book Is My Guide"
+    "bg/16/24":"Kṛṣṇa’s Book Is My Guide",
+    "bg/17/1":"Arjuna’s Big Question About Faith",
+    "bg/17/2":"Three Shades of Faith",
+    "bg/17/3":"Made of Trust",
+    "bg/17/4":"Where Your Worship Goes",
+    "bg/17/5-6":"No Self-Made Hardships",
+    "bg/17/7":"The Sorting Station",
+    "bg/17/8":"Food That Builds",
+    "bg/17/9":"Calm at the Table",
+    "bg/17/10":"Prasāda Power",
+    "bg/17/11":"A Gift With No Price Tag",
+    "bg/17/12":"The Applause Meter",
+    "bg/17/13":"The Missing Pieces",
+    "bg/17/14":"Body Habits for Kṛṣṇa",
+    "bg/17/15":"The Word Recipe",
+    "bg/17/16":"Tuning the Mind",
+    "bg/17/17":"A Three-Part Gift",
+    "bg/17/18":"The Praise Balloon",
+    "bg/17/19":"Kind and Safe",
+    "bg/17/20":"The Perfect Delivery",
+    "bg/17/21":"The Grumble Meter",
+    "bg/17/22":"Giving With Respect",
+    "bg/17/23":"Three Words That Point Home",
+    "bg/17/24":"The Start Button",
+    "bg/17/25":"Destination Pin: Tat",
+    "bg/17/26-27":"The Sat Stamp",
+    "bg/17/28":"Faith Is the Glue"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
