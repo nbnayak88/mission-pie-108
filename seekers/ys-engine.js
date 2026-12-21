@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="28",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="29",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -375,7 +375,21 @@ window.PIE_SEEKERS=(function(){
     "bg/10/10":"Inside Help",
     "bg/10/11":"The Lamp in the Heart",
     "bg/10/12-13":"Arjuna’s Big Yes",
-    "bg/10/14":"All True, Every Word"
+    "bg/10/14":"All True, Every Word",
+    "bg/10/15":"Only Kṛṣṇa Knows Kṛṣṇa",
+    "bg/10/16":"Asking for Everyone",
+    "bg/10/17":"Reminders Everywhere",
+    "bg/10/18":"Never Enough Nectar",
+    "bg/10/19":"The Endless Treasure Chest",
+    "bg/10/20":"Beginning, Middle, End",
+    "bg/10/21":"Sky Treasures",
+    "bg/10/22":"The Spark of Life",
+    "bg/10/23":"Four More Wonders",
+    "bg/10/24":"Teacher, Commander, Ocean",
+    "bg/10/25":"The Sound Offering",
+    "bg/10/26":"Shade, Song and Wisdom",
+    "bg/10/27":"The Ocean’s Surprise Gifts",
+    "bg/10/28":"The Endless-Milk Cows"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
