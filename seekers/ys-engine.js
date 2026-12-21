@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="8",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="9",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -88,7 +88,22 @@ window.PIE_SEEKERS=(function(){
     "bg/2/39":"Untying the Knots",
     "bg/2/40":"Nothing Is Wasted",
     "bg/2/41":"Water the Root",
-    "bg/2/42-43":"Pretty Isn’t Always Good"
+    "bg/2/42-43":"Pretty Isn’t Always Good",
+    "bg/2/44":"Can’t Focus? Here’s Why",
+    "bg/2/45":"Beyond Getting and Keeping",
+    "bg/2/46":"The Lake, Not the Well",
+    "bg/2/47":"Your Part, His Results",
+    "bg/2/48":"Balanced",
+    "bg/2/49":"Don’t Be a Miser",
+    "bg/2/50":"The Art of All Work",
+    "bg/2/51":"The Boat of the Lotus Feet",
+    "bg/2/52":"Out of the Forest",
+    "bg/2/53":"Your Compass",
+    "bg/2/54":"How Does a Steady Person Talk?",
+    "bg/2/55":"Full Inside",
+    "bg/2/56":"Sun or Storm",
+    "bg/2/57":"Steady on the Seesaw",
+    "bg/2/58":"Tortoise Mode"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
