@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="22",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="23",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -471,7 +471,36 @@ window.PIE_ACHIEVERS=(function(){
     "bg/12/16":"Clean, Skilful, Carefree",
     "bg/12/17":"Steady When You Win or Lose",
     "bg/12/18-19":"Hot or Cold, Praise or Blame",
-    "bg/12/20":"Very, Very Dear"
+    "bg/12/20":"Very, Very Dear",
+    "bg/13/1-2":"The Field and Its Knower",
+    "bg/13/3":"Two Knowers in Every Body",
+    "bg/13/4":"Six Questions",
+    "bg/13/5":"Many Witnesses Agree",
+    "bg/13/6-7":"What the Body Is Made Of",
+    "bg/13/8-12":"The Twenty Habits of a Wise Heart",
+    "bg/13/13":"The Soul Has No Birthday",
+    "bg/13/14":"Hands and Ears Everywhere",
+    "bg/13/15":"The Caretaker of Everyone",
+    "bg/13/16":"Far as the Stars, Near as a Heartbeat",
+    "bg/13/17":"One Sun Above Every Town",
+    "bg/13/18":"The Light Behind All Lights",
+    "bg/13/19":"Halfway Checkpoint",
+    "bg/13/20":"Two Energies, No Beginning",
+    "bg/13/21":"Nature Supplies, the Soul Chooses",
+    "bg/13/22":"Swapping Suits",
+    "bg/13/23":"The Friend Who Watches Over You",
+    "bg/13/24":"The Map Home",
+    "bg/13/25":"Different Doors, Same Home",
+    "bg/13/26":"Just Listen!",
+    "bg/13/27":"Suit Plus Astronaut",
+    "bg/13/28":"Seeing Three at Once",
+    "bg/13/29":"Kṛṣṇa in Everyone Keeps My Mind Kind",
+    "bg/13/30":"The Body Machine",
+    "bg/13/31":"One Big Family of Souls",
+    "bg/13/32":"The Soul Never Gets Stuck",
+    "bg/13/33":"Like the Sky",
+    "bg/13/34":"A Little Sun Inside",
+    "bg/13/35":"Eyes of Knowledge"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
