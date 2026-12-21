@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="33",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="34",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -441,7 +441,21 @@ window.PIE_SEEKERS=(function(){
     "bg/11/37":"Why Even Brahmā Bows",
     "bg/11/38":"The Knower and the Known",
     "bg/11/39":"A Thousand Bows",
-    "bg/11/40":"Bows From Every Side"
+    "bg/11/40":"Bows From Every Side",
+    "bg/11/41-42":"“I’m Sorry, My Dear Friend”",
+    "bg/11/43":"Father and First Teacher",
+    "bg/11/44":"Love Stays After a Mistake",
+    "bg/11/45":"Glad and Wobbly at Once",
+    "bg/11/46":"The Four-Armed Form",
+    "bg/11/47":"A Happy Gift",
+    "bg/11/48":"The Missing Ingredient",
+    "bg/11/49":"“Don’t Be Afraid, My Friend”",
+    "bg/11/50":"Back to His Beautiful Form",
+    "bg/11/51":"“Now I Feel Like Me Again”",
+    "bg/11/52":"The Most Precious Sight",
+    "bg/11/53":"Not by Books Alone",
+    "bg/11/54":"Know, See, Come Close",
+    "bg/11/55":"Work for Kṛṣṇa, Be Kind to All: Chapter 11 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
