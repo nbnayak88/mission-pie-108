@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="19",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="20",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -242,7 +242,21 @@ window.PIE_SEEKERS=(function(){
     "bg/6/10":"Your Quiet Kṛṣṇa Space",
     "bg/6/11-12":"The Right Seat",
     "bg/6/13-14":"Unafraid",
-    "bg/6/15":"Where Yoga Leads"
+    "bg/6/15":"Where Yoga Leads",
+    "bg/6/16":"Not Too Much, Not Too Little",
+    "bg/6/17":"A Balanced Day",
+    "bg/6/18":"King Ambarīṣa’s Job Board",
+    "bg/6/19":"Lamp Without Wind",
+    "bg/6/20-23":"The Treasure No One Can Steal",
+    "bg/6/24":"The Sparrow and the Ocean",
+    "bg/6/25":"One Step at a Time",
+    "bg/6/26":"Reel In the Kite",
+    "bg/6/27":"The Calm Lake",
+    "bg/6/28":"Staying in Touch",
+    "bg/6/29":"Kṛṣṇa in Every Heart",
+    "bg/6/30":"Never Lost",
+    "bg/6/31":"One Sun, Many Reflections",
+    "bg/6/32":"In Their Shoes"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
