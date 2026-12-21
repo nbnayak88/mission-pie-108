@@ -5,7 +5,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_LENS=(function(){
   "use strict";
-  const VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
+  const VER="4",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
   const MANTRA="Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const txt=v=>typeof v==="string"?v:"";
@@ -59,7 +59,7 @@ window.PIE_LENS=(function(){
       cfg.grid.cells.map(([k,t,hint])=>'<label class="wl-cell"><b>'+esc(t)+'</b><span>'+esc(hint)+'</span><textarea data-wl-grid="'+k+'" rows="3" maxlength="400" placeholder="One concrete change…"></textarea></label>').join("")+
       '</div><p class="wl-fb" data-wl-gridfb role="status"></p></section>';
     /* 3 · Myth or mandate */
-    h+='<section class="wl-card" aria-label="Myth or mandate">'+step(3,"Myth or mandate","A colleague says this about the verse. Make your call, then compare it with the purport.")+
+    h+='<section class="wl-card" aria-label="Myth or mandate">'+step(3,"Myth or mandate",esc(cfg.mythWho||"A colleague")+" says this about the verse. Make your call, then compare it with the purport.")+
       '<p class="wl-obj">“'+s.cross.objection+'”</p><div class="wl-pills" role="group" aria-label="My call">'+
       CALL.map(([k,l])=>'<button type="button" data-wl-call="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
       '<div class="wl-ans" data-wl-ans hidden><p><b>What the purport shows:</b> '+s.cross.answer+'</p></div></section>';

@@ -1,6 +1,7 @@
 /* PIE 108 · Gītā lens · family group: Persona 05 Bhakti Vriksha, Persona 06 Homemaker and Persona 13 Parent.
    Chapter cases are written for each persona; the verse core comes from the shared Gītā lessons. */
 PIE_LENS.persona("bhakti-vriksha",{
+ "mythWho": "Someone in your circle",
  "num": "05",
  "name": "Bhakti Vriksha",
  "lensName": "Circle Lens",
@@ -175,6 +176,7 @@ PIE_LENS.persona("bhakti-vriksha",{
  }
 });
 PIE_LENS.persona("homemaker",{
+ "mythWho": "A relative",
  "num": "06",
  "name": "Homemaker",
  "lensName": "Home Lens",
@@ -349,6 +351,7 @@ PIE_LENS.persona("homemaker",{
  }
 });
 PIE_LENS.persona("parent",{
+ "mythWho": "Another parent",
  "num": "13",
  "name": "Parent",
  "lensName": "Parent Lens",
