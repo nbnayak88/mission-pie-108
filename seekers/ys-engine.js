@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="15",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="16",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -188,7 +188,21 @@ window.PIE_SEEKERS=(function(){
     "bg/4/25":"Straight to the Source",
     "bg/4/26":"What Goes in Your Ears",
     "bg/4/27":"Turning Inward",
-    "bg/4/28":"Many Ways of Giving"
+    "bg/4/28":"Many Ways of Giving",
+    "bg/4/29":"Give the Horses a Job",
+    "bg/4/30":"The Leftover Nectar",
+    "bg/4/31":"A Garden Needs Water",
+    "bg/4/32":"Different Gifts, Same Goal",
+    "bg/4/33":"Knowing Why Makes It Shine",
+    "bg/4/34":"Bow, Ask, Serve",
+    "bg/4/35":"Everyone Is Kṛṣṇa’s",
+    "bg/4/36":"The Boat of Knowledge",
+    "bg/4/37":"Knowledge Burns It Clean",
+    "bg/4/38":"Ripening in Time",
+    "bg/4/39":"Faith That Finds Peace",
+    "bg/4/40":"Stuck at Maybe",
+    "bg/4/41":"Cut the Doubt-Strings",
+    "bg/4/42":"Chapter 4 Recap: Stand Up Tall"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
