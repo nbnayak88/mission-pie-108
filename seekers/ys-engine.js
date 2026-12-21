@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="25",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="26",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -329,7 +329,24 @@ window.PIE_SEEKERS=(function(){
     "bg/8/25":"A Holiday on the Moon",
     "bg/8/26":"Two Roads",
     "bg/8/27":"Never Lost",
-    "bg/8/28":"One Step Does It All: Chapter 8 Recap"
+    "bg/8/28":"One Step Does It All: Chapter 8 Recap",
+    "bg/9/1":"The Top-Secret File",
+    "bg/9/2":"The King of All Subjects",
+    "bg/9/3":"Water the Root",
+    "bg/9/4":"Like Sunshine",
+    "bg/9/5":"No Heavy Lifting",
+    "bg/9/6":"Wind in the Sky",
+    "bg/9/7":"Pack Up, Unpack",
+    "bg/9/8":"Universes Like Bubbles",
+    "bg/9/9":"The Fair Umpire",
+    "bg/9/10":"Nature’s Manager",
+    "bg/9/11":"Not an Ordinary Boy",
+    "bg/9/12":"A Lamp Without Oil",
+    "bg/9/13":"Profile of a Great Soul",
+    "bg/9/14":"Four Habits of Great Souls",
+    "bg/9/15":"Different Distances",
+    "bg/9/16":"Kṛṣṇa in Every Part",
+    "bg/9/17":"The Family Tree of Everything"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
