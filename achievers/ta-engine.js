@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="30",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="31",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -664,7 +664,8 @@ window.PIE_ACHIEVERS=(function(){
     "bg/18/75":"The Live Broadcast",
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
-    "bg/18/78":"Wherever Kṛṣṇa Is"
+    "bg/18/78":"Wherever Kṛṣṇa Is",
+    "sb/3/3/1":"The Worthy Son Test"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
@@ -690,8 +691,8 @@ window.PIE_ACHIEVERS=(function(){
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pad=n=>String(n).padStart(2,"0");
-  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
-  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const label=key=>{const p=key.split("/");if(p[0]==="sb")return "SB "+p.slice(1).map(pad).join(".");const [,c,v]=p;return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
+  const file=key=>{const p=key.split("/");if(p[0]==="sb")return BASE+"sb/"+pad(p[1])+"/"+pad(p[2])+"/"+p[3]+".js?v="+VER;const [,c,v]=p;return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
   const order=Object.keys(DONE);
   const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d)?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
   const G={owned:"pie108.ta.mastered",sprint:"pie108.ta.sprints",reset:"pie108.ta.resets"};
@@ -729,8 +730,8 @@ window.PIE_ACHIEVERS=(function(){
     if(!Array.isArray(st.pf.days))st.pf.days=[];
     const save=()=>store.set(LK,st);
     const q=sel=>root.querySelector(sel),qa=sel=>[...root.querySelectorAll(sel)];
-    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
-    const c=+key.split("/")[1];const SP=SPRINT[c]||SPRINT[1];
+    const bo=order.filter(k=>k.split("/")[0]===key.split("/")[0]),idx=bo.indexOf(key),prev=bo[idx-1],next=bo[idx+1];
+    const c=+key.split("/")[1];const SP=s.sprint||SPRINT[c]||SPRINT[1];
     const sec=(id,letter,word,title,sub)=>'<div class="ta-sechead" id="ta-'+id+'"><span class="ta-letter" aria-hidden="true">'+letter+'</span><div><div class="ta-kicker">'+word+'</div><h3>'+title+'</h3>'+(sub?'<p class="ta-sub">'+sub+'</p>':"")+'</div></div>';
     const b=s.setup;
     const meanOrder=perm(s.words.length,2);
@@ -769,7 +770,7 @@ window.PIE_ACHIEVERS=(function(){
     h+='</section>';
     /* P — Pragmatic proof */
     h+='<section class="ta-part" aria-labelledby="ta-p-h">'+sec("p","P","Pragmatic proof","<span id=\"ta-p-h\">Test it in real life</span>","Ideas are cheap. Run the sprint, keep the reset ready, collect the evidence.");
-    h+='<div class="ta-block ta-sprint"><h4>⏱️ Deadline sprint</h4><p><b>Precedent from the Gītā:</b> '+SP[0]+'</p><p><b>Sprint rule:</b> '+SP[1]+'</p>'+
+    h+='<div class="ta-block ta-sprint"><h4>⏱️ Deadline sprint</h4><p><b>Precedent from the '+(key.startsWith("sb/")?"Bhāgavatam":"Gītā")+':</b> '+SP[0]+'</p><p><b>Sprint rule:</b> '+SP[1]+'</p>'+
       '<label class="ta-field"><span>The one task for this sprint</span><input type="text" data-ta-task maxlength="120" placeholder="For example: chemistry questions 1 to 10"></label>'+
       '<div class="ta-pills" role="group" aria-label="Sprint length">'+MINS.map(m=>'<button type="button" data-ta-min="'+m+'" aria-pressed="false">'+m+' min</button>').join("")+'</div>'+
       '<p class="ta-clock" data-ta-clock aria-live="off">25:00</p><div class="ta-row"><button type="button" class="ta-btn" data-ta-start>Start</button><button type="button" class="ta-btn ta-ghost" data-ta-pause>Pause</button><button type="button" class="ta-btn ta-ghost" data-ta-reset>Reset</button><button type="button" class="ta-btn ta-ghost" data-ta-log>I finished a sprint</button></div>'+
@@ -879,7 +880,7 @@ window.PIE_ACHIEVERS=(function(){
     qa("[data-ta-vd]").forEach(bt=>bt.addEventListener("click",()=>{if(!st.pf.days.length){setMsg(q("[data-ta-pffb]"),"Run at least Day 1 before you call a verdict.");return}st.pf.vd=bt.dataset.taVd;save();drawPF()}));
     /* nav */
     qa("[data-ta-jump]").forEach(bt=>bt.addEventListener("click",()=>{const t=q("#ta-"+bt.dataset.taJump);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})}));
-    qa("[data-ta-go]").forEach(bt=>bt.onclick=()=>{stop();const [,cc,v]=bt.dataset.taGo.split("/");if(typeof setVerse==="function")setVerse("bg",[cc,v],true);else location.hash="bg-"+cc+"-"+v});
+    qa("[data-ta-go]").forEach(bt=>bt.onclick=()=>{stop();const gp=bt.dataset.taGo.split("/");if(typeof setVerse==="function")setVerse(gp[0],gp.slice(1),true);else location.hash=gp.join("-")});
     drawBQ();drawLock();drawCX();drawLA();drawDM();drawSprint();drawPF();refresh();
   }
   function bind(root){

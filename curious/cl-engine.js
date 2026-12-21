@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="73",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="74",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -664,13 +664,14 @@ window.PIE_CURIOUS=(function(){
     "bg/18/75":"The Live Broadcast",
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
-    "bg/18/78":"Wherever Kṛṣṇa Is"
+    "bg/18/78":"Wherever Kṛṣṇa Is",
+    "sb/3/3/1":"The Son Who Ended the Worry"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pad=n=>String(n).padStart(2,"0");
-  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
-  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const label=key=>{const p=key.split("/");if(p[0]==="sb")return "SB "+p.slice(1).map(pad).join(".");const [,c,v]=p;return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
+  const file=key=>{const p=key.split("/");if(p[0]==="sb")return BASE+"sb/"+pad(p[1])+"/"+pad(p[2])+"/"+p[3]+".js?v="+VER;const [,c,v]=p;return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
   const order=Object.keys(DONE);
   const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null||typeof v!=="object"?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
   const G={vault:"pie108.cl.vault",closed:"pie108.cl.closed",puppy:"pie108.cl.puppy"};
@@ -697,7 +698,7 @@ window.PIE_CURIOUS=(function(){
     ["facts","words","duel","mission","bp"].forEach(k=>{if(!st[k]||typeof st[k]!=="object")st[k]={}});
     const save=()=>store.set(LK,st);
     const q=sel=>root.querySelector(sel),qa=sel=>[...root.querySelectorAll(sel)];
-    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    const bo=order.filter(k=>k.split("/")[0]===key.split("/")[0]),idx=bo.indexOf(key),prev=bo[idx-1],next=bo[idx+1];
     const anc=t=>t?'<p class="cl-anchor"><b>Verse anchor:</b> '+t+'</p>':"";
     const sec=(id,letter,word,title,sub)=>'<div class="cl-sechead" id="cl-'+id+'"><span class="cl-letter" aria-hidden="true">'+letter+'</span><div><div class="cl-kicker">'+word+'</div><h3>'+title+'</h3>'+(sub?'<p class="cl-sub">'+sub+'</p>':"")+'</div></div>';
     const b=s.briefing;
@@ -758,7 +759,7 @@ window.PIE_CURIOUS=(function(){
 
     /* ---------- jump nav ---------- */
     qa("[data-cl-jump]").forEach(b=>b.onclick=()=>{const t=q("#cl-"+b.dataset.clJump);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})});
-    qa("[data-cl-go]").forEach(b=>b.onclick=()=>{const [,c,v]=b.dataset.clGo.split("/");if(typeof setVerse==="function")setVerse("bg",[c,v],true);else location.hash="bg-"+c+"-"+v});
+    qa("[data-cl-go]").forEach(b=>b.onclick=()=>{const gp=b.dataset.clGo.split("/");if(typeof setVerse==="function")setVerse(gp[0],gp.slice(1),true);else location.hash=gp.join("-")});
 
     /* ---------- progress ---------- */
     function progress(){
