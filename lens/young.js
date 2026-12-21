@@ -7,7 +7,7 @@ PIE_LENS.persona("youth-forum",{
  "lensName": "Youth Lens",
  "color": "#1e3a8a",
  "accent": "#f59e0b",
- "arena": "week",
+ "arena": "life",
  "deskLabel": "Question for your week",
  "grid": {
   "title": "Discipline grid",
@@ -182,7 +182,7 @@ PIE_LENS.persona("vaishnavi-forum",{
  "lensName": "Vaishnavi Lens",
  "color": "#6b21a8",
  "accent": "#ec4899",
- "arena": "week",
+ "arena": "life",
  "deskLabel": "Question for your week",
  "grid": {
   "title": "Growth grid",

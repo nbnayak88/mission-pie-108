@@ -5,7 +5,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_LENS=(function(){
   "use strict";
-  const VER="5",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
+  const VER="6",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
   const MANTRA="Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const txt=v=>typeof v==="string"?v:"";
