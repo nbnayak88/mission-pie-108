@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="16",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="17",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -202,7 +202,20 @@ window.PIE_SEEKERS=(function(){
     "bg/4/39":"Faith That Finds Peace",
     "bg/4/40":"Stuck at Maybe",
     "bg/4/41":"Cut the Doubt-Strings",
-    "bg/4/42":"Chapter 4 Recap: Stand Up Tall"
+    "bg/4/42":"Chapter 4 Recap: Stand Up Tall",
+    "bg/5/1":"Quit or Commit?",
+    "bg/5/2":"Use It for Kṛṣṇa",
+    "bg/5/3":"Always Renounced",
+    "bg/5/4":"Root and Water",
+    "bg/5/5":"Two Doors, One Temple",
+    "bg/5/6":"Busy Hands, Happy Heart",
+    "bg/5/7":"Dear to Everyone",
+    "bg/5/8-9":"Your Senses, Kṛṣṇa’s Helpers",
+    "bg/5/10":"Like a Lotus Leaf",
+    "bg/5/11":"All of You for Kṛṣṇa",
+    "bg/5/12":"Peace in the Offering",
+    "bg/5/13":"The City With Nine Gates",
+    "bg/5/14":"Not the Controller"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
