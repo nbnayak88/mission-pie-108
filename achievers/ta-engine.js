@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="18",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="19",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -329,7 +329,41 @@ window.PIE_ACHIEVERS=(function(){
     "bg/8/25":"A Holiday on the Moon",
     "bg/8/26":"Two Roads",
     "bg/8/27":"Never Bewildered",
-    "bg/8/28":"One Step Does It All"
+    "bg/8/28":"One Step Does It All",
+    "bg/9/1":"The Most Confidential Knowledge",
+    "bg/9/2":"The King of Knowledge",
+    "bg/9/3":"Faith Waters the Root",
+    "bg/9/4":"Everywhere Like Sunshine",
+    "bg/9/5":"No Heavy Lifting",
+    "bg/9/6":"Wind in the Sky",
+    "bg/9/7":"Pack Up, Unpack",
+    "bg/9/8":"Universes Like Bubbles",
+    "bg/9/9":"The Fair Umpire",
+    "bg/9/10":"Nature’s Manager",
+    "bg/9/11":"Not an Ordinary Boy",
+    "bg/9/12":"A Lamp Without Oil",
+    "bg/9/13":"Profile of a Great Soul",
+    "bg/9/14":"Four Habits of Great Souls",
+    "bg/9/15":"Different Distances",
+    "bg/9/16":"Kṛṣṇa in Every Part",
+    "bg/9/17":"The Family Tree of Everything",
+    "bg/9/18":"Twelve Names, One Friend",
+    "bg/9/19":"The Weather Controller",
+    "bg/9/20":"The Real Prize of Studying",
+    "bg/9/21":"When the Points Run Out",
+    "bg/9/22":"Kṛṣṇa’s Delivery Promise",
+    "bg/9/23":"Every Gift Reaches the Root",
+    "bg/9/24":"The Real Enjoyer",
+    "bg/9/25":"Where the Compass Points",
+    "bg/9/26":"The Smallest Gift",
+    "bg/9/27":"Whatever You Do",
+    "bg/9/28":"Untangled",
+    "bg/9/29":"Fair to All, Close to Friends",
+    "bg/9/30":"The Moon Still Shines",
+    "bg/9/31":"Say It Loud!",
+    "bg/9/32":"Everyone Is Welcome",
+    "bg/9/33":"Visiting, Not Living",
+    "bg/9/34":"Think, Love, Bow, Worship"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
