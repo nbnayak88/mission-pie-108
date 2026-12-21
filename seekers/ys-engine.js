@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="13",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="14",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -160,7 +160,21 @@ window.PIE_SEEKERS=(function(){
     "bg/3/40":"Where Selfish Wanting Hides",
     "bg/3/41":"Start Early",
     "bg/3/42":"The Ladder Inside",
-    "bg/3/43":"Chapter 3 Recap: Strong in Kṛṣṇa"
+    "bg/3/43":"Chapter 3 Recap: Strong in Kṛṣṇa",
+    "bg/4/1":"The Original Source",
+    "bg/4/2":"Fix the Broken Chain",
+    "bg/4/3":"Trusted With a Secret",
+    "bg/4/4":"Asking for Everyone",
+    "bg/4/5":"He Remembers Everything",
+    "bg/4/6":"Like the Sun",
+    "bg/4/7":"When Goodness Fades",
+    "bg/4/8":"He Comes for His Devotees",
+    "bg/4/9":"Beyond the Story",
+    "bg/4/10":"Step by Step to Love",
+    "bg/4/11":"He Loves You Back",
+    "bg/4/12":"Quick Bubbles or Forever Treasure?",
+    "bg/4/13":"Every Part Matters",
+    "bg/4/14":"Rain on Every Seed"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
