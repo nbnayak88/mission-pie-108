@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="9",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="10",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -117,7 +117,27 @@ window.PIE_ACHIEVERS=(function(){
     "bg/2/69":"Awake While Others Sleep",
     "bg/2/70":"Rivers In, Ocean Still",
     "bg/2/71":"Who Owns It, Really?",
-    "bg/2/72":"Chapter 2 Debrief: Start Now"
+    "bg/2/72":"Chapter 2 Debrief: Start Now",
+    "bg/3/1":"Spirituality as an Escape Hatch",
+    "bg/3/2":"Give Me the One Answer",
+    "bg/3/3":"Philosophy and Devotion Together",
+    "bg/3/4":"Quitting Isn’t Purifying",
+    "bg/3/5":"You Can’t Not Act",
+    "bg/3/6":"Fake Calm",
+    "bg/3/7":"Sincere Beats Showy",
+    "bg/3/8":"Show Up and Do It",
+    "bg/3/9":"Work as an Offering",
+    "bg/3/10":"The Built-In Upgrade",
+    "bg/3/11":"Everyone Plays a Part",
+    "bg/3/12":"Taking Without Giving Back",
+    "bg/3/13":"Kṛṣṇa’s Plate First",
+    "bg/3/14":"The Cycle Behind Your Dinner",
+    "bg/3/15":"The Instructions Come From Him",
+    "bg/3/16":"Don’t Live in Vain",
+    "bg/3/17":"Full From Within",
+    "bg/3/18":"No Outside Approval Needed",
+    "bg/3/19":"Duty Without the Clinging",
+    "bg/3/20":"Someone Is Learning From You"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
