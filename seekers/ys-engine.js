@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="26",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="27",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -346,7 +346,24 @@ window.PIE_SEEKERS=(function(){
     "bg/9/14":"Four Habits of Great Souls",
     "bg/9/15":"Different Distances",
     "bg/9/16":"Kṛṣṇa in Every Part",
-    "bg/9/17":"The Family Tree of Everything"
+    "bg/9/17":"The Family Tree of Everything",
+    "bg/9/18":"Twelve Names, One Friend",
+    "bg/9/19":"The Weather Controller",
+    "bg/9/20":"The Real Prize of Studying",
+    "bg/9/21":"Points Run Out",
+    "bg/9/22":"Kṛṣṇa’s Delivery Promise",
+    "bg/9/23":"Every Gift Reaches the Root",
+    "bg/9/24":"The Real Enjoyer",
+    "bg/9/25":"Where the Compass Points",
+    "bg/9/26":"The Smallest Gift",
+    "bg/9/27":"Whatever You Do",
+    "bg/9/28":"Untangled",
+    "bg/9/29":"Fair to All, Close to Friends",
+    "bg/9/30":"The Moon Still Shines",
+    "bg/9/31":"Say It Loud!",
+    "bg/9/32":"Everyone Is Welcome",
+    "bg/9/33":"Visiting, Not Living",
+    "bg/9/34":"Think, Love, Bow, Worship: Chapter 9 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
