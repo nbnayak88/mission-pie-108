@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="34",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="35",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -455,7 +455,23 @@ window.PIE_SEEKERS=(function(){
     "bg/11/52":"The Most Precious Sight",
     "bg/11/53":"Not by Books Alone",
     "bg/11/54":"Know, See, Come Close",
-    "bg/11/55":"Work for Kṛṣṇa, Be Kind to All: Chapter 11 Recap"
+    "bg/11/55":"Work for Kṛṣṇa, Be Kind to All: Chapter 11 Recap",
+    "bg/12/1":"Person or Light?",
+    "bg/12/2":"Every Job a Gift",
+    "bg/12/3-4":"The Long Road Also Arrives",
+    "bg/12/5":"The Official Post Box",
+    "bg/12/6-7":"Kṛṣṇa Comes to Get Us",
+    "bg/12/8":"Plan A: Mind on Kṛṣṇa",
+    "bg/12/9":"Plan B: Practise",
+    "bg/12/10":"Plan C: Help Kṛṣṇa’s Work",
+    "bg/12/11":"Plan D: Give the Fruits Away",
+    "bg/12/12":"Slow Path, Direct Path",
+    "bg/12/13-14":"A Heart Kṛṣṇa Loves",
+    "bg/12/15":"Calm Inside, Kind Outside",
+    "bg/12/16":"Clean, Skilful, Carefree",
+    "bg/12/17":"Steady When You Win or Lose",
+    "bg/12/18-19":"Hot or Cold, Praise or Blame",
+    "bg/12/20":"Very, Very Dear: Chapter 12 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
