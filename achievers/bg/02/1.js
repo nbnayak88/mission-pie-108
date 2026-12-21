@@ -26,7 +26,7 @@ PIE_ACHIEVERS.define("bg/2/1",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Material compassion, lamentation and tears are signs of ignorance of the real self; compassion for the eternal soul is self-realisation.",
-   "Kṛṣṇa killed the demon Madhu; now Arjuna wanted Him to kill the demon of misunderstanding that had overtaken him.",
+   "Kṛṣṇa is Madhusūdana, who defeated the demon Madhu; now Arjuna wanted Him to remove the misunderstanding that had overtaken him.",
    "A person drowning cannot be saved by rescuing only his garment. One who laments only for the outer dress, the body, laments unnecessarily.",
    "Kṛṣṇa spoke the Gītā to remove this lamentation. Chapter 2 teaches self-realisation by studying the body and the soul, and working without attachment while knowing the real self."
   ]

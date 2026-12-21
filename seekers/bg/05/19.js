@@ -28,7 +28,7 @@ PIE_SEEKERS.define("bg/5/19",{
  "purport": {
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
-   "Equanimity is the sign of self-realisation; such persons have conquered birth and death and can enter the spiritual sky.",
+   "Equanimity is the sign of self-realisation; such persons have conquered repeated birth and can enter the spiritual sky.",
    "The Lord is flawless because He is without attraction or hatred.",
    "When the living being is likewise free, it too becomes flawless.",
    "Such a person is already liberated."
@@ -94,7 +94,7 @@ PIE_SEEKERS.define("bg/5/19",{
  "note": {
   "paras": [
    "In Bhagavad-gītā 5.19, Kṛṣṇa says that those whose minds are established in sameness and equanimity have already conquered the conditions of birth and death. They are flawless like Brahman, and thus they are already situated in Brahman.",
-   "In the purport, Śrīla Prabhupāda explains that equanimity is the sign of self-realization; such persons have conquered birth and death and can enter the spiritual sky. The Lord is flawless because He is without attraction or hatred, and when the living entity is likewise free, he too becomes flawless and is already liberated.",
+   "In the purport, Śrīla Prabhupāda explains that equanimity is the sign of self-realization; such persons have conquered repeated birth and can enter the spiritual sky. The Lord is flawless because He is without attraction or hatred, and when the living entity is likewise free, he too becomes flawless and is already liberated.",
    "Approach for ages 11–14 (R-I-O): we focus on equanimity as a sign of self-realisation. The phrase about conquering birth and death is left in the background.",
    "The real-talk scenes, dilemmas, audit statements, ecosystem prompts and actions are teaching tools, not statements of the verse. The Vibe Shift swap is optional: about ten minutes of kīrtana, japa or Gītā audio at low volume, with a grown-up’s OK; the settled scale is a simple self-check, not a measure of anxiety. Nothing is shared or scored, and progress stays only in this browser. If a young person writes something worrying in a reflection, respond with care and involve a trusted adult or professional."
   ]

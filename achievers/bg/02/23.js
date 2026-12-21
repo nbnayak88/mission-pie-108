@@ -25,7 +25,7 @@ PIE_ACHIEVERS.define("bg/2/23",{
  "purport": {
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
-   "No weapon, fire, rain or wind can harm the spirit soul.",
+   "No blade, fire, rain or wind can harm the spirit soul.",
    "Souls were never cut off from the Supreme; they are His eternally separated parts. Being tiny, they can be covered by illusion.",
    "Like sparks of fire, one in quality with the fire, souls stay bright near the Lord but can dim when away from His association (Varāha Purāṇa).",
    "Even after liberation each soul remains an individual, as Arjuna did after hearing Kṛṣṇa."

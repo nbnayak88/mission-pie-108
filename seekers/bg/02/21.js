@@ -29,7 +29,7 @@ PIE_SEEKERS.define("bg/2/21",{
   "intro": "Here we share the purport’s main points for ages 8–11.",
   "points": [
    "Everything has its proper use, and a person in complete knowledge knows how and where to apply a thing properly.",
-   "The purport gives the example of a surgeon: an operation is not meant to kill the patient but to cure him.",
+   "The purport gives the example of a surgeon: an operation is meant to cure the patient, not to harm him.",
    "Arjuna acting on Kṛṣṇa’s instruction would be acting with full knowledge, and so without sinful reaction.",
    "Knowledge from Kṛṣṇa guides how we use everything."
   ]

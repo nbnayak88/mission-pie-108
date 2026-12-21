@@ -29,7 +29,7 @@ PIE_SEEKERS.define("bg/2/11",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "The Lord at once took the position of teacher and firmly corrected His student.",
-   "Arjuna was talking like a learned man, but one who truly knows what is body and what is soul does not lament for any stage of the body, living or dead.",
+   "Arjuna was talking like a learned man, but one who truly knows what is body and what is soul does not lament for any stage of the body.",
    "Knowledge means to know matter, spirit and the controller of both. Arjuna gave importance to religious principles over politics, but knowledge of matter, soul and the Supreme is even more important.",
    "The body is born and will end today or tomorrow, so it is not as important as the soul. One who knows this is actually learned."
   ]

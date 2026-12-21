@@ -26,7 +26,7 @@ PIE_ACHIEVERS.define("bg/1/46",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Arjuna had stood up on the chariot to observe the other side.",
-   "He was so afflicted with lamentation that he sat down again, setting aside his bow and arrows.",
+   "He was so afflicted with lamentation that he sat down again, setting aside his bow.",
    "Such a kind and soft-hearted person, in the devotional service of the Lord, is fit to receive self-knowledge.",
    "This ends Chapter 1, “Observing the Armies on the Battlefield of Kurukṣetra.” Kṛṣṇa’s teaching begins in Chapter 2."
   ]

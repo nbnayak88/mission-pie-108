@@ -29,9 +29,9 @@ PIE_SEEKERS.define("bg/1/39",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "In the varṇāśrama system there are many principles of religious tradition that help family members grow properly and attain spiritual values.",
-   "The elder members are responsible for these purifying processes from birth to death.",
+   "The elder members are responsible for these purifying processes throughout life.",
    "When the elders are gone, these traditions may stop, and younger members may develop irreligious habits and lose their chance for spiritual salvation.",
-   "Therefore, Śrīla Prabhupāda says, the elderly members of a family are not to be slain for any purpose."
+   "Therefore, Śrīla Prabhupāda says, the elderly members of a family must always be protected."
   ]
  },
  "signal": {

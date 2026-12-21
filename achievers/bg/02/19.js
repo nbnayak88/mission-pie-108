@@ -25,7 +25,7 @@ PIE_ACHIEVERS.define("bg/2/19",{
  "purport": {
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
-   "The spirit soul is so small that no material weapon can harm it.",
+   "The spirit soul is so small that nothing material can harm it.",
    "But this does not encourage violence. The Vedic injunction is mā hiṁsyāt sarvā bhūtāni: never commit violence to any living being.",
    "Understanding that the soul is eternal does not encourage animal slaughter; harming without authority is wrong in the eyes of the state and the Lord.",
    "Arjuna’s situation was a special duty under religious principle, not a whim."

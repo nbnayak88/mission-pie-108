@@ -26,7 +26,7 @@ PIE_ACHIEVERS.define("bg/2/13",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Every living being is an individual soul whose body changes every moment, appearing as child, youth and old person, while the same spirit soul remains unchanged.",
-   "At death the soul changes its body, so there is no cause for lamentation; noble souls like Bhīṣma and Droṇa would surely receive spiritual or heavenly bodies.",
+   "When the soul moves on to another body, there is no cause for lamentation; noble souls like Bhīṣma and Droṇa would surely receive spiritual or heavenly bodies.",
    "A dhīra, who knows the soul, the Supersoul and nature, is never bewildered.",
    "Souls are eternal fragmental parts of the Supreme, like stars reflected in water beside the reflected sun or moon; Kṛṣṇa is the Supreme teacher and Arjuna the forgetful living being."
   ]

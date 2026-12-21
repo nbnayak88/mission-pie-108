@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="8",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="9",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -95,7 +95,29 @@ window.PIE_ACHIEVERS=(function(){
     "bg/2/47":"Effort Is Yours, Results Are His",
     "bg/2/48":"Balance Is the Skill",
     "bg/2/49":"Don’t Be a Miser With Your Life",
-    "bg/2/50":"The Art of All Work"
+    "bg/2/50":"The Art of All Work",
+    "bg/2/51":"An Ocean Shrunk to a Puddle",
+    "bg/2/52":"Out of the Thick Forest",
+    "bg/2/53":"Unmoved by Flowery Words",
+    "bg/2/54":"How Would We Recognise You?",
+    "bg/2/55":"Satisfied From Within",
+    "bg/2/56":"Steady in Sun and Storm",
+    "bg/2/57":"No Rush of Praise, No Crash of Blame",
+    "bg/2/58":"Tortoise Mode",
+    "bg/2/59":"The Higher Taste",
+    "bg/2/60":"Even the Wise Get Pulled",
+    "bg/2/61":"Every Sense Engaged",
+    "bg/2/62":"How Wanting Turns to Anger",
+    "bg/2/63":"The Anger Fog",
+    "bg/2/64":"Free Within the Rules",
+    "bg/2/65":"Happy Mind, Clear Thinking",
+    "bg/2/66":"The Peace Equation",
+    "bg/2/67":"One Gust Is Enough",
+    "bg/2/68":"Backup From a Stronger Force",
+    "bg/2/69":"Awake While Others Sleep",
+    "bg/2/70":"Rivers In, Ocean Still",
+    "bg/2/71":"Who Owns It, Really?",
+    "bg/2/72":"Chapter 2 Debrief: Start Now"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],

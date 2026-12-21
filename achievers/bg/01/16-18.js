@@ -26,7 +26,7 @@ PIE_ACHIEVERS.define("bg/1/16-18",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Sañjaya very tactfully informed Dhṛtarāṣṭra that his unwise policy of deceiving the sons of Pāṇḍu and trying to put his own sons on the throne was not good.",
-   "The signs already showed that the whole Kuru dynasty would perish in the great battle, from Grandfather Bhīṣma to grandsons like Abhimanyu, with kings from many states.",
+   "The signs already showed that the whole Kuru dynasty, from Grandfather Bhīṣma to grandsons like Abhimanyu, would suffer greatly because of this policy.",
    "The whole disaster was due to King Dhṛtarāṣṭra, because he encouraged the policy his sons followed."
   ]
  },

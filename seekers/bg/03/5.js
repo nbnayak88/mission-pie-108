@@ -28,7 +28,7 @@ PIE_SEEKERS.define("bg/3/5",{
  "purport": {
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
-   "Activity is the soul’s nature; the body is a dead vehicle moved by the always-active soul.",
+   "Activity is the soul’s nature; the body is a lifeless vehicle moved by the always-active soul.",
    "So the soul must be engaged in the good work of Kṛṣṇa consciousness, or it will be engaged by illusion.",
    "Prescribed duties purify the soul, but in its natural function of Kṛṣṇa consciousness, whatever it does is good.",
    "One who takes to Kṛṣṇa consciousness suffers no loss even if imperfect (Bhāgavatam 1.5.17)."
@@ -94,7 +94,7 @@ PIE_SEEKERS.define("bg/3/5",{
  "note": {
   "paras": [
    "In Bhagavad-gītā 3.5, Kṛṣṇa says that everyone is forced to act helplessly according to the qualities acquired from the modes of material nature; therefore no one can refrain from doing something, not even for a moment.",
-   "In the purport, Śrīla Prabhupāda explains that activity is the soul’s nature; the body is a dead vehicle moved by the always-active soul. The soul must therefore be engaged in the good work of Kṛṣṇa consciousness, or it will be engaged by the illusory energy. Prescribed duties purify the soul of material modes, but in its natural function of Kṛṣṇa consciousness, whatever it does is good. Quoting Śrīmad-Bhāgavatam 1.5.17, he explains that one who takes to Kṛṣṇa consciousness suffers no loss even if imperfect, while purificatory processes without Kṛṣṇa consciousness help little; all such processes, including sannyāsa, are meant to reach Kṛṣṇa consciousness.",
+   "In the purport, Śrīla Prabhupāda explains that activity is the soul’s nature; the body is a lifeless vehicle moved by the always-active soul. The soul must therefore be engaged in the good work of Kṛṣṇa consciousness, or it will be engaged by the illusory energy. Prescribed duties purify the soul of material modes, but in its natural function of Kṛṣṇa consciousness, whatever it does is good. Quoting Śrīmad-Bhāgavatam 1.5.17, he explains that one who takes to Kṛṣṇa consciousness suffers no loss even if imperfect, while purificatory processes without Kṛṣṇa consciousness help little; all such processes, including sannyāsa, are meant to reach Kṛṣṇa consciousness.",
    "Approach for ages 11–14 (R-I-O): we focus on the soul’s natural activity and on engaging it in Kṛṣṇa consciousness.",
    "The real-talk scenes, dilemmas, audit statements, ecosystem prompts and actions are teaching tools, not statements of the verse. The Vibe Shift swap is optional: about ten minutes of kīrtana, japa or Gītā audio at low volume, with a grown-up’s OK; the settled scale is a simple self-check, not a measure of anxiety. Nothing is shared or scored, and progress stays only in this browser. If a young person writes something worrying in a reflection, respond with care and involve a trusted adult or professional."
   ]

@@ -29,7 +29,7 @@ PIE_SEEKERS.define("bg/1/46",{
   "intro": "Here is what Śrīla Prabhupāda explains about this verse, point by point.",
   "points": [
    "Arjuna had stood up on the chariot to observe the other side.",
-   "He was so afflicted with lamentation that he sat down again, setting aside his bow and arrows.",
+   "He was so afflicted with lamentation that he sat down again, setting aside his bow.",
    "Such a kind and soft-hearted person, in the devotional service of the Lord, is fit to receive self-knowledge.",
    "This ends Chapter 1, “Observing the Armies on the Battlefield of Kurukṣetra.” Kṛṣṇa’s teaching begins in Chapter 2."
   ]
@@ -94,7 +94,7 @@ PIE_SEEKERS.define("bg/1/46",{
  "note": {
   "paras": [
    "In Bhagavad-gītā 1.46, Sañjaya says that Arjuna, having spoken thus on the battlefield, cast aside his bow and arrows and sat down on the chariot, his mind overwhelmed with grief.",
-   "In the purport, Śrīla Prabhupāda explains that while observing the situation of the enemy, Arjuna stood up on the chariot, but he was so afflicted with lamentation that he sat down again, setting aside his bow and arrows. Such a kind and soft-hearted person, in the devotional service of the Lord, is fit to receive self-knowledge. This ends the Bhaktivedanta purports to the First Chapter, “Observing the Armies on the Battlefield of Kurukṣetra.”",
+   "In the purport, Śrīla Prabhupāda explains that while observing the situation of the enemy, Arjuna stood up on the chariot, but he was so afflicted with lamentation that he sat down again, setting aside his bow. Such a kind and soft-hearted person, in the devotional service of the Lord, is fit to receive self-knowledge. This ends the Bhaktivedanta purports to the First Chapter, “Observing the Armies on the Battlefield of Kurukṣetra.”",
    "Approach for ages 11–14 (R-I-O): this lesson is also the Chapter 1 recap. Arjuna’s sitting down is presented not as giving up for good, but as the moment he becomes ready to hear Kṛṣṇa, as Śrīla Prabhupāda’s purport indicates. Kṛṣṇa’s teaching begins in Chapter 2.",
    "The real-talk scenes, dilemmas, audit statements, ecosystem prompts and actions are teaching tools, not statements of the verse. The Vibe Shift swap is optional: about ten minutes of kīrtana, japa or Gītā audio at low volume, with a grown-up’s OK; the settled scale is a simple self-check, not a measure of anxiety. Nothing is shared or scored, and progress stays only in this browser. If a young person writes something worrying in a reflection, respond with care and involve a trusted adult or professional."
   ]
