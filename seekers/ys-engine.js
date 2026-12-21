@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="20",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="21",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -256,7 +256,22 @@ window.PIE_SEEKERS=(function(){
     "bg/6/29":"Kṛṣṇa in Every Heart",
     "bg/6/30":"Never Lost",
     "bg/6/31":"One Sun, Many Reflections",
-    "bg/6/32":"In Their Shoes"
+    "bg/6/32":"In Their Shoes",
+    "bg/6/33":"“That Sounds Impossible”",
+    "bg/6/34":"Harder Than the Wind",
+    "bg/6/35":"Practice and Letting Go",
+    "bg/6/36":"Fire and Water",
+    "bg/6/37":"What If I Wander Off?",
+    "bg/6/38":"The Little Cloud’s Worry",
+    "bg/6/39":"The Doubt Cutter",
+    "bg/6/40":"Nothing Good Is Ever Lost",
+    "bg/6/41":"A Fresh Start",
+    "bg/6/42":"A Wise Family",
+    "bg/6/43":"Kṛṣṇa Saves Your Page",
+    "bg/6/44":"The Magnet",
+    "bg/6/45":"The Long Journey Reaches Home",
+    "bg/6/46":"Be a Yogī",
+    "bg/6/47":"Chapter 6 Recap: The Top of the Mountain"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
