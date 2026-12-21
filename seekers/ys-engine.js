@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="32",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="33",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -427,7 +427,21 @@ window.PIE_SEEKERS=(function(){
     "bg/11/22":"Everyone Watching in Wonder",
     "bg/11/23":"Honest About Feelings",
     "bg/11/24":"Getting Steady Again",
-    "bg/11/25":"“Please Be Kind to Me”"
+    "bg/11/25":"“Please Be Kind to Me”",
+    "bg/11/26-27":"Kṛṣṇa Knows How the Story Ends",
+    "bg/11/28":"Every River Reaches the Ocean",
+    "bg/11/29":"Stop and Think, Little Moth",
+    "bg/11/30":"Light That Reaches Everywhere",
+    "bg/11/31":"“Please Tell Me Who You Are”",
+    "bg/11/32":"“I Am Time”",
+    "bg/11/33":"Just an Instrument",
+    "bg/11/34":"Don’t Worry, Do Your Part",
+    "bg/11/35":"Bowing Again and Again",
+    "bg/11/36":"The Whole World Rejoices",
+    "bg/11/37":"Why Even Brahmā Bows",
+    "bg/11/38":"The Knower and the Known",
+    "bg/11/39":"A Thousand Bows",
+    "bg/11/40":"Bows From Every Side"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
