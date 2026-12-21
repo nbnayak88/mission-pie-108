@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="10",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="11",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -117,7 +117,22 @@ window.PIE_SEEKERS=(function(){
     "bg/2/69":"Awake When Others Sleep",
     "bg/2/70":"Calm as the Ocean",
     "bg/2/71":"Change the Want",
-    "bg/2/72":"Chapter 2 Recap: Live in His Kingdom Now"
+    "bg/2/72":"Chapter 2 Recap: Live in His Kingdom Now",
+    "bg/3/1":"Is Spiritual Life an Excuse to Do Nothing?",
+    "bg/3/2":"One Clear Answer",
+    "bg/3/3":"Learn and Love",
+    "bg/3/4":"You Grow by Doing",
+    "bg/3/5":"Never Still",
+    "bg/3/6":"Fake Calm",
+    "bg/3/7":"The Sincere Sweeper",
+    "bg/3/8":"Show Up for Your Duties",
+    "bg/3/9":"Work as a Gift",
+    "bg/3/10":"The Kīrtana Gift",
+    "bg/3/11":"The Helping Circle",
+    "bg/3/12":"Give Back",
+    "bg/3/13":"Kṛṣṇa’s Plate First",
+    "bg/3/14":"The Wheel of Rain and Grain",
+    "bg/3/15":"From the Lord’s Breath"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
