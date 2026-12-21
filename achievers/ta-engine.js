@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="19",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="20",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -363,7 +363,47 @@ window.PIE_ACHIEVERS=(function(){
     "bg/9/31":"Say It Loud!",
     "bg/9/32":"Everyone Is Welcome",
     "bg/9/33":"Visiting, Not Living",
-    "bg/9/34":"Think, Love, Bow, Worship"
+    "bg/9/34":"Think, Love, Bow, Worship",
+    "bg/10/1":"Six Opulences, Fully Loaded",
+    "bg/10/2":"Before the Oldest Sage",
+    "bg/10/3":"No Birthday Candles",
+    "bg/10/4-5":"The Quality Catalogue",
+    "bg/10/6":"The Universe’s Family Tree",
+    "bg/10/7":"Know More, Love More",
+    "bg/10/8":"The Source Code",
+    "bg/10/9":"The Best Conversations",
+    "bg/10/10":"Inside Help",
+    "bg/10/11":"The Lamp in the Heart",
+    "bg/10/12-13":"Arjuna’s Big Yes",
+    "bg/10/14":"All True, Every Word",
+    "bg/10/15":"Only Kṛṣṇa Knows Kṛṣṇa",
+    "bg/10/16":"Asking for Everyone",
+    "bg/10/17":"Reminders Everywhere",
+    "bg/10/18":"Never Enough Nectar",
+    "bg/10/19":"The Endless Treasure Chest",
+    "bg/10/20":"Beginning, Middle, End",
+    "bg/10/21":"Sky Treasures",
+    "bg/10/22":"The Spark of Life",
+    "bg/10/23":"Four More Wonders",
+    "bg/10/24":"Teacher, Commander, Ocean",
+    "bg/10/25":"The Sound Offering",
+    "bg/10/26":"Shade, Song and Wisdom",
+    "bg/10/27":"The Ocean’s Surprise Gifts",
+    "bg/10/28":"The Endless-Milk Cows",
+    "bg/10/29":"The Endless Serpent and the Fair Judge",
+    "bg/10/30":"Brave Prahlāda",
+    "bg/10/31":"Wind, Rāma and Gaṅgā",
+    "bg/10/32":"Winning vs Finding the Truth",
+    "bg/10/33":"The Letter A",
+    "bg/10/34":"Seven Character Jewels",
+    "bg/10/35":"Kṛṣṇa’s Favourite Seasons",
+    "bg/10/36":"Splendour and Victory",
+    "bg/10/37":"Four Great Names",
+    "bg/10/38":"Doing Right, Quiet Time, Wisdom",
+    "bg/10/39":"The Seed of Everything",
+    "bg/10/40":"Just a Sample",
+    "bg/10/41":"The Wow Detector",
+    "bg/10/42":"One Part Holds Everything"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
