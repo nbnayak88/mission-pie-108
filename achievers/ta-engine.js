@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="25",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="26",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -543,7 +543,26 @@ window.PIE_ACHIEVERS=(function(){
     "bg/15/17":"The One Who Holds Everyone",
     "bg/15/18":"Puruṣottama, the Very Best",
     "bg/15/19":"Know Him, Love Him",
-    "bg/15/20":"The Most Secret Treasure"
+    "bg/15/20":"The Most Secret Treasure",
+    "bg/16/1-3":"Twenty-Six Divine Qualities",
+    "bg/16/4":"Six Habits That Pull Down",
+    "bg/16/5":"“Don’t Worry, Arjuna!”",
+    "bg/16/6":"Two Ways of Living",
+    "bg/16/7":"Clean Outside, Clean Inside",
+    "bg/16/8":"Not by Accident!",
+    "bg/16/9":"Clever Hands That Help",
+    "bg/16/10":"The Never-Full Cup",
+    "bg/16/11-12":"Worries Without End",
+    "bg/16/13-15":"“Mine, Mine, Mine!”",
+    "bg/16/16":"Untangling the Knots",
+    "bg/16/17":"For Kṛṣṇa, Not for Show",
+    "bg/16/18":"Kṛṣṇa Lives in Every Heart",
+    "bg/16/19":"Kṛṣṇa Is in Charge",
+    "bg/16/20":"Kṛṣṇa Hates No One",
+    "bg/16/21":"Three Gates to Keep Shut",
+    "bg/16/22":"The Road Past the Gates",
+    "bg/16/23":"Knowing and Doing",
+    "bg/16/24":"Kṛṣṇa’s Book Is My Guide"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
