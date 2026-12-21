@@ -6,9 +6,23 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
-    "bg/1/1":"The Question Behind the Question"
+    "bg/1/1":"The Question Behind the Question",
+    "bg/1/2":"Polite on the Outside",
+    "bg/1/3":"The Student Across the Field",
+    "bg/1/4":"Measuring Everyone Against Two",
+    "bg/1/5":"A List That Keeps Growing",
+    "bg/1/6":"Young, and Already Great",
+    "bg/1/7":"Now Look at Our Side",
+    "bg/1/8":"Family Names on the List",
+    "bg/1/9":"Ready to Give Everything for the Wrong Cause",
+    "bg/1/10":"Strength on Paper",
+    "bg/1/11":"Keeping Everyone on Side",
+    "bg/1/12":"The Grandfather Who Knew",
+    "bg/1/13":"When Everyone Gets Loud",
+    "bg/1/14":"White Horses, Different Sound",
+    "bg/1/15":"Names You Earn"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
