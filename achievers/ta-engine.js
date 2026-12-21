@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="29",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="30",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -628,7 +628,43 @@ window.PIE_ACHIEVERS=(function(){
     "bg/18/37":"Scales Before Songs",
     "bg/18/38":"The Dizzy Ride",
     "bg/18/39":"The Couch Magnet",
-    "bg/18/40":"Waves on Every Shore"
+    "bg/18/40":"Waves on Every Shore",
+    "bg/18/41":"One Team, Many Positions",
+    "bg/18/42":"The Teacher’s Toolkit",
+    "bg/18/43":"The Protector’s Qualities",
+    "bg/18/44":"Fields, Cows and Helping Hands",
+    "bg/18/45":"Play Your Position",
+    "bg/18/46":"A Garland of Work",
+    "bg/18/47":"My Own Handwriting",
+    "bg/18/48":"Roses Have Thorns",
+    "bg/18/49":"The Library Book",
+    "bg/18/50":"The Summit Map",
+    "bg/18/51-53":"The Light Backpack",
+    "bg/18/54":"Full Battery",
+    "bg/18/55":"Knowing a Friend",
+    "bg/18/56":"The All-Access Pass",
+    "bg/18/57":"The Co-Pilot",
+    "bg/18/58":"The Bridge",
+    "bg/18/59":"The Coach’s Plan",
+    "bg/18/60":"Feather or Bird?",
+    "bg/18/61":"The Friend Who Remembers Everything",
+    "bg/18/62":"Home Base",
+    "bg/18/63":"The Invitation",
+    "bg/18/64":"The Best-Friend Letter",
+    "bg/18/65":"Four Moves of Love",
+    "bg/18/66":"The Safety Net",
+    "bg/18/67":"The Treasure Case",
+    "bg/18/68":"The Story Chain",
+    "bg/18/69":"Kṛṣṇa’s Favourite Messenger",
+    "bg/18/70":"Study as an Offering",
+    "bg/18/71":"The Listening Gift",
+    "bg/18/72":"The Understanding Check",
+    "bg/18/73":"Found the Lost Key",
+    "bg/18/74":"A Sky Full of Stars",
+    "bg/18/75":"The Live Broadcast",
+    "bg/18/76":"The Song That Gets Sweeter",
+    "bg/18/77":"The Kaleidoscope",
+    "bg/18/78":"Wherever Kṛṣṇa Is"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
