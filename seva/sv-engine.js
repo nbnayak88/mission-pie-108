@@ -7,7 +7,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_SEVA=(function(){
   "use strict";
-  const VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/sv-engine\.js.*$/,""):"seva/";
+  const VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/sv-engine\.js.*$/,""):"seva/";
   const PERS={
     "bhakti-vriksha":["05","Bhakti Vriksha"],"homemaker":["06","Homemaker"],"youth-forum":["07","Youth Forum"],"vaishnavi-forum":["08","Vaishnavi Forum"],
     "professional":["09","Professional"],"entrepreneur":["10","Entrepreneur"],"academic":["11","Academic"],"facilitator":["12","Facilitator"],
@@ -15,7 +15,8 @@ window.PIE_SEVA=(function(){
   };
   /* key -> persona -> lesson title (so chips show without loading the lesson file) */
   const DONE={
-    "sb/3/3/1":{"bhakti-vriksha":"A Circle That Serves Our Elders","homemaker":"A Home Without Hidden Worries","youth-forum":"Seven Days as a Worthy Son","vaishnavi-forum":"Bringing Peace to Someone’s Parents","professional":"Remove the Blocker, Then Prove It’s Gone","entrepreneur":"Build for Their Well-being","academic":"Reading a Summary Verse Closely","facilitator":"Session Plan: Caring for Parents as Service","parent":"What Our Children Learn From How We Care","exam-student":"Study That Brings Peace Home","newcomer":"Meet Kṛṣṇa, the Caring Son","retiree":"The Elder Who Was Set Free"}
+    "sb/3/3/1":{"bhakti-vriksha":"A Circle That Serves Our Elders","homemaker":"A Home Without Hidden Worries","youth-forum":"Seven Days as a Worthy Son","vaishnavi-forum":"Bringing Peace to Someone’s Parents","professional":"Remove the Blocker, Then Prove It’s Gone","entrepreneur":"Build for Their Well-being","academic":"Reading a Summary Verse Closely","facilitator":"Session Plan: Caring for Parents as Service","parent":"What Our Children Learn From How We Care","exam-student":"Study That Brings Peace Home","newcomer":"Meet Kṛṣṇa, the Caring Son","retiree":"The Elder Who Was Set Free"},
+    "sb/3/3/2":{"bhakti-vriksha": "A Circle That Honours Its Teachers", "homemaker": "A Home That Says Thank You", "youth-forum": "Be the Student Your Mentor Deserves", "vaishnavi-forum": "Grateful Learning, Graceful Giving", "professional": "Credit the Ones Who Trained You", "entrepreneur": "Pay Your Teachers First", "academic": "Learning by Hearing: A Close Reading", "facilitator": "Session Plan: The Grateful Student", "parent": "Teaching Our Children to Thank Their Teachers", "exam-student": "Hear It Once, Properly", "newcomer": "Kṛṣṇa Goes to School", "retiree": "The Teacher in You"}
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

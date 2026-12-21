@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="52",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="53",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -665,7 +665,7 @@ window.PIE_SEEKERS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is: Chapter 18 Recap",
-    "sb/3/3/1":"Showing Up for Your Parents"
+    "sb/3/3/1":"Showing Up for Your Parents","sb/3/3/2":"Learning That Says Thank You"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
