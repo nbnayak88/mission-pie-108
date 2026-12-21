@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="24",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="25",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -315,7 +315,21 @@ window.PIE_SEEKERS=(function(){
     "bg/8/11":"Training Ground",
     "bg/8/12":"Gatekeeper of the Senses",
     "bg/8/13":"The Sound That Is Kṛṣṇa",
-    "bg/8/14":"Easy to Reach"
+    "bg/8/14":"Easy to Reach",
+    "bg/8/15":"The Forever Home",
+    "bg/8/16":"The Elevator That Always Comes Back",
+    "bg/8/17":"Brahmā’s Giant Day",
+    "bg/8/18":"The Universe Breathes",
+    "bg/8/19":"Off the Merry-Go-Round",
+    "bg/8/20":"The World That Never Breaks",
+    "bg/8/21":"Virtual Tour: Goloka",
+    "bg/8/22":"The Only Key Is Love",
+    "bg/8/23":"Trust the Pilot",
+    "bg/8/24":"The Path of Light",
+    "bg/8/25":"A Holiday on the Moon",
+    "bg/8/26":"Two Roads",
+    "bg/8/27":"Never Lost",
+    "bg/8/28":"One Step Does It All: Chapter 8 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
