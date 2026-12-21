@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="12",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="13",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -182,7 +182,27 @@ window.PIE_ACHIEVERS=(function(){
     "bg/4/19":"Burning Up Reactions",
     "bg/4/20":"Best Effort, Then Release",
     "bg/4/21":"Like a Hand Serving the Body",
-    "bg/4/22":"Content With Honest Gain"
+    "bg/4/22":"Content With Honest Gain",
+    "bg/4/23":"Work That Disappears Into Him",
+    "bg/4/24":"Same Substance Cures",
+    "bg/4/25":"Different Offerings, Different Targets",
+    "bg/4/26":"Guard What You Hear",
+    "bg/4/27":"Two Directions of the Soul",
+    "bg/4/28":"Many Ways to Give",
+    "bg/4/29":"Give the Senses a Job",
+    "bg/4/30":"The Taste of Sacrifice",
+    "bg/4/31":"No Giving, No Happiness",
+    "bg/4/32":"Many Paths, One Purpose",
+    "bg/4/33":"Knowing Why Changes Everything",
+    "bg/4/34":"Approach, Ask, Serve",
+    "bg/4/35":"Everyone Belongs to Kṛṣṇa",
+    "bg/4/36":"A Boat for Anyone",
+    "bg/4/37":"Burned Clean",
+    "bg/4/38":"The Ripest Fruit",
+    "bg/4/39":"Faith Opens the Door",
+    "bg/4/40":"Stuck in Permanent Doubt",
+    "bg/4/41":"Doubts Cut, Work Freed",
+    "bg/4/42":"Chapter 4 Debrief: Cut the Doubt, Stand Up"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
