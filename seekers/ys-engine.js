@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="45",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="46",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -622,7 +622,24 @@ window.PIE_SEEKERS=(function(){
     "bg/18/31":"The Blurry Signpost",
     "bg/18/32":"Mirror Writing",
     "bg/18/33":"Deep Roots",
-    "bg/18/34":"The Prize Magnet"
+    "bg/18/34":"The Prize Magnet",
+    "bg/18/35":"The Stuck Song",
+    "bg/18/36":"Flavourless Gum",
+    "bg/18/37":"Scales Before Songs",
+    "bg/18/38":"The Dizzy Ride",
+    "bg/18/39":"The Couch Magnet",
+    "bg/18/40":"Waves on Every Shore",
+    "bg/18/41":"One Team, Many Positions",
+    "bg/18/42":"The Teacher’s Toolkit",
+    "bg/18/43":"The Protector’s Shield",
+    "bg/18/44":"Fields, Cows and Helping Hands",
+    "bg/18/45":"Play Your Position",
+    "bg/18/46":"A Garland of Work",
+    "bg/18/47":"My Own Handwriting",
+    "bg/18/48":"Roses Have Thorns",
+    "bg/18/49":"The Library Book",
+    "bg/18/50":"The Summit Map",
+    "bg/18/51-53":"The Light Backpack"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
