@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="14",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="15",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -229,7 +229,26 @@ window.PIE_ACHIEVERS=(function(){
     "bg/5/25":"The Deepest Kind of Help",
     "bg/5/26":"Close, Even From Far",
     "bg/5/27-28":"Free From Fear, Anger and Grabbing",
-    "bg/5/29":"Chapter 5 Debrief: The Peace Formula"
+    "bg/5/29":"Chapter 5 Debrief: The Peace Formula",
+    "bg/6/1":"The Real Yogī Does the Work",
+    "bg/6/2":"Renunciation and Yoga Are One",
+    "bg/6/3":"The Yoga Ladder",
+    "bg/6/4":"Full, So Not Grabbing",
+    "bg/6/5":"Your Mind: Teammate or Saboteur?",
+    "bg/6/6":"Conquer It, Befriend It",
+    "bg/6/7":"Same in Heat and Cold",
+    "bg/6/8":"From Knowing to Realising",
+    "bg/6/9":"The Fair Referee",
+    "bg/6/10":"Your Kṛṣṇa Space",
+    "bg/6/11-12":"Setting Up for Success",
+    "bg/6/13-14":"Unafraid, Mind on Kṛṣṇa",
+    "bg/6/15":"Where Yoga Is Meant to Lead",
+    "bg/6/16":"Balance, Not Extremes",
+    "bg/6/17":"A Balanced Day",
+    "bg/6/18":"Every Sense With a Job",
+    "bg/6/19":"A Flame in Still Air",
+    "bg/6/20-23":"The Treasure Nothing Can Take",
+    "bg/6/24":"Determined Like the Sparrow"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
