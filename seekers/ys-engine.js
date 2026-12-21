@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="14",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="15",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -174,7 +174,21 @@ window.PIE_SEEKERS=(function(){
     "bg/4/11":"He Loves You Back",
     "bg/4/12":"Quick Bubbles or Forever Treasure?",
     "bg/4/13":"Every Part Matters",
-    "bg/4/14":"Rain on Every Seed"
+    "bg/4/14":"Rain on Every Seed",
+    "bg/4/15":"In Their Footsteps",
+    "bg/4/16":"Even the Smart Get Confused",
+    "bg/4/17":"Three Kinds of Doing",
+    "bg/4/18":"Busy Yet Free",
+    "bg/4/19":"The Knowledge Fire",
+    "bg/4/20":"Do Your Best, Then Let Go",
+    "bg/4/21":"Like a Hand of the Body",
+    "bg/4/22":"Steady in Win or Lose",
+    "bg/4/23":"Melting Into Transcendence",
+    "bg/4/24":"Everything Touched by Kṛṣṇa",
+    "bg/4/25":"Straight to the Source",
+    "bg/4/26":"What Goes in Your Ears",
+    "bg/4/27":"Turning Inward",
+    "bg/4/28":"Many Ways of Giving"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
