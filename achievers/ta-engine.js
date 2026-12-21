@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="17",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="18",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -301,7 +301,35 @@ window.PIE_ACHIEVERS=(function(){
     "bg/7/27":"Off the Seesaw",
     "bg/7/28":"Steady Service",
     "bg/7/29":"The Soul Never Gets Old",
-    "bg/7/30":"Knowing Kṛṣṇa Always"
+    "bg/7/30":"Knowing Kṛṣṇa Always",
+    "bg/8/1":"Seven Big Questions",
+    "bg/8/2":"Who Is the Lord of Sacrifice?",
+    "bg/8/3":"The Real You",
+    "bg/8/4":"The Cosmic Map",
+    "bg/8/5":"Practice Makes It Natural",
+    "bg/8/6":"Your Mind’s Playlist",
+    "bg/8/7":"Both Hands Busy",
+    "bg/8/8":"Caterpillar to Butterfly",
+    "bg/8/9":"Kṛṣṇa’s Profile",
+    "bg/8/10":"Steady by Devotion",
+    "bg/8/11":"A Training Ground",
+    "bg/8/12":"Guarding the Senses",
+    "bg/8/13":"The Sound That Is Kṛṣṇa",
+    "bg/8/14":"Easy to Reach",
+    "bg/8/15":"The Forever Home",
+    "bg/8/16":"The Elevator That Comes Back",
+    "bg/8/17":"Brahmā’s Giant Day",
+    "bg/8/18":"The Universe Breathes",
+    "bg/8/19":"Off the Merry-Go-Round",
+    "bg/8/20":"The World That Never Breaks",
+    "bg/8/21":"Virtual Tour: Goloka",
+    "bg/8/22":"The Only Key Is Love",
+    "bg/8/23":"Trust the Pilot",
+    "bg/8/24":"The Path of Light",
+    "bg/8/25":"A Holiday on the Moon",
+    "bg/8/26":"Two Roads",
+    "bg/8/27":"Never Bewildered",
+    "bg/8/28":"One Step Does It All"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
