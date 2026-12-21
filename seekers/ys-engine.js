@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="44",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="45",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -604,7 +604,25 @@ window.PIE_SEEKERS=(function(){
     "bg/18/13":"Behind the Scenes",
     "bg/18/14":"The Film Crew",
     "bg/18/15":"Three Channels",
-    "bg/18/16":"Roll the Credits"
+    "bg/18/16":"Roll the Credits",
+    "bg/18/17":"The Kite and the String",
+    "bg/18/18":"The Science Experiment",
+    "bg/18/19":"Three Radio Stations",
+    "bg/18/20":"One Current, Many Bulbs",
+    "bg/18/21":"Covers and Stories",
+    "bg/18/22":"One Puzzle Piece",
+    "bg/18/23":"The Steady Clock",
+    "bg/18/24":"Revving the Engine",
+    "bg/18/25":"The Pause Button",
+    "bg/18/26":"The Marathon Runner",
+    "bg/18/27":"The Rollercoaster Heart",
+    "bg/18/28":"Tomorrow’s Mountain",
+    "bg/18/29":"The Navigator and the Anchor",
+    "bg/18/30":"The Labelled Map",
+    "bg/18/31":"The Blurry Signpost",
+    "bg/18/32":"Mirror Writing",
+    "bg/18/33":"Deep Roots",
+    "bg/18/34":"The Prize Magnet"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
