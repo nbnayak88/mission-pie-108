@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="96",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="99",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -665,7 +665,7 @@ window.PIE_CURIOUS=(function(){
     "bg/18/76":"The Song That Gets Sweeter",
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is",
-    "sb/3/3/1":"The Son Who Ended the Worry","sb/3/3/2":"The Student Who Heard It Once","sb/3/3/3":"The Letter Kṛṣṇa Answered","sb/3/3/4":"The Bull-Taming Challenge","sb/3/3/5":"The Flower Tree From Heaven","sb/3/3/6":"The Company You Keep","sb/3/3/7":"The Friend of Everyone in Trouble","sb/3/3/8":"Everyone Gets the Whole Kṛṣṇa","sb/3/3/9":"A Family Just Like Him","sb/3/3/10":"Kṛṣṇa Lets His Friends Win","sb/3/3/11":"The Protector’s Long List","sb/3/3/12":"When Cousins Quarrel","sb/3/3/13":"Bad Advice, Big Trouble","sb/3/3/14":"The Earth’s Heavy Backpack","sb/3/3/15":"Helpers in Kṛṣṇa’s Plan","sb/3/3/16":"The Honest King’s Crown","sb/3/3/17":"Kṛṣṇa With Baby Parīkṣit","sb/3/3/18":"The King Who Followed Kṛṣṇa","sb/3/3/19":"Kṛṣṇa Follows the Rules","sb/3/3/20":"Kṛṣṇa’s Sweet Smile","sb/3/3/21":"Kṛṣṇa Makes Everyone Happy","sb/3/3/22":"A Time for Everything","sb/3/3/23":"Knowing Kṛṣṇa by Serving"
+    "sb/3/3/1":"The Son Who Ended the Worry","sb/3/3/2":"The Student Who Heard It Once","sb/3/3/3":"The Letter Kṛṣṇa Answered","sb/3/3/4":"The Bull-Taming Challenge","sb/3/3/5":"The Flower Tree From Heaven","sb/3/3/6":"The Company You Keep","sb/3/3/7":"The Friend of Everyone in Trouble","sb/3/3/8":"Everyone Gets the Whole Kṛṣṇa","sb/3/3/9":"A Family Just Like Him","sb/3/3/10":"Kṛṣṇa Lets His Friends Win","sb/3/3/11":"The Protector’s Long List","sb/3/3/12":"When Cousins Quarrel","sb/3/3/13":"Bad Advice, Big Trouble","sb/3/3/14":"The Earth’s Heavy Backpack","sb/3/3/15":"Helpers in Kṛṣṇa’s Plan","sb/3/3/16":"The Honest King’s Crown","sb/3/3/17":"Kṛṣṇa With Baby Parīkṣit","sb/3/3/18":"The King Who Followed Kṛṣṇa","sb/3/3/19":"Kṛṣṇa Follows the Rules","sb/3/3/20":"Kṛṣṇa’s Sweet Smile","sb/3/3/21":"Kṛṣṇa Makes Everyone Happy","sb/3/3/22":"A Time for Everything","sb/3/3/23":"Knowing Kṛṣṇa by Serving","sb/3/3/24":"When Jokes Go Too Far","sb/3/3/25":"A Trip to a Holy Place","sb/3/3/26":"Thank You, Everyone!"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
