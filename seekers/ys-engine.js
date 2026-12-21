@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="23",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="24",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -301,7 +301,21 @@ window.PIE_SEEKERS=(function(){
     "bg/7/27":"Off the Seesaw",
     "bg/7/28":"A Steady Promise",
     "bg/7/29":"The Soul Never Gets Old",
-    "bg/7/30":"Chapter 7 Recap: Knowing Kṛṣṇa Always"
+    "bg/7/30":"Chapter 7 Recap: Knowing Kṛṣṇa Always",
+    "bg/8/1":"Seven Big Questions",
+    "bg/8/2":"The Swan and the Stem",
+    "bg/8/3":"The Real You",
+    "bg/8/4":"The Cosmic Map",
+    "bg/8/5":"Practice Makes It Natural",
+    "bg/8/6":"Your Mind’s Playlist",
+    "bg/8/7":"Both Hands Busy",
+    "bg/8/8":"Caterpillar Becomes Butterfly",
+    "bg/8/9":"Kṛṣṇa’s Profile",
+    "bg/8/10":"Steady as a Mountain",
+    "bg/8/11":"Training Ground",
+    "bg/8/12":"Gatekeeper of the Senses",
+    "bg/8/13":"The Sound That Is Kṛṣṇa",
+    "bg/8/14":"Easy to Reach"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
