@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_CURIOUS=(function(){
   "use strict";
-  const PERSONA="nep-b",VER="102",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
+  const PERSONA="nep-b",VER="103",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cl-engine\.js.*$/,""):"curious/";
   const DONE={
     "bg/1/1":"The Question That Opens the Gītā",
     "bg/1/2":"The Fear Behind the Words",
@@ -666,6 +666,28 @@ window.PIE_CURIOUS=(function(){
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is",
     "sb/1/1/1":"The Cause of All Causes",
+    "sb/1/1/2":"Religion Without Cheating",
+    "sb/1/1/3":"Ripe Fruit of the Wish Tree",
+    "sb/1/1/4":"A Thousand-Year Gift",
+    "sb/1/1/5":"Morning Questions",
+    "sb/1/1/6":"The Spotless Teacher",
+    "sb/1/1/7":"The Teacher Who Knew Them All",
+    "sb/1/1/8":"The Student Teachers Trust",
+    "sb/1/1/9":"The Question for Everyone",
+    "sb/1/1/10":"Seeing the Age, Wanting to Help",
+    "sb/1/1/11":"Finding the Essence",
+    "sb/1/1/12":"The Protector of Devotees",
+    "sb/1/1/13":"Two Conditions for Hearing",
+    "sb/1/1/14":"Stronger Than Fear Itself",
+    "sb/1/1/15":"The River and the Saint",
+    "sb/1/1/16":"The Cure for Quarrels",
+    "sb/1/1/17":"The God Who Is Never Idle",
+    "sb/1/1/18":"Auspicious Adventures",
+    "sb/1/1/19":"Never Tired of Hearing",
+    "sb/1/1/20":"God in Disguise",
+    "sb/1/1/21":"The Method for Our Age",
+    "sb/1/1/22":"Captain for the Crossing",
+    "sb/1/1/23":"The Protector of Dharma",
     "sb/3/3/1":"The Son Who Ended the Worry","sb/3/3/2":"The Student Who Heard It Once","sb/3/3/3":"The Letter Kṛṣṇa Answered","sb/3/3/4":"The Bull-Taming Challenge","sb/3/3/5":"The Flower Tree From Heaven","sb/3/3/6":"The Company You Keep","sb/3/3/7":"The Friend of Everyone in Trouble","sb/3/3/8":"Everyone Gets the Whole Kṛṣṇa","sb/3/3/9":"A Family Just Like Him","sb/3/3/10":"Kṛṣṇa Lets His Friends Win","sb/3/3/11":"The Protector’s Long List","sb/3/3/12":"When Cousins Quarrel","sb/3/3/13":"Bad Advice, Big Trouble","sb/3/3/14":"The Earth’s Heavy Backpack","sb/3/3/15":"Helpers in Kṛṣṇa’s Plan","sb/3/3/16":"The Honest King’s Crown","sb/3/3/17":"Kṛṣṇa With Baby Parīkṣit","sb/3/3/18":"The King Who Followed Kṛṣṇa","sb/3/3/19":"Kṛṣṇa Follows the Rules","sb/3/3/20":"Kṛṣṇa’s Sweet Smile","sb/3/3/21":"Kṛṣṇa Makes Everyone Happy","sb/3/3/22":"A Time for Everything","sb/3/3/23":"Knowing Kṛṣṇa by Serving","sb/3/3/24":"When Jokes Go Too Far","sb/3/3/25":"A Trip to a Holy Place","sb/3/3/26":"Thank You, Everyone!","sb/3/3/27":"Gifts for the Teachers","sb/3/3/28":"Prasāda and a Big Bow"
   };
   const defs={},loading={};

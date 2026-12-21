@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="80",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="81",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -666,6 +666,28 @@ window.PIE_SEEKERS=(function(){
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is: Chapter 18 Recap",
     "sb/1/1/1":"Who’s Behind It All?",
+    "sb/1/1/2":"Real or Fake?",
+    "sb/1/1/3":"Thirsty for Flavour",
+    "sb/1/1/4":"Start at the Root",
+    "sb/1/1/5":"Ask, Don’t Attack",
+    "sb/1/1/6":"Hear It, Then Share It",
+    "sb/1/1/7":"The Author Explains",
+    "sb/1/1/8":"Why Mentors Open Up",
+    "sb/1/1/9":"Keep It Simple, Keep It for All",
+    "sb/1/1/10":"Diagnosis of an Age",
+    "sb/1/1/11":"Signal Over Noise",
+    "sb/1/1/12":"Who Has Your Back?",
+    "sb/1/1/13":"Who You Hear It From",
+    "sb/1/1/14":"The Way Out of the Knot",
+    "sb/1/1/15":"Contact Changes You",
+    "sb/1/1/16":"Why Is Everyone Fighting?",
+    "sb/1/1/17":"More Real Than the Screen",
+    "sb/1/1/18":"The One Who Is Truly Free",
+    "sb/1/1/19":"Why Doesn’t It Get Old?",
+    "sb/1/1/20":"Not Made by Popular Vote",
+    "sb/1/1/21":"Time Well Spent",
+    "sb/1/1/22":"Who’s Steering Your Ship?",
+    "sb/1/1/23":"Where Does Dharma Go?",
     "sb/3/3/1":"Showing Up for Your Parents","sb/3/3/2":"Learning That Says Thank You","sb/3/3/3":"Speak Up, Be Heard","sb/3/3/4":"Pride Breaks, Grace Wins","sb/3/3/5":"Anger Makes You Blind","sb/3/3/6":"Your Circle Shapes You","sb/3/3/7":"The One Who Shows Up","sb/3/3/8":"Fully Present","sb/3/3/9":"What You Inherit, What You Choose","sb/3/3/10":"Share the Spotlight","sb/3/3/11":"The Protector and His Team","sb/3/3/12":"How Quarrels Grow","sb/3/3/13":"Who’s in Your Ear?","sb/3/3/14":"What Makes Life Heavy?","sb/3/3/15":"Clear Head, Calm Heart","sb/3/3/16":"Show the Way","sb/3/3/17":"You Are Not Your Body","sb/3/3/18":"Team Brothers","sb/3/3/19":"Enjoy Without Getting Stuck","sb/3/3/20":"Words Like Nectar","sb/3/3/21":"Make Time for Your People","sb/3/3/22":"Growing Up, Letting Go","sb/3/3/23":"Who’s Really in Control?","sb/3/3/24":"It Was Only a Joke?","sb/3/3/25":"You Don’t See the Whole Story","sb/3/3/26":"Who Do You Owe?","sb/3/3/27":"Who Looks After the Helpers?","sb/3/3/28":"Food With Gratitude"
   };
   const defs={},loading={};

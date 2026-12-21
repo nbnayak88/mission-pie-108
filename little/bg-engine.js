@@ -2,7 +2,7 @@
    One shared engine; each lesson lives in little/bg/CC/V.js and is loaded only when it is opened.
    Lesson files call PIE_GITA.define(key, spec). Scripture paraphrases link to Vedabase; no text is copied. */
 window.PIE_GITA=(()=>{
-  const PERSONA="nep-a",VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
+  const PERSONA="nep-a",VER="3",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/bg-engine\.js.*$/,""):"little/";
   /* Built lessons, in Gita order: key -> title. Add one line per finished lesson. */
   const DONE={
     "bg/1/1":"Sañjaya’s Faraway Eyes",
@@ -663,7 +663,29 @@ window.PIE_GITA=(()=>{
     "bg/18/77":"Wonder Again and Again",
     "bg/18/78":"Wherever Krishna Is: Chapter 18 Recap",
     /* Śrīmad-Bhāgavatam lessons: lesson files in little/sb/CC/CC/V.js */
-    "sb/1/1/1":"Where Everything Begins"
+    "sb/1/1/1":"Where Everything Begins",
+    "sb/1/1/2":"Krishna Comes to Listening Ears",
+    "sb/1/1/3":"The Parrot’s Sweet Fruit",
+    "sb/1/1/4":"The Forest of Kind Sages",
+    "sb/1/1/5":"The Best Seat for Our Teacher",
+    "sb/1/1/6":"Story Ears On!",
+    "sb/1/1/7":"Big Things and Small Things",
+    "sb/1/1/8":"The Gentle Listener",
+    "sb/1/1/9":"The Very Best for Everyone",
+    "sb/1/1/10":"The Sages Who Cared",
+    "sb/1/1/11":"The Best Part",
+    "sb/1/1/12":"Krishna Who Looks After His Friends",
+    "sb/1/1/13":"Ready Ears",
+    "sb/1/1/14":"The Name That Fear Runs From",
+    "sb/1/1/15":"Friends Who Make Hearts Shine",
+    "sb/1/1/16":"Stories That Sweep Away Grumps",
+    "sb/1/1/17":"Nārada Sings, We Listen",
+    "sb/1/1/18":"Stories Full of Blessings",
+    "sb/1/1/19":"Sweeter Every Time",
+    "sb/1/1/20":"The Boy Who Held Up a Hill",
+    "sb/1/1/21":"The Song for Our Time",
+    "sb/1/1/22":"The Captain We Trust",
+    "sb/1/1/23":"A Safe Home for Goodness"
   };
   /* Lesson pages per chapter (Vedabase joins some verses, e.g. 1.16–18). */
   const CH=[39,71,43,42,27,42,30,28,34,40,52,16,29,24,19,19,26,76];

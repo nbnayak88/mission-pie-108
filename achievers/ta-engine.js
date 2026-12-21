@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="59",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="60",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -666,6 +666,28 @@ window.PIE_ACHIEVERS=(function(){
     "bg/18/77":"The Kaleidoscope",
     "bg/18/78":"Wherever Kṛṣṇa Is",
     "sb/1/1/1":"Origin Story",
+    "sb/1/1/2":"The Motive Test",
+    "sb/1/1/3":"Rasa: The Taste Everyone Seeks",
+    "sb/1/1/4":"Why Serve the Centre?",
+    "sb/1/1/5":"The Art of the Respectful Question",
+    "sb/1/1/6":"Character Before the Microphone",
+    "sb/1/1/7":"Defend It With Knowledge",
+    "sb/1/1/8":"Teachability",
+    "sb/1/1/9":"The Ultimate Good",
+    "sb/1/1/10":"Symptoms of the Iron Age",
+    "sb/1/1/11":"What Truly Satisfies",
+    "sb/1/1/12":"The Purpose of the Descent",
+    "sb/1/1/13":"The Chain of Transmission",
+    "sb/1/1/14":"A Name With Real Power",
+    "sb/1/1/15":"The Mentor Effect",
+    "sb/1/1/16":"The Missing Ingredient in Peace",
+    "sb/1/1/17":"Enjoy, Renounce or Serve?",
+    "sb/1/1/18":"Freedom Without Strings",
+    "sb/1/1/19":"Static News, Dynamic News",
+    "sb/1/1/20":"The Hidden Godhead",
+    "sb/1/1/21":"Read the Age, Choose the Method",
+    "sb/1/1/22":"Crossing the Ocean of Kali",
+    "sb/1/1/23":"The Succession Question",
     "sb/3/3/1":"The Worthy Son Test","sb/3/3/2":"The Gratitude Ledger","sb/3/3/3":"Who Gets to Choose?","sb/3/3/4":"Meet the Bar, Drop the Ego","sb/3/3/5":"The Misjudgement","sb/3/3/6":"Nature, Nurture, Narakāsura","sb/3/3/7":"Rejected by All, Accepted by One","sb/3/3/8":"Personal, Not Generic","sb/3/3/9":"Legacy by Design","sb/3/3/10":"Be the Instrument","sb/3/3/11":"Do It, or Delegate It?","sb/3/3/12":"Strength That Shook the Earth","sb/3/3/13":"The Advisors Who Sank Him","sb/3/3/14":"Is the Earth Overcrowded?","sb/3/3/15":"Individual, Not Independent","sb/3/3/16":"Why Integrity Should Lead","sb/3/3/17":"The Soul Behind the Body","sb/3/3/18":"Leadership Under a Higher Will","sb/3/3/19":"Detached, Not Disengaged","sb/3/3/20":"Character Is the Real Wealth","sb/3/3/21":"Affection Isn’t Weakness","sb/3/3/22":"Life in Stages","sb/3/3/23":"Knowing by Serving","sb/3/3/24":"The Cost of Disrespect","sb/3/3/25":"Trusting a Plan You Can’t See","sb/3/3/26":"The Debt of Gratitude","sb/3/3/27":"Qualities, Not Birth","sb/3/3/28":"Can a Factory Make Food?"
   };
   const SPRINT={
