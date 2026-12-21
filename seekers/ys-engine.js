@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="12",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="13",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -147,7 +147,20 @@ window.PIE_SEEKERS=(function(){
     "bg/3/27":"“I Did It All Myself”?",
     "bg/3/28":"Knowing Who You Are",
     "bg/3/29":"Quiet Practice, Kind Sharing",
-    "bg/3/30":"Nothing Is Mine"
+    "bg/3/30":"Nothing Is Mine",
+    "bg/3/31":"Faith Over Perfect",
+    "bg/3/32":"Envy Blocks the Path",
+    "bg/3/33":"Your Nature, Turned to Kṛṣṇa",
+    "bg/3/34":"Likes and Dislikes Aren’t the Boss",
+    "bg/3/35":"Your Part in the Band",
+    "bg/3/36":"Why Do I Do Things I Don’t Want To?",
+    "bg/3/37":"Sweet Milk, Sour Milk",
+    "bg/3/38":"Polish the Mirror",
+    "bg/3/39":"The Fire That’s Never Full",
+    "bg/3/40":"Where Selfish Wanting Hides",
+    "bg/3/41":"Start Early",
+    "bg/3/42":"The Ladder Inside",
+    "bg/3/43":"Chapter 3 Recap: Strong in Kṛṣṇa"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
