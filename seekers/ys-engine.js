@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="5",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="6",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -46,7 +46,20 @@ window.PIE_SEEKERS=(function(){
     "bg/1/43":"How Do You Know?",
     "bg/1/44":"The Pause Button",
     "bg/1/45":"Play Fair",
-    "bg/1/46":"Chapter 1 Recap: Ready to Listen"
+    "bg/1/46":"Chapter 1 Recap: Ready to Listen",
+    "bg/2/1":"Rescue the Person, Not the Coat",
+    "bg/2/2":"The One Who Has It All",
+    "bg/2/3":"Uttiṣṭha: Get Back Up",
+    "bg/2/4":"Respect, Even When You Disagree",
+    "bg/2/5":"Gains That Feel Wrong",
+    "bg/2/6":"Stuck Between Two Choices",
+    "bg/2/7":"“Please Teach Me”",
+    "bg/2/8":"What Money Can’t Fix",
+    "bg/2/9":"The Pause Before the Answer",
+    "bg/2/10":"The Smile",
+    "bg/2/11":"You’re Not Your Body",
+    "bg/2/12":"Always You",
+    "bg/2/13":"Same You, New Version"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
