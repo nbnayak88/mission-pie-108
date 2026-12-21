@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/8",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana now names the great heroes on his own side: Droṇācārya himself, Bhīṣma, Karṇa, Kṛpa, Aśvatthāmā, Vikarṇa and Bhūriśravā."
  },
- "line": "bhavān bhīṣmaś ca karṇaś ca, “your good self, Bhīṣma and Karṇa”, with the purport’s family details",
+ "line": "bhavān bhīṣmaś ca karṇaś ca, “your good self, Bhīṣma and Karṇa”",
  "bq": "Can you stay on the ‘right side’ if your family and teachers are on the wrong one?",
  "words": [
   {

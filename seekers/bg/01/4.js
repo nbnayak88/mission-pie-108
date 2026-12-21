@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/4",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana keeps talking to his teacher. He names heroes on the Pāṇḍavas’ side, such as Yuyudhāna, Virāṭa and Drupada, and says each is as strong as Bhīma and Arjuna."
  },
- "line": "atra śūrā maheṣv-āsāḥ, “here are heroes”, with the purport on stumbling blocks",
+ "line": "atra śūrā maheṣv-āsāḥ, “here are heroes”",
  "real": {
   "scene": "You open a profile and see someone your age with better grades, more followers and a trip abroad. Your own week suddenly feels small.",
   "bridge": "Duryodhana does this with the Pāṇḍavas’ heroes. The purport says he saw each as a stumbling block because he measured them against Bhīma and Arjuna."

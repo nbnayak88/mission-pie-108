@@ -36,7 +36,7 @@ PIE_ACHIEVERS.define("bg/1/28",{
   "answer": "The purport says Arjuna’s shaking and dry mouth came not from weakness but from softheartedness, a mark of a pure devotee. He was overwhelmed with compassion even for those on the other side. A devotee has good qualities, and tenderness is one of them."
  },
  "audit": {
-  "case": "Aryan, 15, was taught that ‘boys don’t cry’. He laughs off everything, even a family loss. His friends think he’s tough, but he’s started having trouble sleeping and snaps at everyone.",
+  "case": "Aryan, 15, was taught that ‘boys don’t cry’. He laughs off everything, even when his closest friend moves to another city. His friends think he’s tough, but he’s started having trouble sleeping and snaps at everyone.",
   "cracks": [
    {
     "c": "He treats tenderness as weakness.",

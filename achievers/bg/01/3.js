@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/3",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana points out the Pāṇḍavas’ great army to his teacher. He reminds Droṇa that it was arranged by Dhṛṣṭadyumna, the son of Drupada, who learned everything from Droṇa himself."
  },
- "line": "paśyaitāṁ pāṇḍu-putrāṇām, “look at the army of the sons of Pāṇḍu”, with the purport on Droṇa’s generosity",
+ "line": "paśyaitāṁ pāṇḍu-putrāṇām, “look at the army of the sons of Pāṇḍu”",
  "bq": "Should a great teacher hold back knowledge from someone who might use it against them?",
  "words": [
   {

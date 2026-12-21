@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/1",{
   "place": "The king’s room, far from Kurukṣetra",
   "scene": "Two groups of one royal family, the Kurus, have gathered at the holy field of Kurukṣetra, ready to fight over the kingdom. The king cannot go there, so he asks Sañjaya what is happening. His question is the very first verse of the Bhagavad-gītā."
  },
- "line": "dharma-kṣetre kuru-kṣetre · māmakāḥ pāṇḍavāś caiva · sañjaya, with the purport on studying the Gītā through a devotee and on Vyāsa’s mercy",
+ "line": "dharma-kṣetre kuru-kṣetre · māmakāḥ pāṇḍavāś caiva · sañjaya",
  "bq": "Can you read the Bhagavad-gītā correctly on your own, with no teacher at all?",
  "words": [
   {

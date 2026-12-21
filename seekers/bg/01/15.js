@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/15",{
   "place": "The Pāṇḍavas’ side",
   "scene": "Kṛṣṇa blows His conch, Pāñcajanya; Arjuna blows his, Devadatta; and Bhīma blows his great conch, Pauṇḍra."
  },
- "line": "pāñcajanyaṁ hṛṣīkeśo, “Hṛṣīkeśa blew the Pāñcajanya”, with the purport on the owner of the senses",
+ "line": "pāñcajanyaṁ hṛṣīkeśo, “Hṛṣīkeśa blew the Pāñcajanya”",
  "real": {
   "scene": "Nicknames say a lot. Some are kind and some sting, and online you choose your own name.",
   "bridge": "In this verse each name has a meaning. Śrīla Prabhupāda explains that Hṛṣīkeśa means Kṛṣṇa owns and directs all senses."

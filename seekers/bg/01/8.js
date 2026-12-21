@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/8",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana now names the great heroes on his own side: Droṇācārya himself, Bhīṣma, Karṇa, Kṛpa, Aśvatthāmā, Vikarṇa and Bhūriśravā."
  },
- "line": "bhavān bhīṣmaś ca karṇaś ca, “your good self, Bhīṣma and Karṇa”, with the purport’s family details",
+ "line": "bhavān bhīṣmaś ca karṇaś ca, “your good self, Bhīṣma and Karṇa”",
  "real": {
   "scene": "In a family argument, it can feel like people pick teams, even though everyone is related.",
   "bridge": "Śrīla Prabhupāda explains the family links: Vikarṇa was Duryodhana’s brother, Aśvatthāmā was Droṇa’s son, Karṇa was Arjuna’s half-brother, and Kṛpa’s twin sister married Droṇa."

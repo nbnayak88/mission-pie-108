@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/1",{
   "place": "The king’s room, far from Kurukṣetra",
   "scene": "Two groups of one royal family, the Kurus, have gathered at the holy field of Kurukṣetra, ready to fight over the kingdom. The king cannot go there, so he asks Sañjaya what is happening. His question is the very first verse of the Bhagavad-gītā."
  },
- "line": "dharma-kṣetre kuru-kṣetre · māmakāḥ pāṇḍavāś caiva · sañjaya, with the purport on studying the Gītā through a devotee and on Vyāsa’s mercy",
+ "line": "dharma-kṣetre kuru-kṣetre · māmakāḥ pāṇḍavāś caiva · sañjaya",
  "real": {
   "scene": "Your class splits into two group-chats after an argument. Someone asks, “So whose side are you on?” before anyone has asked what actually happened.",
   "bridge": "King Dhṛtarāṣṭra does the same thing: he calls one side “mine” and the other “Pāṇḍu’s”, even though they are one family. Śrīla Prabhupāda points out that this “mine” is the first sign of trouble."

@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/2",{
   "place": "The king’s room, reporting from Kurukṣetra",
   "scene": "Sañjaya begins his report. Prince Duryodhana has just seen the Pāṇḍavas’ army standing in neat, strong rows, and he goes straight to his teacher, Droṇācārya, to talk."
  },
- "line": "dṛṣṭvā tu pāṇḍavānīkam, “after seeing the army of the Pāṇḍavas”, with the purport on Duryodhana’s hidden fear",
+ "line": "dṛṣṭvā tu pāṇḍavānīkam, “after seeing the army of the Pāṇḍavas”",
  "real": {
   "scene": "You post a photo that says “totally fine”, but inside you are stressed about the results coming out on Friday.",
   "bridge": "Duryodhana does the same: a king acting calm and diplomatic, while fear is the real reason he rushes to his teacher. The purport says the veneer could not hide it."

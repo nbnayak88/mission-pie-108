@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/20",{
   "place": "Arjuna’s chariot",
   "scene": "Arjuna sits in his chariot with Hanumān’s emblem on its flag. He looks at Dhṛtarāṣṭra’s sons arranged for battle, and then he speaks to Kṛṣṇa."
  },
- "line": "kapi-dhvajaḥ, “whose flag bears Hanumān”, with the purport on Rāma and Hanumān",
+ "line": "kapi-dhvajaḥ, “whose flag bears Hanumān”",
  "bq": "What do your symbols, profiles and choices say about who you serve?",
  "words": [
   {

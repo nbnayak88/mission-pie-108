@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/15",{
   "place": "The Pāṇḍavas’ side",
   "scene": "Kṛṣṇa blows His conch, Pāñcajanya; Arjuna blows his, Devadatta; and Bhīma blows his great conch, Pauṇḍra."
  },
- "line": "pāñcajanyaṁ hṛṣīkeśo, “Hṛṣīkeśa blew the Pāñcajanya”, with the purport on the owner of the senses",
+ "line": "pāñcajanyaṁ hṛṣīkeśo, “Hṛṣīkeśa blew the Pāñcajanya”",
  "bq": "Are you defined by what people call you, or by what you do?",
  "words": [
   {

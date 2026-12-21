@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/3",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana points out the Pāṇḍavas’ great army to his teacher. He reminds Droṇa that it was arranged by Dhṛṣṭadyumna, the son of Drupada, who learned everything from Droṇa himself."
  },
- "line": "paśyaitāṁ pāṇḍu-putrāṇām, “look at the army of the sons of Pāṇḍu”, with the purport on Droṇa’s generosity",
+ "line": "paśyaitāṁ pāṇḍu-putrāṇām, “look at the army of the sons of Pāṇḍu”",
  "real": {
   "scene": "Your class has a group project, and one classmate always seems to be competing with you. They ask how you solved the hard question.",
   "bridge": "Droṇācārya taught Dhṛṣṭadyumna all he knew, even knowing the risk. Śrīla Prabhupāda calls him a liberal brāhmaṇa who did not hesitate to share his knowledge."

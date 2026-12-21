@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/4",{
   "place": "Kurukṣetra",
   "scene": "Duryodhana keeps talking to his teacher. He names heroes on the Pāṇḍavas’ side, such as Yuyudhāna, Virāṭa and Drupada, and says each is as strong as Bhīma and Arjuna."
  },
- "line": "atra śūrā maheṣv-āsāḥ, “here are heroes”, with the purport on stumbling blocks",
+ "line": "atra śūrā maheṣv-āsāḥ, “here are heroes”",
  "bq": "Does comparing yourself with the best people around you push you forward, or hold you back?",
  "words": [
   {

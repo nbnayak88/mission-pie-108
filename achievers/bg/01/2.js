@@ -10,7 +10,7 @@ PIE_ACHIEVERS.define("bg/1/2",{
   "place": "The king’s room, reporting from Kurukṣetra",
   "scene": "Sañjaya begins his report. Prince Duryodhana has just seen the Pāṇḍavas’ army standing in neat, strong rows, and he goes straight to his teacher, Droṇācārya, to talk."
  },
- "line": "dṛṣṭvā tu pāṇḍavānīkam, “after seeing the army of the Pāṇḍavas”, with the purport on Duryodhana’s hidden fear",
+ "line": "dṛṣṭvā tu pāṇḍavānīkam, “after seeing the army of the Pāṇḍavas”",
  "bq": "Is good etiquette worth anything if the motive behind it is fear?",
  "words": [
   {

@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/2/2",{
   "place": "Arjuna’s chariot",
   "scene": "For the first time, Kṛṣṇa speaks. He asks Arjuna where these impurities have come from; they do not suit someone who knows the value of life."
  },
- "line": "śrī-bhagavān uvāca, “the Supreme Personality of Godhead said”, with the purport on Bhagavān",
+ "line": "śrī-bhagavān uvāca, “the Supreme Personality of Godhead said”",
  "real": {
   "scene": "Influencers seem to have it all: looks, money, followers. But each has only a slice, and it can disappear.",
   "bridge": "Śrīla Prabhupāda says Bhagavān is full in all six opulences at once, completely. Kṛṣṇa is that Bhagavān."

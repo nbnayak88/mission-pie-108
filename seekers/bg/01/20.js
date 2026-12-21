@@ -10,7 +10,7 @@ PIE_SEEKERS.define("bg/1/20",{
   "place": "Arjuna’s chariot",
   "scene": "Arjuna sits in his chariot with Hanumān’s emblem on its flag. He looks at Dhṛtarāṣṭra’s sons arranged for battle, and then he speaks to Kṛṣṇa."
  },
- "line": "kapi-dhvajaḥ, “whose flag bears Hanumān”, with the purport on Rāma and Hanumān",
+ "line": "kapi-dhvajaḥ, “whose flag bears Hanumān”",
  "real": {
   "scene": "Your profile picture, your stickers, your phone case: all of them show what you’re about.",
   "bridge": "Arjuna’s chariot flew Hanumān’s emblem. The purport says Hanumān served Lord Rāma, and Kṛṣṇa is Rāma Himself."

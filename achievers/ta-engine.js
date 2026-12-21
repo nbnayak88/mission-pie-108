@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="4",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="5",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -34,7 +34,19 @@ window.PIE_ACHIEVERS=(function(){
     "bg/1/27":"Compassion That Overwhelms",
     "bg/1/28":"Soft-Hearted, Not Weak",
     "bg/1/29":"Which Kind of Trembling?",
-    "bg/1/30":"Spinning Mind, Real Self-Interest"
+    "bg/1/30":"Spinning Mind, Real Self-Interest",
+    "bg/1/31":"Winning Without Wanting It",
+    "bg/1/32-35":"Who Is It All For?",
+    "bg/1/36":"Forgiveness Is Not Fear",
+    "bg/1/37-38":"Seeing What Others Can’t",
+    "bg/1/39":"Who Keeps the Traditions Going?",
+    "bg/1/40":"Protection Is a Duty",
+    "bg/1/41":"The Offering That Covers Generations",
+    "bg/1/42":"Blind Leaders, Lost Followers",
+    "bg/1/43":"How Do You Actually Know?",
+    "bg/1/44":"Stop Before You Start",
+    "bg/1/45":"Soft Heart, Unfinished Thinking",
+    "bg/1/46":"Chapter 1 Debrief: Sitting Down to Listen"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
