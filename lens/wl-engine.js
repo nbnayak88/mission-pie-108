@@ -5,14 +5,14 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_LENS=(function(){
   "use strict";
-  const VER="1",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
+  const VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
   const MANTRA="Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const txt=v=>typeof v==="string"?v:"";
   const P={};               /* persona id -> config */
   const GROUP={"professional":"work","entrepreneur":"work"};   /* persona -> lens file */
   /* Which verses each persona has live. "all" means every Gītā lesson in the shared core. */
-  const LIVE={"professional":["bg/2/47"],"entrepreneur":["bg/2/47"]};
+  const LIVE={"professional":"all","entrepreneur":"all"};
   const loading={};
   const core=()=>(typeof PIE_ACHIEVERS!=="undefined"&&PIE_ACHIEVERS.DONE)?PIE_ACHIEVERS.DONE:{};
   const isLive=(key,id)=>{const l=LIVE[id];if(!l)return false;if(!Object.prototype.hasOwnProperty.call(core(),key))return false;return l==="all"?key.startsWith("bg/"):l.includes(key)};
