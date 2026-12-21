@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="39",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="40",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -524,7 +524,26 @@ window.PIE_SEEKERS=(function(){
     "bg/14/21":"Three Sharp Questions",
     "bg/14/22-25":"Steady Through Every Mode",
     "bg/14/26":"The One Way Above",
-    "bg/14/27":"The Source of Happiness: Chapter 14 Recap"
+    "bg/14/27":"The Source of Happiness: Chapter 14 Recap",
+    "bg/15/1":"The Tree With Roots in the Sky",
+    "bg/15/2":"Branches, Twigs and Watering",
+    "bg/15/3-4":"Tracing the Root",
+    "bg/15/5":"Packing for Kṛṣṇa’s Kingdom",
+    "bg/15/6":"The Home That Shines by Itself",
+    "bg/15/7":"Forever Part of Kṛṣṇa",
+    "bg/15/8":"What the Breeze Carries",
+    "bg/15/9":"A Clean Window",
+    "bg/15/10":"Trained Eyes",
+    "bg/15/11":"More Than Stretching",
+    "bg/15/12":"Where Light Comes From",
+    "bg/15/13":"Who Holds the Planets?",
+    "bg/15/14":"The Fire in Your Tummy",
+    "bg/15/15":"The Helper in Your Heart",
+    "bg/15/16":"Changing Here, Never-Changing There",
+    "bg/15/17":"The One Who Holds Everyone",
+    "bg/15/18":"Puruṣottama, the Very Best",
+    "bg/15/19":"Know Him, Love Him",
+    "bg/15/20":"The Most Secret Treasure: Chapter 15 Recap"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
