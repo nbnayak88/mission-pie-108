@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="16",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="17",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -271,7 +271,37 @@ window.PIE_ACHIEVERS=(function(){
     "bg/6/44":"Drawn Like a Magnet",
     "bg/6/45":"The Long Journey Reaches Home",
     "bg/6/46":"Be a Yogī",
-    "bg/6/47":"The Highest Yogī"
+    "bg/6/47":"The Highest Yogī",
+    "bg/7/1":"How to Know Kṛṣṇa in Full",
+    "bg/7/2":"The Knowledge That Unlocks the Rest",
+    "bg/7/3":"One in Many Thousands",
+    "bg/7/4":"Eight Ingredients of Matter",
+    "bg/7/5":"The Driver, Not the Car",
+    "bg/7/6":"The Source of Both",
+    "bg/7/7":"Pearls on a Thread",
+    "bg/7/8":"The Taste of Water",
+    "bg/7/9":"The Original Fragrance",
+    "bg/7/10":"The Seed of Everything",
+    "bg/7/11":"Strength That Protects",
+    "bg/7/12":"Above the Weather",
+    "bg/7/13":"Behind the Costume",
+    "bg/7/14":"Three Strong Ropes",
+    "bg/7/15":"Four Traps",
+    "bg/7/16":"Four Reasons to Knock",
+    "bg/7/17":"Dear Both Ways",
+    "bg/7/18":"Every Visitor Is Great",
+    "bg/7/19":"Vāsudeva Is Everything",
+    "bg/7/20":"Go Straight to the King",
+    "bg/7/21":"Free to Choose",
+    "bg/7/22":"Every Gift Has One Sender",
+    "bg/7/23":"Feed the Stomach",
+    "bg/7/24":"His Form Is Forever",
+    "bg/7/25":"The Curtain Lifts for Love",
+    "bg/7/26":"He Knows Past, Present and Future",
+    "bg/7/27":"Off the Seesaw",
+    "bg/7/28":"Steady Service",
+    "bg/7/29":"The Soul Never Gets Old",
+    "bg/7/30":"Knowing Kṛṣṇa Always"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
