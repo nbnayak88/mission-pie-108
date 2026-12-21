@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="11",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="12",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -160,7 +160,29 @@ window.PIE_ACHIEVERS=(function(){
     "bg/3/40":"Where the Enemy Hides",
     "bg/3/41":"Stop It Early",
     "bg/3/42":"The Ladder Inside You",
-    "bg/3/43":"Chapter 3 Debrief: Spiritual Strength"
+    "bg/3/43":"Chapter 3 Debrief: Spiritual Strength",
+    "bg/4/1":"Older Than Anything You Know",
+    "bg/4/2":"When the Chain Breaks",
+    "bg/4/3":"Why Arjuna Was Chosen",
+    "bg/4/4":"Asking on Everyone’s Behalf",
+    "bg/4/5":"He Remembers; We Forget",
+    "bg/4/6":"Appearing Like the Sun",
+    "bg/4/7":"When Goodness Fades, He Comes",
+    "bg/4/8":"He Comes for His Devotees",
+    "bg/4/9":"Knowing Who He Really Is",
+    "bg/4/10":"From Fear to Love",
+    "bg/4/11":"He Matches Your Love",
+    "bg/4/12":"Quick Wins, Short Shelf Life",
+    "bg/4/13":"Every Role Matters",
+    "bg/4/14":"Not Partial, Not Entangled",
+    "bg/4/15":"Walking in Their Footsteps",
+    "bg/4/16":"Even Experts Get Confused",
+    "bg/4/17":"Three Kinds of Doing",
+    "bg/4/18":"Busy, Yet Free",
+    "bg/4/19":"Burning Up Reactions",
+    "bg/4/20":"Best Effort, Then Release",
+    "bg/4/21":"Like a Hand Serving the Body",
+    "bg/4/22":"Content With Honest Gain"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
