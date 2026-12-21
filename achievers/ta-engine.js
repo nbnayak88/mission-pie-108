@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
 window.PIE_ACHIEVERS=(function(){
   "use strict";
-  const PERSONA="nep-d",VER="13",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const PERSONA="nep-d",VER="14",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
   const DONE={
     "bg/1/1":"The Question Behind the Question",
     "bg/1/2":"Polite on the Outside",
@@ -202,7 +202,34 @@ window.PIE_ACHIEVERS=(function(){
     "bg/4/39":"Faith Opens the Door",
     "bg/4/40":"Stuck in Permanent Doubt",
     "bg/4/41":"Doubts Cut, Work Freed",
-    "bg/4/42":"Chapter 4 Debrief: Cut the Doubt, Stand Up"
+    "bg/4/42":"Chapter 4 Debrief: Cut the Doubt, Stand Up",
+    "bg/5/1":"Quit or Commit?",
+    "bg/5/2":"Act as Spirit",
+    "bg/5/3":"Renounced Without Leaving",
+    "bg/5/4":"Find the Root, Water the Root",
+    "bg/5/5":"Two Doors, One Room",
+    "bg/5/6":"Busy Hands, Happy Heart",
+    "bg/5/7":"Dear to Everyone",
+    "bg/5/8-9":"Senses at Work, Self at Rest",
+    "bg/5/10":"Like a Lotus Leaf",
+    "bg/5/11":"Body, Mind and Senses for Purification",
+    "bg/5/12":"Peace in the Offering",
+    "bg/5/13":"The City With Nine Gates",
+    "bg/5/14":"Not the Real Controller",
+    "bg/5/15":"Clouds Over the Sun",
+    "bg/5/16":"The Sun Comes Up Inside",
+    "bg/5/17":"Everything Aimed at One Target",
+    "bg/5/18":"Equal Vision",
+    "bg/5/19":"Balance Is a Sign",
+    "bg/5/20":"Not Over the Moon, Not Under the Floor",
+    "bg/5/21":"The Happiness Within",
+    "bg/5/22":"Pleasures With an End Date",
+    "bg/5/23":"Surf the Urge",
+    "bg/5/24":"The Lamp Within",
+    "bg/5/25":"The Deepest Kind of Help",
+    "bg/5/26":"Close, Even From Far",
+    "bg/5/27-28":"Free From Fear, Anger and Grabbing",
+    "bg/5/29":"Chapter 5 Debrief: The Peace Formula"
   };
   const SPRINT={
     1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
