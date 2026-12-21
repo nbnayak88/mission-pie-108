@@ -6,7 +6,7 @@
    Everything is saved only in this browser. No accounts, no likes, no scores against others. */
 window.PIE_SEEKERS=(function(){
   "use strict";
-  const PERSONA="nep-c",VER="17",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
+  const PERSONA="nep-c",VER="18",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ys-engine\.js.*$/,""):"seekers/";
   const DONE={
     "bg/1/1":"Whose Side Are You On?",
     "bg/1/2":"The Mask Slips",
@@ -215,7 +215,21 @@ window.PIE_SEEKERS=(function(){
     "bg/5/11":"All of You for Kṛṣṇa",
     "bg/5/12":"Peace in the Offering",
     "bg/5/13":"The City With Nine Gates",
-    "bg/5/14":"Not the Controller"
+    "bg/5/14":"Not the Controller",
+    "bg/5/15":"Clouds Over the Sun",
+    "bg/5/16":"The Sun Comes Up Inside",
+    "bg/5/17":"Every Arrow to Kṛṣṇa",
+    "bg/5/18":"Equal Vision",
+    "bg/5/19":"Balanced Heart",
+    "bg/5/20":"Steady Like a Tree Trunk",
+    "bg/5/21":"The Happiness Well Inside",
+    "bg/5/22":"The Ice Cream That Melts",
+    "bg/5/23":"Riding the Wave",
+    "bg/5/24":"The Lamp Within",
+    "bg/5/25":"The Best Help",
+    "bg/5/26":"Thinking of Them From Far",
+    "bg/5/27-28":"Free From Fear, Anger and Grabbing",
+    "bg/5/29":"Chapter 5 Recap: The Peace Formula"
   };
   const defs={},loading={};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
