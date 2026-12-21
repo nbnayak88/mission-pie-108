@@ -1,0 +1,234 @@
+/* Teen Achievers (NEP-D, ages 14–18) · Bhagavad-gītā lessons · C-A-P engine
+   Challenge (The Big Question, Concept Lock, Primary Source, Cross-examination)
+   Autonomy (Life Audit Stress Test, Decision Matrix)
+   Pragmatic proof (Deadline Sprint, Reset Anchor, Proof Protocol, Mastery Board).
+   Lessons live in achievers/bg/CC/V.js and call PIE_ACHIEVERS.define(key, spec).
+   Everything is saved only in this browser. No accounts, no leaderboards, no scores against others. */
+window.PIE_ACHIEVERS=(function(){
+  "use strict";
+  const PERSONA="nep-d",VER="2",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/ta-engine\.js.*$/,""):"achievers/";
+  const DONE={
+    "bg/1/1":"The Question Behind the Question"
+  };
+  const SPRINT={
+    1:["Before acting, Arjuna asked Kṛṣṇa to place the chariot between the two sides so he could see the whole field (1.21–22).","Spend the first two minutes writing exactly what the task needs. Then work."],
+    2:["Arjuna stopped arguing and asked Kṛṣṇa to teach him (2.7).","Pick the hardest task first, and write down one question to ask a teacher about it."],
+    3:["Kṛṣṇa says He works so that others can follow His example (3.21–24).","Do the task you would want a younger student to copy, start to finish, with your phone in another room."],
+    4:["Knowledge is received by hearing from a teacher, inquiring and serving (4.34).","Study from one trusted source for the whole block. No tab-hopping."],
+    5:["One who works without attachment stays untouched, like a lotus leaf on water (5.10).","Work the full block without checking marks, likes or messages."],
+    6:["The mind is restless, but practice and detachment steady it (6.35).","Each time your mind wanders, write the distraction on a ‘parked’ list and return."],
+    7:["Kṛṣṇa says He is the ability in human beings (7.8).","Start with one line: ‘Kṛṣṇa, this effort is for You.’ Then begin."],
+    8:["What we remember in the end comes from what we practise all along (8.6).","Spend the first five minutes reviewing yesterday’s notes, then learn something new."],
+    9:["Whatever you do, offer it to Kṛṣṇa (9.27).","Pick a dull task and do it carefully, as an offering."],
+    10:["Kṛṣṇa gives understanding to those who serve Him with love (10.10).","Before starting, write who this work will help."],
+    11:["Kṛṣṇa asked Arjuna to be His instrument (11.33).","Do your part fully, then stop checking the result."],
+    12:["If you can’t take the highest step yet, take the next step you can (12.9–11).","Shrink the task to its smallest next step and finish that first."],
+    13:["Humility, patience and steadiness are counted as real knowledge (13.8–12).","Work on your weakest topic, not your favourite one."],
+    14:["Ignorance shows up as laziness and delay (14.8).","Start within sixty seconds of deciding. No ‘five more minutes’."],
+    15:["Cut the tangled tree of attachment with detachment (15.3).","Remove one tangle before you start: log out, mute, or move the phone."],
+    16:["Determination and self-control are divine qualities (16.1–3).","Set the timer and keep going until it ends."],
+    17:["Speech that is truthful, pleasing and beneficial is an austerity (17.15).","Silent sprint: no chatting, messaging or commenting until the timer ends."],
+    18:["Arjuna said his doubts were gone and he would act, and he did (18.73).","Decide, start, finish. No second-guessing during the block."]
+  };
+  const MANTRA="Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare";
+  const defs={},loading={};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad=n=>String(n).padStart(2,"0");
+  const label=key=>{const [,c,v]=key.split("/");return "BG "+pad(c)+"."+v.split("-").map(pad).join("–")};
+  const file=key=>{const [,c,v]=key.split("/");return BASE+"bg/"+pad(c)+"/"+v+".js?v="+VER};
+  const order=Object.keys(DONE);
+  const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d)?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const G={owned:"pie108.ta.mastered",sprint:"pie108.ta.sprints",reset:"pie108.ta.resets"};
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const perm=(n,off=1)=>{const m=[2,5,7,3,11,13,1].find(x=>gcd(x,n)===1&&(n<3||x%n!==1));return [...Array(n).keys()].map(i=>(i*(m||1)+off)%n)};
+  const match=(key,id)=>id===PERSONA&&Object.prototype.hasOwnProperty.call(DONE,key);
+  const chip=(key,id)=>match(key,id)?'<span class="chip ok">🎯 '+esc(DONE[key])+' · Take the challenge</span>':"";
+  const html=(key,id)=>match(key,id)?'<section id="pie-achievers" class="pie-ta" data-ta-key="'+esc(key)+'" aria-labelledby="pie-ta-title" lang="en"><p class="ta-load" role="status">Opening the Teen Achievers lesson…</p></section>':"";
+  function define(key,spec){defs[key]=spec}
+  function load(key){
+    if(defs[key])return Promise.resolve(defs[key]);
+    if(loading[key])return loading[key];
+    return loading[key]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=file(key);s.async=true;
+      s.onload=()=>defs[key]?res(defs[key]):rej(new Error("missing"));s.onerror=()=>{delete loading[key];rej(new Error("load"))};document.head.appendChild(s)});
+  }
+  const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const weekDays=()=>{const t=new Date();const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return [...Array(7).keys()].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})};
+  const DAYN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const STANCE=[["agree","Agree"],["unsure","Not sure yet"],["disagree","Disagree"]];
+  const RUBRIC=[["logic","Logic","Does my answer actually follow?"],["evidence","Evidence","Did I use the verse or purport?"],["respect","Respect","Would I say it the same way to a friend who disagrees?"]];
+  const CRIT=[["now","Feels good now"],["grow","Builds who I want to be"],["fit","Fits this verse"]];
+  const MINS=[15,25,45];
+  const VERDICT=[["yes","Supported"],["mixed","Mixed"],["no","Not yet"]];
+  const RESET=[["Stop and name it","Say to yourself what is happening: “I’m panicking”, “I’m angry”, “I’m about to scroll for an hour.” Naming it puts you back in charge."],
+    ["Say the mahā-mantra once, slowly","Quietly, or just in your mind: "+MANTRA+". Kṛṣṇa’s name is the anchor; you don’t have to fix your feelings first."],
+    ["Choose the next right action","Not the whole plan. One action: open the book, send the honest reply, put the phone down. Then do it."]];
+
+  function render(root,s){
+    const key=s.key,LK="pie108.ta."+key.split("/").slice(1).join(".");
+    const st=Object.assign({bq:{},lock:{},cx:{},la:{},dm:{},pf:{}},store.get(LK,{}));
+    ["bq","lock","cx","la","dm","pf"].forEach(k=>{if(!st[k]||typeof st[k]!=="object"||Array.isArray(st[k]))st[k]={}});
+    if(!st.cx.r||typeof st.cx.r!=="object"||Array.isArray(st.cx.r))st.cx.r={};
+    if(!Array.isArray(st.la.seen))st.la.seen=[];
+    if(!st.dm.sc||typeof st.dm.sc!=="object"||Array.isArray(st.dm.sc))st.dm.sc={};
+    if(!Array.isArray(st.pf.days))st.pf.days=[];
+    const save=()=>store.set(LK,st);
+    const q=sel=>root.querySelector(sel),qa=sel=>[...root.querySelectorAll(sel)];
+    const idx=order.indexOf(key),prev=order[idx-1],next=order[idx+1];
+    const c=+key.split("/")[1];const SP=SPRINT[c]||SPRINT[1];
+    const sec=(id,letter,word,title,sub)=>'<div class="ta-sechead" id="ta-'+id+'"><span class="ta-letter" aria-hidden="true">'+letter+'</span><div><div class="ta-kicker">'+word+'</div><h3>'+title+'</h3>'+(sub?'<p class="ta-sub">'+sub+'</p>':"")+'</div></div>';
+    const b=s.setup;
+    const meanOrder=perm(s.words.length,2);
+    /* ---------- markup ---------- */
+    let h='<header class="ta-hero"><div class="ta-tag">'+esc(label(key))+' · Persona 04 · Teen Achievers · Ages 14–18 · C-A-P</div>'+
+      '<h2 id="pie-ta-title">'+s.title+'</h2><p class="ta-hook">'+s.hook+'</p>'+
+      '<div class="ta-file"><div class="ta-filehead"><span>Case file</span><span>'+b.place+'</span></div><p><b>'+b.speaker+'</b> to <b>'+b.listener+'</b>: '+b.scene+'</p>'+
+      (s.line?'<p class="ta-line"><span>Key line</span> '+s.line+'</p>':"")+'</div>'+
+      '<nav class="ta-jump" aria-label="Lesson parts"><button type="button" data-ta-jump="c">C · Challenge</button><button type="button" data-ta-jump="a">A · Autonomy</button><button type="button" data-ta-jump="p">P · Proof</button></nav></header>';
+    /* C — Intellectual Challenge */
+    h+='<section class="ta-part" aria-labelledby="ta-c-h">'+sec("c","C","Intellectual challenge","<span id=\"ta-c-h\">Think harder than the feed</span>","Take a position, lock the concepts, read the source, then defend your view.");
+    h+='<div class="ta-block ta-bq"><h4>🎯 The big question</h4><p class="ta-q">'+s.bq+'</p><p class="ta-sub">Pick a position before you study the verse. You can change it later; that is what thinking is.</p>'+
+      '<div class="ta-pills" role="group" aria-label="My position">'+STANCE.map(([k,l])=>'<button type="button" data-ta-stance="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
+      '<label class="ta-field"><span>My reason, in a sentence or two</span><textarea data-ta-why rows="2" maxlength="500" placeholder="Because…"></textarea></label><p class="ta-fb" data-ta-bqfb role="status"></p></div>';
+    h+='<div class="ta-block"><h4>🔐 Concept lock</h4><p class="ta-sub">Match each Sanskrit word to its meaning, then lock it in. Meanings come from Vedabase’s word-for-word list.</p><div class="ta-locks">'+
+      s.words.map((w,i)=>'<div class="ta-lock" data-ta-lock="'+i+'"><label><span lang="sa">'+w.sa+'</span><select data-ta-sel="'+i+'" aria-label="Meaning of '+esc(w.sa)+'"><option value="">Choose a meaning…</option>'+meanOrder.map(j=>'<option value="'+j+'">'+esc(s.words[j].means)+'</option>').join("")+'</select></label><button type="button" class="ta-btn ta-small" data-ta-try="'+i+'">Lock</button><span class="ta-lk" data-ta-lk aria-hidden="true"></span></div>').join("")+
+      '</div><p class="ta-fb" data-ta-lockfb role="status"></p></div>';
+    h+='<aside class="ta-source" aria-label="What Śrīla Prabhupāda explains"><h4>📚 Primary source · Śrīla Prabhupāda’s purport</h4><p>'+s.purport.intro+'</p><ol>'+s.purport.points.map(p=>'<li>'+p+'</li>').join("")+'</ol><small>A summary in plain words, not a quotation. <a href="'+s.source+'" target="_blank" rel="noopener">Read the full purport on Vedabase ↗</a></small></aside>';
+    h+='<div class="ta-block"><h4>⚖️ Cross-examination</h4><p class="ta-obj"><span>The objection</span>“'+s.cross.objection+'”</p>'+
+      '<label class="ta-field"><span>Your rebuttal. Write it before you look.</span><textarea data-ta-reb rows="3" maxlength="800" placeholder="Here is why that doesn’t hold…"></textarea></label>'+
+      '<button type="button" class="ta-btn" data-ta-reveal disabled>Reveal the purport’s angle</button><p class="ta-fb" data-ta-cxfb role="status"></p>'+
+      '<div class="ta-ans" data-ta-ans hidden><p><b>The purport’s angle:</b> '+s.cross.answer+'</p><p class="ta-sub">Score your own rebuttal honestly. Nobody else sees this.</p>'+
+      RUBRIC.map(([k,l,hint])=>'<div class="ta-rub"><p><b>'+l+'</b> <span>'+hint+'</span></p><div class="ta-pills" role="group" aria-label="'+l+'">'+[1,2,3].map(n=>'<button type="button" data-ta-rub="'+k+'" data-n="'+n+'" aria-pressed="false">'+["Weak","Solid","Sharp"][n-1]+'</button>').join("")+'</div></div>').join("")+
+      '</div></div>';
+    h+='</section>';
+    /* A — Autonomy */
+    h+='<section class="ta-part" aria-labelledby="ta-a-h">'+sec("a","A","Autonomy in application","<span id=\"ta-a-h\">Your call. Run the analysis.</span>","Nobody hands you the answer. Find the cracks, score the options, decide.");
+    h+='<div class="ta-block"><h4>🧪 Life audit · stress test</h4><p class="ta-case">'+s.audit.case+'</p><p class="ta-sub">On paper this looks like success. Open each crack to see which part of the verse it breaks.</p><div class="ta-cracks">'+
+      s.audit.cracks.map((k,i)=>'<div class="ta-crack" data-ta-crack="'+i+'"><button type="button" data-ta-open="'+i+'" aria-expanded="false"><span>Crack '+(i+1)+'</span> '+k.c+'</button><p data-ta-v hidden><b>Breaks:</b> '+k.v+'</p></div>').join("")+
+      '</div><label class="ta-field"><span>Rewrite one decision they could make tomorrow</span><textarea data-ta-fix rows="2" maxlength="400" placeholder="Tomorrow they could…"></textarea></label><p class="ta-fb" data-ta-lafb role="status"></p></div>';
+    const dmOrder=perm(s.matrix.opts.length,1);
+    h+='<div class="ta-block"><h4>📐 Decision matrix</h4><p class="ta-sit">'+s.matrix.situation+'</p><p class="ta-sub">Score every option from 1 (low) to 5 (high) on each line. Then compare your totals with the verse.</p>'+
+      '<div class="ta-mx" role="table" aria-label="Decision matrix"><div class="ta-mxrow ta-mxhead" role="row"><span role="columnheader">Option</span>'+CRIT.map(([,l])=>'<span role="columnheader">'+l+'</span>').join("")+'<span role="columnheader">Total</span></div>'+
+      dmOrder.map(o=>'<div class="ta-mxrow" role="row" data-ta-row="'+o+'"><span role="cell" class="ta-mxopt">'+s.matrix.opts[o]+'</span>'+CRIT.map(([k,l])=>'<span role="cell"><select data-ta-sc="'+o+'.'+k+'" aria-label="'+esc(l)+' score"><option value="">–</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+'</option>').join("")+'</select></span>').join("")+'<span role="cell" class="ta-tot" data-ta-tot="'+o+'">–</span></div>').join("")+
+      '</div><button type="button" class="ta-btn" data-ta-verdict disabled>Reveal the verse’s reading</button><p class="ta-fb" data-ta-dmfb role="status"></p><p class="ta-read" data-ta-read hidden><b>The verse’s reading:</b> '+s.matrix.verdict+'</p></div>';
+    h+='</section>';
+    /* P — Pragmatic proof */
+    h+='<section class="ta-part" aria-labelledby="ta-p-h">'+sec("p","P","Pragmatic proof","<span id=\"ta-p-h\">Test it in real life</span>","Ideas are cheap. Run the sprint, keep the reset ready, collect the evidence.");
+    h+='<div class="ta-block ta-sprint"><h4>⏱️ Deadline sprint</h4><p><b>Precedent from the Gītā:</b> '+SP[0]+'</p><p><b>Sprint rule:</b> '+SP[1]+'</p>'+
+      '<label class="ta-field"><span>The one task for this sprint</span><input type="text" data-ta-task maxlength="120" placeholder="For example: chemistry questions 1 to 10"></label>'+
+      '<div class="ta-pills" role="group" aria-label="Sprint length">'+MINS.map(m=>'<button type="button" data-ta-min="'+m+'" aria-pressed="false">'+m+' min</button>').join("")+'</div>'+
+      '<p class="ta-clock" data-ta-clock aria-live="off">25:00</p><div class="ta-row"><button type="button" class="ta-btn" data-ta-start>Start</button><button type="button" class="ta-btn ta-ghost" data-ta-pause>Pause</button><button type="button" class="ta-btn ta-ghost" data-ta-reset>Reset</button><button type="button" class="ta-btn ta-ghost" data-ta-log>I finished a sprint</button></div>'+
+      '<p class="ta-fb" data-ta-spfb role="status"></p><div class="ta-week" role="group" aria-label="Sprints this week"></div><p class="ta-sub">Take a real break after each sprint: water, a stretch, a walk. Rest is part of the work.</p></div>';
+    h+='<div class="ta-block ta-reset"><h4>🔁 Reset anchor</h4><p class="ta-sub">For exam nerves, a heated chat or a scroll spiral. Three steps, under a minute.</p><ol class="ta-steps">'+
+      RESET.map(([t,d],i)=>'<li data-ta-step="'+i+'"><button type="button" data-ta-st="'+i+'" aria-expanded="false">'+(i+1)+' · '+t+'</button><p hidden>'+d+'</p></li>').join("")+
+      '</ol><button type="button" class="ta-btn ta-ghost ta-small" data-ta-used>I used my reset</button><p class="ta-fb" data-ta-rsfb role="status"></p></div>';
+    h+='<div class="ta-block"><h4>🔬 Proof protocol</h4><dl class="ta-pp"><dt>Hypothesis</dt><dd>'+s.proof.hyp+'</dd><dt>Three-day test</dt><dd>'+s.proof.test+'</dd><dt>What to measure</dt><dd>'+s.proof.measure+'</dd></dl>'+
+      '<div class="ta-days" role="group" aria-label="Test days">'+[1,2,3].map(n=>'<label class="ta-check"><input type="checkbox" data-ta-day="'+n+'"> Day '+n+' done</label>').join("")+'</div><p class="ta-fb" data-ta-pffb role="status"></p>'+
+      '<label class="ta-field"><span>My evidence: what actually happened?</span><textarea data-ta-ev rows="2" maxlength="600"></textarea></label>'+
+      '<div class="ta-pills" role="group" aria-label="My verdict">'+VERDICT.map(([k,l])=>'<button type="button" data-ta-vd="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
+      '<p class="ta-sub">“Not yet” is a real result. Adjust the test and run it again.</p></div>';
+    h+='<div class="ta-block ta-board"><h4>🏆 Mastery board</h4><ul class="ta-checks">'+
+      ["Take a position","Lock every concept","Cross-examine and score","Run the stress test","Score the matrix","Start the proof (Day 1)"].map((t,i)=>'<li data-ta-c'+(i+1)+'>'+t+'</li>').join("")+'</ul>'+
+      '<p class="ta-closed" data-ta-closed hidden>'+s.badge+'</p>'+
+      '<div class="ta-recheck" data-ta-recheck hidden><p><b>Back to the big question.</b> After all that, where do you stand now?</p><div class="ta-pills" role="group" aria-label="My position now">'+STANCE.map(([k,l])=>'<button type="button" data-ta-after="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div><p class="ta-fb" data-ta-afterfb role="status"></p></div>'+
+      '<div class="ta-stats"><div><b data-ta-s1></b> lessons mastered</div><div><b data-ta-s2></b> sprints this week</div><div><b data-ta-s3></b> resets used</div></div>'+
+      '<div class="ta-nav">'+(prev?'<button type="button" class="ta-btn ta-ghost" data-ta-go="'+prev+'">◀ '+esc(label(prev))+'</button>':'')+
+      (next?'<button type="button" class="ta-btn ta-ghost" data-ta-go="'+next+'">'+esc(label(next))+' ▶</button>':(key==="bg/18/78"?'<small>🏁 You finished the Bhagavad-gītā. Well done, Teen Achiever.</small>':'<small>More Teen Achievers lessons are on the way.</small>'))+'</div></div>';
+    h+='</section>';
+    h+='<div class="ta-note"><h3>For parents & mentors</h3>'+s.note.paras.map(p=>'<p>'+p+'</p>').join("")+'<p><a href="'+s.source+'" target="_blank" rel="noopener">Read the original verse, word meanings, translation and purport on Vedabase ↗</a></p><small>No account, microphone or AI service is needed. Progress stays in this browser when storage is available.</small></div>';
+    root.innerHTML=h;
+
+    /* ---------- behaviour ---------- */
+    const setMsg=(el,t)=>{if(el)el.textContent=t};
+    const txt=v=>typeof v==="string"?v:"";
+    const tick=(n,on)=>{const li=q("[data-ta-c"+n+"]");if(li)li.classList.toggle("ok",!!on)};
+    const scoredAll=()=>s.matrix.opts.every((_,o)=>CRIT.every(([k])=>typeof st.dm.sc[o+"."+k]==="number"));
+    const flags=()=>[!!st.bq.stance&&txt(st.bq.why).trim().length>=8,s.words.every((_,i)=>st.lock[i]===true),!!st.cx.shown&&RUBRIC.every(([k])=>typeof st.cx.r[k]==="number"),
+      st.la.seen.length>=s.audit.cracks.length&&txt(st.la.fix).trim().length>=8,!!st.dm.shown,st.pf.days.includes(1)];
+    function refresh(){
+      const f=flags();f.forEach((v,i)=>tick(i+1,v));
+      const all=f.every(Boolean);const owned=store.get(G.owned,{});
+      if(all&&!owned[key]){owned[key]=1;store.set(G.owned,owned)}
+      q("[data-ta-closed]").hidden=!all;q("[data-ta-recheck]").hidden=!all;
+      q("[data-ta-s1]").textContent=String(Object.keys(store.get(G.owned,{})).length);
+      const S=sprints(),wk=weekDays().map(dstr);q("[data-ta-s2]").textContent=String(wk.reduce((n,d)=>n+(typeof S.days[d]==="number"?S.days[d]:0),0));
+      const R=store.get(G.reset,{});q("[data-ta-s3]").textContent=String(typeof R.n==="number"?R.n:0);
+    }
+    /* big question */
+    const drawBQ=()=>{qa("[data-ta-stance]").forEach(bt=>{const on=bt.dataset.taStance===st.bq.stance;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      qa("[data-ta-after]").forEach(bt=>{const on=bt.dataset.taAfter===st.bq.after;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      const ok=flags()[0];setMsg(q("[data-ta-bqfb]"),ok?"Position logged. Now test it against the text.":st.bq.stance?"Add your reason. A position without a reason is just a mood.":"");
+      if(st.bq.after){const same=st.bq.after===st.bq.stance;setMsg(q("[data-ta-afterfb]"),same?"Same position, now with evidence behind it.":"You changed your mind after looking at the evidence. That takes real strength.")}};
+    qa("[data-ta-stance]").forEach(bt=>bt.addEventListener("click",()=>{st.bq.stance=bt.dataset.taStance;save();drawBQ();refresh()}));
+    qa("[data-ta-after]").forEach(bt=>bt.addEventListener("click",()=>{st.bq.after=bt.dataset.taAfter;save();drawBQ()}));
+    const why=q("[data-ta-why]");why.value=txt(st.bq.why);why.addEventListener("input",()=>{st.bq.why=why.value.slice(0,500);save();drawBQ();refresh()});
+    /* concept lock: correct meaning index = word index */
+    const drawLock=()=>{s.words.forEach((_,i)=>{const box=q('[data-ta-lock="'+i+'"]'),ok=st.lock[i]===true,sel=box.querySelector("select");box.classList.toggle("ok",ok);sel.disabled=ok;if(ok)sel.value=String(i);box.querySelector("[data-ta-try]").disabled=ok;box.querySelector("[data-ta-lk]").textContent=ok?"🔒":""});
+      const n=s.words.filter((_,i)=>st.lock[i]===true).length;if(n===s.words.length)setMsg(q("[data-ta-lockfb]"),"All "+n+" concepts locked.")};
+    qa("[data-ta-try]").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.taTry,v=q('[data-ta-sel="'+i+'"]').value;
+      if(v===""){setMsg(q("[data-ta-lockfb]"),"Choose a meaning first.");return}
+      if(+v===i||s.words[+v].means===s.words[i].means){st.lock[i]=true;save();setMsg(q("[data-ta-lockfb]"),"Locked: "+s.words[i].sa+".")}else setMsg(q("[data-ta-lockfb]"),"Not that one. Check the word-for-word list on Vedabase and try again.");
+      drawLock();refresh()}));
+    /* cross-examination */
+    const reb=q("[data-ta-reb]"),rv=q("[data-ta-reveal]");reb.value=txt(st.cx.reb);
+    const drawCX=()=>{const long=reb.value.trim().length>=20;rv.disabled=!!st.cx.shown||!long;q("[data-ta-ans]").hidden=!st.cx.shown;
+      if(!st.cx.shown)setMsg(q("[data-ta-cxfb]"),long?"":"Write at least a full sentence to unlock the reveal.");
+      qa("[data-ta-rub]").forEach(bt=>{const on=st.cx.r[bt.dataset.taRub]===+bt.dataset.n;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      if(st.cx.shown){const k=RUBRIC.filter(([k])=>typeof st.cx.r[k]==="number");setMsg(q("[data-ta-cxfb]"),k.length===RUBRIC.length?"Scored. Total "+RUBRIC.reduce((n,[k])=>n+st.cx.r[k],0)+" of 9. Next time, aim one notch higher on your lowest line.":"Now score your rebuttal on all three lines.")}};
+    reb.addEventListener("input",()=>{st.cx.reb=reb.value.slice(0,800);save();drawCX()});
+    rv.addEventListener("click",()=>{if(reb.value.trim().length<20)return;st.cx.shown=true;save();drawCX();refresh()});
+    qa("[data-ta-rub]").forEach(bt=>bt.addEventListener("click",()=>{if(!st.cx.shown)return;st.cx.r[bt.dataset.taRub]=+bt.dataset.n;save();drawCX();refresh()}));
+    /* life audit */
+    const fix=q("[data-ta-fix]");fix.value=txt(st.la.fix);
+    const drawLA=()=>{s.audit.cracks.forEach((_,i)=>{const on=st.la.seen.includes(i),box=q('[data-ta-crack="'+i+'"]');box.classList.toggle("open",on);box.querySelector("[data-ta-v]").hidden=!on;box.querySelector("[data-ta-open]").setAttribute("aria-expanded",on?"true":"false")});
+      const n=st.la.seen.length,ok=flags()[3];setMsg(q("[data-ta-lafb]"),ok?"Stress test complete. You found the failure points and wrote a fix.":n<s.audit.cracks.length?n+" of "+s.audit.cracks.length+" cracks opened.":"All cracks found. Now write one fix.")};
+    qa("[data-ta-open]").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.taOpen;if(!st.la.seen.includes(i))st.la.seen.push(i);save();drawLA();refresh()}));
+    fix.addEventListener("input",()=>{st.la.fix=fix.value.slice(0,400);save();drawLA();refresh()});
+    /* decision matrix: option 0 is the one the verse supports */
+    const drawDM=()=>{s.matrix.opts.forEach((_,o)=>{let t=0,full=true;CRIT.forEach(([k])=>{const v=st.dm.sc[o+"."+k];const sel=q('[data-ta-sc="'+o+"."+k+'"]');sel.value=typeof v==="number"?String(v):"";if(typeof v==="number")t+=v;else full=false});
+        q('[data-ta-tot="'+o+'"]').textContent=full?String(t):"–";q('[data-ta-row="'+o+'"]').classList.toggle("best",!!st.dm.shown&&o===0)});
+      q("[data-ta-verdict]").disabled=!!st.dm.shown||!scoredAll();q("[data-ta-read]").hidden=!st.dm.shown;
+      if(st.dm.shown){const tot=o=>CRIT.reduce((n,[k])=>n+st.dm.sc[o+"."+k],0);const top=Math.max(...s.matrix.opts.map((_,o)=>tot(o)));
+        setMsg(q("[data-ta-dmfb]"),tot(0)===top?"Your scoring already points where the verse points.":"Your top score and the verse’s choice differ. Look at which line pulled the other option ahead.")}
+      else setMsg(q("[data-ta-dmfb]"),scoredAll()?"All scored. Reveal the verse’s reading.":"")};
+    qa("[data-ta-sc]").forEach(sel=>sel.addEventListener("change",()=>{const v=sel.value;if(v==="")delete st.dm.sc[sel.dataset.taSc];else st.dm.sc[sel.dataset.taSc]=+v;save();drawDM()}));
+    q("[data-ta-verdict]").addEventListener("click",()=>{if(!scoredAll())return;st.dm.shown=true;save();drawDM();refresh()});
+    /* sprint timer (global weekly count) */
+    function sprints(){const v=store.get(G.sprint,{});if(!v.days||typeof v.days!=="object"||Array.isArray(v.days))v.days={};return v}
+    let mins=MINS.includes(st.pf.min)?st.pf.min:25,left=mins*60,timer=null;
+    const fmt=n=>pad(Math.floor(n/60))+":"+pad(n%60);
+    const drawSprint=()=>{q("[data-ta-clock]").textContent=fmt(left);qa("[data-ta-min]").forEach(bt=>{const on=+bt.dataset.taMin===mins;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});
+      const S=sprints();q(".ta-week").innerHTML=weekDays().map((d,i)=>{const n=S.days[dstr(d)];const k=typeof n==="number"?n:0;return '<span class="'+(k?"on":"")+'" role="img" aria-label="'+DAYN[i]+': '+k+' sprint'+(k===1?"":"s")+'">'+DAYN[i]+(k?'<small>×'+k+'</small>':"")+'</span>'}).join("")};
+    const logSprint=msg=>{const S=sprints(),t=dstr(new Date());S.days[t]=(typeof S.days[t]==="number"?S.days[t]:0)+1;
+      const keep=new Set(weekDays().map(dstr).concat(Object.keys(S.days).sort().slice(-60)));Object.keys(S.days).forEach(k=>{if(!keep.has(k))delete S.days[k]});store.set(G.sprint,S);setMsg(q("[data-ta-spfb]"),msg);drawSprint();refresh()};
+    const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+    qa("[data-ta-min]").forEach(bt=>bt.addEventListener("click",()=>{if(timer)return;mins=+bt.dataset.taMin;left=mins*60;st.pf.min=mins;save();drawSprint()}));
+    q("[data-ta-start]").addEventListener("click",()=>{if(timer)return;if(left<=0)left=mins*60;setMsg(q("[data-ta-spfb]"),"Sprint running. One task only.");
+      timer=setInterval(()=>{if(!root.isConnected){stop();return}left--;if(left<=0){stop();left=0;drawSprint();logSprint("Sprint complete and logged. Take your break.");return}q("[data-ta-clock]").textContent=fmt(left)},1000)});
+    q("[data-ta-pause]").addEventListener("click",()=>{if(!timer)return;stop();setMsg(q("[data-ta-spfb]"),"Paused at "+fmt(left)+".")});
+    q("[data-ta-reset]").addEventListener("click",()=>{stop();left=mins*60;setMsg(q("[data-ta-spfb]"),"");drawSprint()});
+    q("[data-ta-log]").addEventListener("click",()=>{stop();left=mins*60;logSprint("Sprint logged. Take your break.")});
+    const task=q("[data-ta-task]");task.value=txt(st.pf.task);task.addEventListener("input",()=>{st.pf.task=task.value.slice(0,120);save()});
+    /* reset anchor */
+    qa("[data-ta-st]").forEach(bt=>bt.addEventListener("click",()=>{const p=bt.parentNode.querySelector("p");p.hidden=!p.hidden;bt.setAttribute("aria-expanded",p.hidden?"false":"true")}));
+    q("[data-ta-used]").addEventListener("click",()=>{const R=store.get(G.reset,{});R.n=(typeof R.n==="number"?R.n:0)+1;store.set(G.reset,R);setMsg(q("[data-ta-rsfb]"),"Reset logged. That is self-mastery in real time.");refresh()});
+    /* proof protocol */
+    const ev=q("[data-ta-ev]");ev.value=txt(st.pf.ev);
+    const drawPF=()=>{qa("[data-ta-day]").forEach(cb=>{cb.checked=st.pf.days.includes(+cb.dataset.taDay)});
+      qa("[data-ta-vd]").forEach(bt=>{const on=bt.dataset.taVd===st.pf.vd;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")})};
+    qa("[data-ta-day]").forEach(cb=>cb.addEventListener("change",()=>{const n=+cb.dataset.taDay;
+      if(cb.checked&&n>1&&!st.pf.days.includes(n-1)){cb.checked=false;setMsg(q("[data-ta-pffb]"),"Do the days in order. Day "+(n-1)+" comes first.");return}
+      if(cb.checked){if(!st.pf.days.includes(n))st.pf.days.push(n)}else st.pf.days=st.pf.days.filter(x=>x<n);
+      st.pf.days.sort();save();setMsg(q("[data-ta-pffb]"),st.pf.days.length===3?"Three days done. Write your evidence and call the verdict.":st.pf.days.length?"Day "+st.pf.days.length+" logged. Keep going.":"");drawPF();refresh()}));
+    ev.addEventListener("input",()=>{st.pf.ev=ev.value.slice(0,600);save()});
+    qa("[data-ta-vd]").forEach(bt=>bt.addEventListener("click",()=>{if(!st.pf.days.length){setMsg(q("[data-ta-pffb]"),"Run at least Day 1 before you call a verdict.");return}st.pf.vd=bt.dataset.taVd;save();drawPF()}));
+    /* nav */
+    qa("[data-ta-jump]").forEach(bt=>bt.addEventListener("click",()=>{const t=q("#ta-"+bt.dataset.taJump);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})}));
+    qa("[data-ta-go]").forEach(bt=>bt.onclick=()=>{stop();const [,cc,v]=bt.dataset.taGo.split("/");if(typeof setVerse==="function")setVerse("bg",[cc,v],true);else location.hash="bg-"+cc+"-"+v});
+    drawBQ();drawLock();drawCX();drawLA();drawDM();drawSprint();drawPF();refresh();
+  }
+  function bind(root){
+    if(!root)return;const key=root.dataset.taKey;
+    load(key).then(s=>{if(root.isConnected)render(root,Object.assign({key},s))}).catch(()=>{if(root.isConnected)root.innerHTML='<p class="ta-load" role="status">This lesson could not load. Check your connection and refresh the page.</p>'});
+  }
+  return {define,bind,html,chip,match,DONE};
+})();

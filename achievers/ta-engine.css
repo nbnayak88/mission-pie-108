@@ -1,0 +1,89 @@
+/* Teen Achievers (NEP-D, ages 14–18) · Bhagavad-gītā lessons. Sharp "case file" look, scoped to .pie-ta. */
+.pie-ta{--ta-ink:#0f172a;--ta-navy:#1e1b4b;--ta-indigo:#4338ca;--ta-amber:#f59e0b;--ta-gold:#fbbf24;--ta-soft:rgba(67,56,202,.08);
+  margin:18px 0 24px;padding:clamp(10px,2vw,18px);border:1px solid var(--bd);border-radius:10px;color:var(--ink);overflow-wrap:anywhere;background:var(--panel)}
+.pie-ta *{box-sizing:border-box}
+.pie-ta p{margin:7px 0;line-height:1.55}
+.pie-ta h3{margin:2px 0 4px;font-size:clamp(20px,3vw,26px);line-height:1.2}
+.pie-ta h4{margin:0 0 6px;font-size:18px;letter-spacing:.01em}
+.pie-ta .ta-load{padding:14px}
+.pie-ta .ta-hero{background:linear-gradient(120deg,var(--ta-ink),var(--ta-navy) 55%,#312e81);color:#f8fafc;border-radius:8px;padding:clamp(16px,3.5vw,26px);border-top:5px solid var(--ta-amber)}
+.pie-ta .ta-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ta-gold)}
+.pie-ta h2{margin:8px 0;font-size:clamp(26px,4.6vw,40px);line-height:1.1;color:#fff;letter-spacing:-.01em}
+.pie-ta .ta-hook{font-size:clamp(16px,2.4vw,19px);font-weight:600;opacity:.95}
+.pie-ta .ta-file{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.4);border-radius:6px;padding:12px;margin:12px 0}
+.pie-ta .ta-filehead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ta-gold);border-bottom:1px dashed rgba(251,191,36,.4);padding-bottom:6px;margin-bottom:6px}
+.pie-ta .ta-line{font-size:14px;border-left:3px solid var(--ta-amber);padding-left:10px}
+.pie-ta .ta-line span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ta-gold)}
+.pie-ta .ta-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pie-ta .ta-jump button{font:inherit;font-weight:800;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pie-ta .ta-jump button:hover{background:rgba(255,255,255,.12)}
+.pie-ta .ta-part{margin-top:16px;padding:clamp(12px,2.6vw,20px);background:var(--panel);border:1px solid var(--bd);border-radius:8px}
+.pie-ta .ta-sechead{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;scroll-margin-top:80px}
+.pie-ta .ta-letter{flex:0 0 46px;height:46px;display:grid;place-items:center;background:var(--ta-amber);color:var(--ta-ink);font-weight:900;font-size:24px;border-radius:6px}
+.pie-ta .ta-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ta-indigo)}
+.pie-ta .ta-sub{color:var(--mut);font-size:14px;margin:2px 0}
+.pie-ta .ta-block,.pie-ta .ta-source{margin-top:14px;padding:14px;border:1px solid var(--bd);border-left:4px solid var(--ta-indigo);border-radius:6px;background:var(--panel)}
+.pie-ta .ta-source{border-left-color:var(--ta-amber);background:var(--panel2)}
+.pie-ta .ta-source ol{margin:6px 0;padding-left:22px}.pie-ta .ta-source li{margin:4px 0}
+.pie-ta .ta-source small,.pie-ta .ta-note small{color:var(--mut)}
+.pie-ta .ta-q{font-size:clamp(18px,2.6vw,21px);font-weight:800}
+.pie-ta .ta-pills,.pie-ta .ta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pie-ta .ta-pills button{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:6px;border:1px solid var(--bd);background:var(--panel2);color:var(--ink);cursor:pointer}
+.pie-ta .ta-pills button.on{background:var(--ta-ink);color:var(--ta-gold);border-color:var(--ta-ink)}
+.pie-ta .ta-field{display:block;margin-top:12px}
+.pie-ta .ta-field span{display:block;font-weight:700;margin-bottom:4px}
+.pie-ta textarea,.pie-ta input[type=text],.pie-ta select{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:6px;background:var(--panel2);color:var(--ink)}
+.pie-ta .ta-fb{font-weight:700;min-height:1.2em;color:var(--ta-indigo)}
+.pie-ta .ta-locks{display:grid;gap:8px;margin-top:8px}
+.pie-ta .ta-lock{display:grid;grid-template-columns:1fr auto 28px;gap:8px;align-items:end;border:1px solid var(--bd);border-radius:6px;padding:10px;background:var(--panel2)}
+.pie-ta .ta-lock label span{display:block;font-weight:800;font-size:18px;margin-bottom:4px}
+.pie-ta .ta-lock.ok{border-color:var(--ta-amber);background:rgba(245,158,11,.1)}
+.pie-ta .ta-lk{font-size:20px;align-self:center}
+.pie-ta .ta-obj{font-size:17px;font-weight:650;background:var(--ta-soft);border-radius:6px;padding:10px 12px}
+.pie-ta .ta-obj span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ta-indigo)}
+.pie-ta .ta-ans{margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px}
+.pie-ta .ta-rub{margin-top:8px}.pie-ta .ta-rub p{margin:0}.pie-ta .ta-rub span{color:var(--mut);font-size:14px}
+.pie-ta .ta-case{font-size:16px;background:var(--panel2);border-radius:6px;padding:10px 12px;border:1px dashed var(--bd)}
+.pie-ta .ta-cracks{display:grid;gap:8px;margin-top:8px}
+.pie-ta .ta-crack button{font:inherit;text-align:left;width:100%;padding:10px 12px;min-height:44px;border:1px solid var(--bd);border-radius:6px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.pie-ta .ta-crack button span{font-weight:800;color:#b45309;margin-right:6px}
+.pie-ta .ta-crack.open button{border-color:var(--ta-amber)}
+.pie-ta .ta-crack p{margin:6px 0 0;padding:8px 12px;background:rgba(245,158,11,.1);border-radius:6px;font-size:15px}
+.pie-ta .ta-sit{font-weight:650}
+.pie-ta .ta-mx{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.pie-ta .ta-mxrow{display:grid;grid-template-columns:2fr repeat(3,1fr) 60px;gap:6px;align-items:center;padding:8px;border-top:1px solid var(--bd)}
+.pie-ta .ta-mxhead{border-top:0;background:var(--ta-ink);color:var(--ta-gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pie-ta .ta-mxrow.best{background:rgba(245,158,11,.12)}
+.pie-ta .ta-mxopt{font-weight:600;font-size:15px}
+.pie-ta .ta-tot{font-weight:900;text-align:center;font-size:18px}
+@media (max-width:620px){.pie-ta .ta-mxrow{grid-template-columns:1fr 1fr 1fr}.pie-ta .ta-mxopt,.pie-ta .ta-mxhead span:first-child{grid-column:1/-1}.pie-ta .ta-mxhead span:last-child{display:none}.pie-ta .ta-tot{grid-column:1/-1;text-align:left}.pie-ta .ta-tot::before{content:"Total: ";font-size:14px;font-weight:600}}
+.pie-ta .ta-read{background:var(--ta-soft);border-radius:6px;padding:10px 12px}
+.pie-ta .ta-clock{font-size:clamp(40px,8vw,64px);font-weight:900;letter-spacing:.04em;margin:10px 0 0;font-variant-numeric:tabular-nums;color:var(--ta-indigo)}
+.pie-ta .ta-btn{font:inherit;font-weight:800;background:var(--ta-ink);color:var(--ta-gold);border:0;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:10px}
+.pie-ta .ta-btn:disabled{opacity:.5;cursor:not-allowed}
+.pie-ta .ta-ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+.pie-ta .ta-small{font-size:14px;padding:6px 12px;min-height:36px;margin-top:0}
+.pie-ta .ta-week{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pie-ta .ta-week span{display:grid;place-items:center;width:52px;height:52px;border-radius:6px;border:1px dashed var(--bd);font-size:13px;font-weight:700}
+.pie-ta .ta-week span.on{background:var(--ta-indigo);color:#fff;border-style:solid}
+.pie-ta .ta-week small{font-size:11px}
+.pie-ta .ta-steps{padding-left:0;list-style:none;display:grid;gap:6px;margin:8px 0}
+.pie-ta .ta-steps button{font:inherit;font-weight:800;text-align:left;width:100%;padding:10px 12px;min-height:44px;border-radius:6px;border:1px solid var(--bd);background:var(--panel2);color:var(--ink);cursor:pointer}
+.pie-ta .ta-steps p{margin:6px 0 0;padding:8px 12px;background:var(--ta-soft);border-radius:6px}
+.pie-ta .ta-pp{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:8px 0}
+.pie-ta .ta-pp dt{font-weight:800;color:var(--ta-indigo)}.pie-ta .ta-pp dd{margin:0}
+@media (max-width:560px){.pie-ta .ta-pp{grid-template-columns:1fr}.pie-ta .ta-pp dd{margin-bottom:6px}}
+.pie-ta .ta-days{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.pie-ta .ta-check{display:flex;gap:8px;align-items:center;font-weight:700}
+.pie-ta .ta-check input{width:22px;height:22px}
+.pie-ta .ta-checks{list-style:none;padding:0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.pie-ta .ta-checks li::before{content:"□ ";color:var(--mut)}
+.pie-ta .ta-checks li.ok::before{content:"■ ";color:var(--ta-amber)}
+.pie-ta .ta-closed{background:var(--ta-ink);color:var(--ta-gold);font-weight:800;border-radius:6px;padding:12px}
+.pie-ta .ta-recheck{margin-top:10px;padding:10px 12px;border:1px dashed var(--ta-amber);border-radius:6px}
+.pie-ta .ta-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pie-ta .ta-stats div{border:1px solid var(--bd);border-radius:6px;padding:8px 12px}
+.pie-ta .ta-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pie-ta .ta-note{margin-top:16px;padding:14px;border-radius:6px;background:var(--panel2);font-size:15px}
+.pie-ta .ta-note h3{font-size:18px}
+.pie-ta button:focus-visible,.pie-ta input:focus-visible,.pie-ta textarea:focus-visible,.pie-ta select:focus-visible{outline:3px solid var(--ta-amber);outline-offset:2px}
