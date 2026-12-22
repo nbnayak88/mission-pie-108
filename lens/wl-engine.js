@@ -5,19 +5,19 @@
    Everything is saved only in this browser. No accounts, no scores against others. */
 window.PIE_LENS=(function(){
   "use strict";
-  const VER="6",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
+  const VER="7",BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/wl-engine\.js.*$/,""):"lens/";
   const MANTRA="Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const txt=v=>typeof v==="string"?v:"";
   const P={};               /* persona id -> config */
-  const GROUP={"professional":"work","entrepreneur":"work","bhakti-vriksha":"family","homemaker":"family","parent":"family","youth-forum":"young","vaishnavi-forum":"young"};   /* persona -> lens file */
+  const GROUP={"professional":"work","entrepreneur":"work","bhakti-vriksha":"family","homemaker":"family","parent":"family","youth-forum":"young","vaishnavi-forum":"young","academic":"study","exam-student":"study","facilitator":"stages","newcomer":"stages","retiree":"stages"};   /* persona -> lens file */
   /* Which verses each persona has live. "all" means every Gītā lesson in the shared core. */
-  const LIVE={"professional":"all","entrepreneur":"all","bhakti-vriksha":"all","homemaker":"all","parent":"all","youth-forum":"all","vaishnavi-forum":"all"};
+  const LIVE={"professional":"all","entrepreneur":"all","bhakti-vriksha":"all","homemaker":"all","parent":"all","youth-forum":"all","vaishnavi-forum":"all","academic":"all","exam-student":"all","facilitator":"all","newcomer":"all","retiree":"all"};
   const loading={};
   const core=()=>(typeof PIE_ACHIEVERS!=="undefined"&&PIE_ACHIEVERS.DONE)?PIE_ACHIEVERS.DONE:{};
   const isLive=(key,id)=>{const l=LIVE[id];if(!l)return false;if(!Object.prototype.hasOwnProperty.call(core(),key))return false;return l==="all"?key.startsWith("bg/"):l.includes(key)};
   const match=(key,id)=>isLive(key,id);
-  const NAME={"professional":"Work Lens","entrepreneur":"Founder Lens","bhakti-vriksha":"Circle Lens","homemaker":"Home Lens","parent":"Parent Lens","youth-forum":"Youth Lens","vaishnavi-forum":"Vaishnavi Lens"};
+  const NAME={"professional":"Work Lens","entrepreneur":"Founder Lens","bhakti-vriksha":"Circle Lens","homemaker":"Home Lens","parent":"Parent Lens","youth-forum":"Youth Lens","vaishnavi-forum":"Vaishnavi Lens","academic":"Scholar Lens","exam-student":"Exam Lens","facilitator":"Session Guide","newcomer":"First Steps","retiree":"Second Innings"};
   const chip=(key,id)=>match(key,id)?'<span class="chip ok">💼 '+esc(core()[key])+' · Open the '+esc(NAME[id]||"lens")+'</span>':"";
   const html=(key,id)=>match(key,id)?'<section id="pie-lens" class="pie-wl" data-wl-key="'+esc(key)+'" data-wl-persona="'+esc(id)+'" aria-labelledby="pie-wl-title" lang="en"><p class="wl-load" role="status">Opening the lesson…</p></section>':"";
   function persona(id,cfg){P[id]=cfg}
