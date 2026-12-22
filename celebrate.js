@@ -170,6 +170,14 @@
   }
   if(document.body)watch();else document.addEventListener("DOMContentLoaded",watch);
 
-  const isDone=(persona,key)=>{const L=read(LEDGER,{});return !!(L.done&&L.done[persona]&&L.done[persona][key])};
-  window.PIE_CELEBRATE={fire,CH,isDone};
+  const isDone=(persona,key)=>!!doneKeys(persona)[key];
+  /* every verse lesson this persona has finished in this browser: our own record plus the lesson engine's */
+  function doneKeys(persona){
+    const L=read(LEDGER,{}),mine=L.done&&L.done[persona]&&typeof L.done[persona]==="object"?L.done[persona]:{};
+    const eng=ENGINE_STORE[persona]?read(ENGINE_STORE[persona],{}):{},out={};
+    Object.keys(eng).concat(Object.keys(mine)).forEach(k=>{if((eng[k]||mine[k])&&/^bg\/\d+\//.test(k))out[k]=1});return out;
+  }
+  const chapterCount=(persona,c)=>Object.keys(doneKeys(persona)).filter(k=>+k.split("/")[1]===c).length;
+  const chapterComplete=(persona,c)=>c>=1&&c<=18&&chapterCount(persona,c)>=CH[c-1];
+  window.PIE_CELEBRATE={fire,CH,isDone,doneKeys,chapterCount,chapterComplete};
 })();

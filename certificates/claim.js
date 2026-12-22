@@ -1,130 +1,123 @@
-/* PIE 108 · Certificate claim (Nano pilot)
-   When a learner finishes a verse lesson in the pilot scope, a claim card appears at the end of the lesson.
-   The learner types the name for the certificate and the email they use on TagMango, ticks the Code of Honour
-   and the consent box, and gets a Certificate of Completion with a QR code and a verify link.
-   - The IP address is read once from a free lookup service (ipify) at the moment of the claim.
-   - The public certificate only ever carries the masked IP (49.36.xx.xx).
-   - The full IP, email and consent time go only to the private webhook (Pabbly), when one is set below.
-   - Nothing else leaves the browser. */
+/* PIE 108 · Certificates of Completion, made in the learner's browser
+   At the end of any Bhagavad-gītā verse lesson, for every persona, a card offers the certificates the learner has earned:
+   - Nano · One Verse        when this verse lesson is complete
+   - Micro · One Chapter     when every verse lesson of the chapter is complete
+   - Module · One Section    when Chapters 1–6, 7–12 or 13–18 are complete, with a short capstone case
+   - Full Stack · Whole Gītā when all 18 chapters and the three Modules are done, with the 40-day CHRO log and teaching one verse
+   The learner types the name, takes the Code of Honour and gives consent. The IP is read once from ipify and only its first
+   two parts are kept. The certificate lives in its own link; nothing is sent to SuccessLabs or anyone else.
+   Children's personas (NEP A–D) get the certificate in the parent's name, with the child's first name if they wish. */
 (function(){
   "use strict";
   if(window.PIE_CERT)return;
-  const CONFIG=Object.assign({
-    site:"https://nbnayak88.github.io/mission-pie-108/",
-    webhook:"",                                  /* Pabbly webhook URL; empty = local preview only */
-    pilot:{personas:["entrepreneur"],chapters:[2]},
-    ipLookup:"https://api64.ipify.org?format=json"
-  },window.PIE_CERT_CONFIG||{});
-  const HONOUR="I will stay transparent and honest about what I have studied and practised, and I will take guidance from my counsellor, spiritual mentor or coach, if I have one.";
-  const NAMES={"nep-a":"Little Explorers","nep-b":"Curious Learners","nep-c":"Young Seekers","nep-d":"Teen Achievers","bhakti-vriksha":"Bhakti Vriksha","homemaker":"Homemaker",
-    "youth-forum":"Youth Forum","vaishnavi-forum":"Vaishnavi Forum","professional":"Professional","entrepreneur":"Entrepreneur","academic":"Academic","facilitator":"Facilitator",
-    "parent":"Parent","exam-student":"Exam Student","newcomer":"Newcomer","retiree":"Retiree"};
-  const STORE="pie108.certs.v1";
+  const K=window.PIE_CERT_CORE;if(!K)return;
+  const IPLOOKUP="https://api64.ipify.org?format=json";
+  const STORE="pie108.certs.v2",NAME="pie108.certs.name";
+  const ROOTS=[["data-gita-key",()=>"nep-a"],["data-cl-key",()=>"nep-b"],["data-ys-key",()=>"nep-c"],["data-ta-key",()=>"nep-d"],["data-wl-key",el=>el.getAttribute("data-wl-persona")]];
+  const LOADING=".glload,.cl-load,.ys-load,.ta-load,.wl-load";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const read=()=>{try{const v=JSON.parse(localStorage.getItem(STORE)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch{return {}}};
-  const write=v=>{try{localStorage.setItem(STORE,JSON.stringify(v))}catch{}};
-  const verseLabel=key=>{const p=String(key).split("/");return p[0]==="bg"?"Bhagavad-gītā "+p[1]+"."+p[2]:key};
-  const inPilot=(persona,key)=>{const p=String(key).split("/");return p[0]==="bg"&&CONFIG.pilot.personas.includes(persona)&&CONFIG.pilot.chapters.includes(+p[1])};
+  const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"&&!Array.isArray(v)?v:d}catch{return d}};
+  const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  const C=()=>window.PIE_CELEBRATE;
+  const sectionOf=ch=>ch<=6?"1":ch<=12?"2":"3";
+  const slot=(persona,l,s)=>persona+"|"+l+"|"+s;
 
-  /* masked IP: the first two parts only */
-  function mask(ip){
-    ip=String(ip||"").trim();
-    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){const p=ip.split(".");return p[0]+"."+p[1]+".xx.xx"}
-    if(/^[0-9a-f:]+$/i.test(ip)&&ip.includes(":")){const g=ip.split(":").filter(Boolean);return g.slice(0,2).join(":")+":xxxx:xxxx"}
-    return "not recorded";
-  }
-  function newId(){
-    const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";
-    try{const b=new Uint8Array(6);crypto.getRandomValues(b);b.forEach(x=>r+=A[x%A.length])}catch{for(let i=0;i<6;i++)r+=A[(Math.random()*A.length)|0]}
-    return "PIE108-BG-N-"+new Date().getFullYear()+"-"+r;
-  }
-  const b64=o=>{const s=unescape(encodeURIComponent(JSON.stringify(o)));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
-  const viewUrl=c=>CONFIG.site+"certificates/view/?id="+encodeURIComponent(c.id)+"#d="+b64(c);
-  async function lookupIp(){
-    try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
-      const r=await fetch(CONFIG.ipLookup,{signal:ctl.signal,cache:"no-store"});clearTimeout(t);
-      const j=await r.json();return String(j&&j.ip||"")}catch{return ""}
-  }
-  async function send(cert,email,ip,consentAt){
-    if(!CONFIG.webhook)return "local";
-    const f=new URLSearchParams();
-    Object.entries(cert).forEach(([k,v])=>f.append(k,String(v)));
-    f.append("email",email);f.append("ip_full",ip||"");f.append("consent_at",consentAt);f.append("honour_at",consentAt);f.append("honour_text",HONOUR);
-    try{await fetch(CONFIG.webhook,{method:"POST",mode:"no-cors",body:f});return "sent"}catch{return "failed"}
+  /* which certificates this lesson can offer, earned or not */
+  function offers(persona,key){
+    const p=key.split("/"),ch=+p[1],cel=C();if(!cel||!cel.chapterComplete)return [];
+    const claimed=rd(STORE,{}),out=[];
+    const add=(l,s,earned,need)=>out.push({l,s,earned,need,code:claimed[slot(persona,l,s)]||""});
+    add("n",ch+"."+p[2],!!cel.isDone(persona,key),"Finish this verse lesson.");
+    add("m",String(ch),cel.chapterComplete(persona,ch),cel.chapterCount(persona,ch)+" of "+cel.CH[ch-1]+" verse lessons in Chapter "+ch+" done.");
+    const sec=sectionOf(ch),S=K.SECTIONS[sec];let secDone=true;for(let c=S.from;c<=S.to;c++)if(!cel.chapterComplete(persona,c))secDone=false;
+    add("d",sec,secDone,"Complete every verse lesson of Chapters "+S.from+"–"+S.to+".");
+    let all=true;for(let c=1;c<=18;c++)if(!cel.chapterComplete(persona,c))all=false;
+    const mods=["1","2","3"].every(s=>claimed[slot(persona,"d",s)]);
+    add("f","",all&&mods,"Complete all 18 chapters and claim the three Module certificates.");
+    return out;
   }
 
   function styles(){
     if(document.getElementById("pie-cert-css"))return;
     const s=document.createElement("style");s.id="pie-cert-css";
-    s.textContent=".pie-claim{margin:20px 0 8px;border:2px solid #f9a8d4;border-radius:18px;padding:18px;background:linear-gradient(135deg,#fff1f7,#fff7ed);font-family:Comfortaa,'DM Sans',system-ui,sans-serif;color:#3b0a24}"+
+    s.textContent=".pie-claim{margin:20px 0 8px;border:2px solid #f9a8d4;border-radius:18px;padding:18px;background:linear-gradient(135deg,#fff1f7,#fff7ed);font-family:Comfortaa,'DM Sans',system-ui,sans-serif;color:#3b0a24;max-width:100%;box-sizing:border-box}"+
       ".pie-claim h3{margin:0 0 4px;font-size:19px;color:#9d174d}.pie-claim .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#be185d;font-weight:700}"+
-      ".pie-claim p{margin:6px 0;line-height:1.5}.pie-claim label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}"+
-      ".pie-claim input[type=text],.pie-claim input[type=email]{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #f9a8d4;border-radius:10px;font:inherit;background:#fff}"+
-      ".pie-claim .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45;background:#fff;border:1px solid #fbcfe8;border-radius:12px;padding:10px 12px}"+
+      ".pie-claim p{margin:6px 0;line-height:1.5}.pie-claim label.f{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}"+
+      ".pie-claim input[type=text],.pie-claim textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #f9a8d4;border-radius:10px;font:inherit;background:#fff}"+
+      ".pie-claim .tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;background:#fff;border:1px solid #fbcfe8;border-radius:12px;padding:10px 12px;margin:8px 0}"+
       ".pie-claim .tick input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.pie-claim .honour{font-style:italic}"+
-      ".pie-claim button{margin-top:12px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;background:#be185d;color:#fff;cursor:pointer}"+
-      ".pie-claim button[disabled]{opacity:.55;cursor:default}.pie-claim a.btn{display:inline-block;margin-top:10px;border-radius:999px;padding:10px 18px;background:#be185d;color:#fff;font-weight:700;text-decoration:none}"+
-      ".pie-claim small{display:block;color:#6b2145;margin-top:8px;line-height:1.45}.pie-claim .msg{min-height:1.2em;color:#9d174d;font-weight:700}";
+      ".pie-claim .rows{display:grid;gap:10px;margin:12px 0}.pie-claim .row{background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:12px 14px}"+
+      ".pie-claim .row.on{border-color:#f472b6}.pie-claim .row.off{opacity:.62}.pie-claim .rt{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}"+
+      ".pie-claim .rt b{color:#831843}.pie-claim .rt small{color:#6b2145}.pie-claim .tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fde68a;color:#78350f}"+
+      ".pie-claim button,.pie-claim a.btn{display:inline-block;margin-top:8px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;background:#be185d;color:#fff;cursor:pointer;text-decoration:none}"+
+      ".pie-claim a.btn.g{background:#fff;color:#be185d;border:1.5px solid #f9a8d4}.pie-claim button[disabled]{opacity:.55;cursor:default}"+
+      ".pie-claim small.n{display:block;color:#6b2145;margin-top:8px;line-height:1.45}.pie-claim .msg{min-height:1.2em;color:#9d174d;font-weight:700}";
     (document.head||document.documentElement).appendChild(s);
   }
+  async function lookupIp(){
+    try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
+      const r=await fetch(IPLOOKUP,{signal:ctl.signal,cache:"no-store"});clearTimeout(t);const j=await r.json();return String(j&&j.ip||"")}catch{return ""}
+  }
+  const scopeText=o=>o.l==="n"?"Bhagavad-gītā "+o.s:o.l==="m"?"Chapter "+o.s:o.l==="d"?"Chapters "+K.SECTIONS[o.s].from+"–"+K.SECTIONS[o.s].to:"All 18 chapters";
 
   function card(root,persona,key){
-    if(!root||root.querySelector(".pie-claim"))return;
-    styles();
-    const mine=Object.values(read()).find(c=>c&&c.persona===persona&&c.key===key);
-    const box=document.createElement("section");box.className="pie-claim";box.setAttribute("aria-label","Certificate of Completion");
-    if(mine){
-      box.innerHTML='<div class="k">Nano · One Verse</div><h3>🎓 Your certificate for '+esc(verseLabel(key))+'</h3>'+
-        '<p>Certificate ID <b>'+esc(mine.id)+'</b>, issued to '+esc(mine.name)+'.</p><a class="btn" href="'+esc(viewUrl(mine))+'" target="_blank" rel="noopener">Open my certificate</a>';
-      root.appendChild(box);return;
-    }
-    const id="pc"+Math.random().toString(36).slice(2,7);
-    box.innerHTML='<div class="k">Nano · One Verse · Pilot</div><h3>🎓 Claim your Certificate of Completion</h3>'+
-      '<p>You finished '+esc(verseLabel(key))+' as '+esc(NAMES[persona]||persona)+'. Complimentary for SuccessLabs members.</p>'+
-      '<label for="'+id+'n">Name for the certificate</label><input type="text" id="'+id+'n" maxlength="60" autocomplete="name" required>'+
-      '<label for="'+id+'e">Email you use on TagMango</label><input type="email" id="'+id+'e" maxlength="120" autocomplete="email" required>'+
-      '<label class="tick"><input type="checkbox" data-h> <span><b>Code of Honour.</b> <span class="honour">'+esc(HONOUR)+'</span></span></label>'+
-      '<label class="tick"><input type="checkbox" data-c> <span><b>Consent.</b> I agree that SuccessLabs Academy records my name, email and the IP address of this device to issue and verify my certificate. A free service (ipify) reads the IP. The public certificate shows my IP partly hidden. I can ask for this record to be removed.</span></label>'+
-      '<button type="button" data-go>Create my certificate</button><p class="msg" role="status" aria-live="polite"></p>'+
-      '<small>Under 18? Ask a parent to complete this in the parent’s name. This is a certificate of completion for study and practice, not a spiritual qualification.</small>';
-    root.appendChild(box);
-    const q=s=>box.querySelector(s),msg=q(".msg"),go=q("[data-go]");
-    go.addEventListener("click",async()=>{
-      const name=q("#"+id+"n").value.replace(/\s+/g," ").trim(),email=q("#"+id+"e").value.trim();
-      if(name.length<2){msg.textContent="Type the name you want on the certificate.";q("#"+id+"n").focus();return}
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="Type the email you use on TagMango.";q("#"+id+"e").focus();return}
+    const list=offers(persona,key),any=list.some(o=>o.earned||o.code);
+    let box=[...root.children].find(el=>el.classList&&el.classList.contains("pie-claim"));
+    if(!any){if(box)box.remove();return}
+    const sig=list.map(o=>o.l+o.earned+!!o.code).join();
+    if(box&&box.dataset.sig===sig)return;
+    styles();if(!box){box=document.createElement("section");box.className="pie-claim";box.setAttribute("aria-label","Certificates of Completion");root.appendChild(box)}
+    box.dataset.sig=sig;
+    const isChild=K.CHILD.includes(persona),open=list.filter(o=>o.earned&&!o.code),uid="pc"+Math.random().toString(36).slice(2,7);
+    const row=o=>{const L=K.LEVELS[o.l],dec=o.code?K.decode(o.code):null,f=dec?K.facts(dec):null;
+      let extra="";
+      if(o.earned&&!o.code&&o.l==="d")extra='<label class="f" for="'+uid+'cap">Capstone case: one real situation, the verses that guide it, what you did and what changed (40 words or more)</label><textarea id="'+uid+'cap" rows="4" maxlength="1500" data-cap></textarea>';
+      if(o.earned&&!o.code&&o.l==="f")extra='<label class="tick"><input type="checkbox" data-chro> <span>I kept a 40-day CHRO practice log: Chanting, Hearing, Reading and OmniServices.</span></label>'+
+        '<label class="tick"><input type="checkbox" data-taught> <span>I taught one Nano verse study to someone else.</span></label>';
+      return '<div class="row '+(o.earned||o.code?"on":"off")+'"><div class="rt"><div><b>'+esc(L.name)+'</b><br><small>'+esc(scopeText(o))+'</small></div>'+
+        (f?'<span class="tag">Created</span>':o.earned?'<span class="tag">Earned</span>':'')+'</div>'+
+        (f?'<a class="btn g" href="'+esc(K.links(dec).view)+'" target="_blank" rel="noopener">Open certificate '+esc(f.id)+'</a>':
+         o.earned?extra+'<button type="button" data-claim="'+o.l+'">Create this certificate</button>':'<small>'+esc(o.need)+'</small>')+'</div>'};
+    const saved=rd(NAME,{});
+    box.innerHTML='<div class="k">Applied Bhagavad-gītā · Certificates of Completion</div><h3>🎓 Your certificates</h3>'+
+      '<p>As '+esc(K.NAMES[K.PERSONAS.indexOf(persona)]||persona)+', you can create the certificates you have earned here. Complimentary for SuccessLabs members.</p>'+
+      (open.length?(isChild?
+        '<label class="f" for="'+uid+'n">Parent’s name (the certificate is issued in the parent’s name)</label><input type="text" id="'+uid+'n" maxlength="60" autocomplete="name" value="'+esc(saved.name||"")+'">'+
+        '<label class="f" for="'+uid+'c">Child’s first name (optional)</label><input type="text" id="'+uid+'c" maxlength="40" value="'+esc(saved.child||"")+'">':
+        '<label class="f" for="'+uid+'n">Name for the certificate</label><input type="text" id="'+uid+'n" maxlength="60" autocomplete="name" value="'+esc(saved.name||"")+'">')+
+        '<label class="tick"><input type="checkbox" data-h> <span><b>Code of Honour.</b> <span class="honour">'+esc(K.HONOUR)+'</span></span></label>'+
+        '<label class="tick"><input type="checkbox" data-ok> <span><b>Consent'+(isChild?" (parent)":"")+'.</b> I agree that the certificate shows my name and a partly hidden IP address of this device, read once by a free service (ipify). The certificate is kept only in its own link and in this browser.</span></label>':"")+
+      '<div class="rows">'+list.map(row).join("")+'</div><p class="msg" role="status" aria-live="polite"></p>'+
+      '<small class="n">'+(isChild?"A parent completes this with the child. ":"")+'A certificate of completion records study and practice; it is not a spiritual qualification.</small>';
+    const q=s=>box.querySelector(s),msg=q(".msg");
+    box.querySelectorAll("[data-claim]").forEach(btn=>btn.addEventListener("click",async()=>{
+      const l=btn.getAttribute("data-claim"),o=list.find(x=>x.l===l),rowEl=btn.closest(".row");
+      const name=K.clean(q("#"+uid+"n").value),child=isChild?K.clean((q("#"+uid+"c")||{}).value):"";
+      if(name.length<2){msg.textContent=isChild?"Type the parent’s name for the certificate.":"Type the name you want on the certificate.";q("#"+uid+"n").focus();return}
       if(!q("[data-h]").checked){msg.textContent="Tick the Code of Honour to continue.";q("[data-h]").focus();return}
-      if(!q("[data-c]").checked){msg.textContent="Tick the consent box to continue.";q("[data-c]").focus();return}
-      go.disabled=true;msg.textContent="Creating your certificate…";
-      const ip=await lookupIp(),now=new Date().toISOString();
-      const cert={id:newId(),level:"nano",levelName:"Nano · One Verse",book:"bg",key,verse:verseLabel(key),persona,personaName:NAMES[persona]||persona,
-        name,issued:now,ip:mask(ip),honour:"yes"};
-      const sent=await send(cert,email,ip,now);
-      const all=read();all[cert.id]=cert;write(all);
-      try{if(window.PIE_CELEBRATE)PIE_CELEBRATE.fire("certificate",{el:box,text:"Certificate created! 🎓"})}catch{}
-      box.innerHTML='<div class="k">Nano · One Verse</div><h3>🎓 Your certificate is ready</h3>'+
-        '<p>Certificate ID <b>'+esc(cert.id)+'</b>, issued to '+esc(cert.name)+'.</p>'+
-        '<p>'+(sent==="sent"?"SuccessLabs will confirm it shortly, and then anyone can check it with the QR code.":"It becomes checkable by QR code once SuccessLabs confirms it.")+'</p>'+
-        '<a class="btn" href="'+esc(viewUrl(cert))+'" target="_blank" rel="noopener">Open my certificate</a>';
-    });
+      if(!q("[data-ok]").checked){msg.textContent="Tick the consent box to continue.";q("[data-ok]").focus();return}
+      if(l==="d"){const t=rowEl.querySelector("[data-cap]");if(t.value.trim().split(/\s+/).filter(Boolean).length<40){msg.textContent="Write your capstone case in 40 words or more.";t.focus();return}
+        const caps=rd("pie108.certs.capstones",{});caps[persona+"|"+o.s]=t.value.trim();wr("pie108.certs.capstones",caps)}
+      if(l==="f"&&!(rowEl.querySelector("[data-chro]").checked&&rowEl.querySelector("[data-taught]").checked)){msg.textContent="Tick both Full Stack practice boxes to continue.";return}
+      btn.disabled=true;msg.textContent="Creating your certificate…";
+      const ip=await lookupIp();
+      const c=K.make({level:l,scope:o.s,persona,name,child,ip});
+      const all=rd(STORE,{});all[slot(persona,l,o.s)]=K.encode(c);wr(STORE,all);wr(NAME,{name,child});
+      const f=K.facts(c);
+      try{if(window.PIE_CELEBRATE)PIE_CELEBRATE.fire("certificate",{el:rowEl,text:f.level+" certificate created! 🎓"})}catch{}
+      card(root,persona,key);
+      const m=box.querySelector(".msg");if(m)m.textContent="Certificate "+f.id+" is ready. Open it to download, print or share.";
+    }));
   }
 
-  function place(key,persona){
-    if(!inPilot(persona,key))return;
-    const root=[...document.querySelectorAll("[data-wl-key][data-wl-persona]")].find(r=>r.getAttribute("data-wl-key")===key&&r.getAttribute("data-wl-persona")===persona);
-    if(root&&root.querySelector(".wl-hero"))card(root,persona,key);
+  function rootsNow(){
+    const out=[];
+    ROOTS.forEach(([a,f])=>document.querySelectorAll("["+a+"]").forEach(el=>{const key=el.getAttribute(a)||"";const persona=f(el);
+      if(/^bg\/\d+\/[\d-]+$/.test(key)&&persona&&K.PERSONAS.includes(persona)&&el.childElementCount&&!el.querySelector(LOADING))out.push([el,persona,key])}));
+    return out;
   }
-  /* after a verse is completed */
-  window.addEventListener("pie:celebrate",e=>{const d=e.detail||{};if(d.lesson&&d.key&&d.persona)setTimeout(()=>place(d.key,d.persona),400)});
-  /* when a lesson that was already completed (or already has a certificate) is opened */
-  function scan(){
-    document.querySelectorAll("[data-wl-key][data-wl-persona]").forEach(r=>{
-      const key=r.getAttribute("data-wl-key"),p=r.getAttribute("data-wl-persona");if(!inPilot(p,key)||!r.querySelector(".wl-hero")||r.querySelector(".pie-claim"))return;
-      const has=Object.values(read()).some(c=>c&&c.persona===p&&c.key===key);
-      const done=window.PIE_CELEBRATE&&PIE_CELEBRATE.isDone&&PIE_CELEBRATE.isDone(p,key);
-      if(has||done)card(r,p,key);
-    });
-  }
-  if(typeof MutationObserver==="function"){let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,250)}).observe(document.documentElement,{childList:true,subtree:true})}
-  window.PIE_CERT={mask,HONOUR,CONFIG,verseLabel,NAMES};
+  function scan(){rootsNow().forEach(([el,p,k])=>card(el,p,k))}
+  window.addEventListener("pie:celebrate",e=>{const d=e.detail||{};if(d.lesson)setTimeout(scan,500)});
+  if(typeof MutationObserver==="function"){let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,300)}).observe(document.documentElement,{childList:true,subtree:true})}
+  window.PIE_CERT={offers,scan};
 })();

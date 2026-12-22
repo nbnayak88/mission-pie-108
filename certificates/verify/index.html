@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verify a certificate · PIE 108 · SuccessLabs Academy</title>
+<title>Check a certificate · PIE 108 · SuccessLabs Academy</title>
 <meta name="description" content="Check a PIE 108 Applied Bhagavad-gītā Certificate of Completion issued by SuccessLabs Academy.">
 <link rel="icon" href="../sla-logo-160.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
@@ -19,33 +19,34 @@ footer{text-align:center;margin-top:28px;font-size:12px;color:#6b2145}
 </style></head>
 <body><div class="wrap">
 <div class="head"><img src="../sla-logo-160.png" alt="SuccessLabs Academy"><div><b>SuccessLabs Academy</b><span>PIE 108 · Applied Bhagavad-gītā certificates</span></div></div>
-<h1>Verify a certificate</h1>
-<form id="f"><label for="id" style="position:absolute;left:-9999px">Certificate ID</label><input id="id" placeholder="PIE108-BG-N-2026-XXXXXX" maxlength="30" autocomplete="off"><button>Check</button></form>
+<h1>Check a certificate</h1>
+<p>Paste the certificate link, or scan its QR code.</p>
+<form id="f"><label for="id" style="position:absolute;left:-9999px">Certificate link</label><input id="id" placeholder="https://…/certificates/view/?c=…" autocomplete="off" style="text-transform:none"><button>Check</button></form>
 <div id="out" role="status" aria-live="polite"></div>
-<small>Each certificate shows the learner’s IP address partly hidden. The full record is kept privately by SuccessLabs Academy and can be removed on the learner’s request. A certificate of completion records study and practice; it is not a spiritual qualification.</small>
+<small>PIE 108 certificates are made in the learner’s browser on the Code of Honour. Everything a certificate says is inside its own link, so nothing is kept on a server. This check shows whether the details in the link are the ones it was made with. It can’t prove the study was done; that rests on the learner’s honour. The IP address is partly hidden. A certificate of completion records study and practice; it is not a spiritual qualification.</small>
 <footer>PIE: Preaching is the Essence (Srila Prabhupada) · Principle Is Everything · SuccessLabs Academy</footer>
 </div>
+<script src="../cert-core.js?v=1"></script>
 <script>
 (function(){
 "use strict";
-const ID_RE=/^PIE108-BG-N-\d{4}-[A-Z2-9]{6}$/;
+const K=window.PIE_CERT_CORE;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ist=iso=>{try{return new Date(iso).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return ""}};
+const ist=d=>{try{return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return ""}};
 const out=document.getElementById("out"),inp=document.getElementById("id");
-async function check(id){
-  id=String(id||"").trim().toUpperCase();inp.value=id;
-  if(!ID_RE.test(id)){out.innerHTML='<div class="card bad"><span class="badge">Not a certificate ID</span><p>IDs look like PIE108-BG-N-2026-7K3Q9X.</p></div>';return}
-  out.innerHTML='<div class="card">Checking…</div>';
-  let c=null;try{const r=await fetch("../c/"+encodeURIComponent(id)+".json",{cache:"no-store"});if(r.ok)c=await r.json()}catch{}
-  if(!c||c.id!==id){out.innerHTML='<div class="card bad"><span class="badge">Not found</span><p>No certificate with the ID <b>'+esc(id)+'</b> has been issued. A certificate created in the last few minutes may still be waiting for confirmation.</p></div>';return}
-  const w=c.status==="withdrawn";
-  out.innerHTML='<div class="card '+(w?"bad":"ok")+'"><span class="badge">'+(w?"Withdrawn":"✓ Valid")+'</span>'+
-    '<dl><dt>Issued to</dt><dd>'+esc(c.name)+'</dd><dt>Certificate</dt><dd>'+esc(c.levelName)+'</dd><dt>Work done</dt><dd>'+esc(c.verse)+' as '+esc(c.personaName)+'</dd>'+
-    '<dt>Issued</dt><dd>'+esc(ist(c.issued))+'</dd><dt>Issued from</dt><dd>'+esc(c.ip)+'</dd><dt>Code of Honour</dt><dd>'+(c.honour==="yes"?"Taken":"Not recorded")+'</dd></dl>'+
-    (w?"":'<p><a href="../view/?id='+encodeURIComponent(id)+'">Open the certificate</a></p>')+'</div>';
+function codeFrom(t){t=String(t||"").trim();const m=t.match(/[?&]c=([A-Za-z0-9_-]+)/);return m?m[1]:/^[A-Za-z0-9_-]{20,}$/.test(t)?t:""}
+function check(t){
+  const code=codeFrom(t),c=code?K.decode(code):null;
+  if(!c){out.innerHTML='<div class="card bad"><span class="badge">Not a certificate link</span><p>Paste the whole link that opens the certificate. It contains <b>?c=</b> followed by a long code.</p></div>';return}
+  const f=K.facts(c),ok=c.intact;
+  out.innerHTML='<div class="card '+(ok?"ok":"bad")+'"><span class="badge">'+(ok?"✓ Details intact":"Changed after it was made")+'</span>'+
+    (ok?'':'<p>The details in this link don’t match the check code it was made with, so part of it was edited.</p>')+
+    '<dl><dt>Issued to</dt><dd>'+esc(c.name)+(f.isChild&&c.child?" with "+esc(c.child):"")+'</dd><dt>Certificate</dt><dd>'+esc(f.level)+'</dd><dt>Work done</dt><dd>'+esc(f.scopeLabel)+' as '+esc(f.pname)+'</dd>'+
+    '<dt>Certificate ID</dt><dd>'+esc(f.id)+'</dd><dt>Issued</dt><dd>'+esc(ist(f.issued))+'</dd><dt>Issued from</dt><dd>'+esc(f.ip)+'</dd><dt>Code of Honour</dt><dd>Taken when the certificate was made</dd></dl>'+
+    (ok?'<p><a href="../view/?c='+encodeURIComponent(code)+'">Open the certificate</a></p>':'')+'</div>';
 }
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();check(inp.value)});
-const q=new URLSearchParams(location.search).get("id");if(q)check(q);
+const q=new URLSearchParams(location.search).get("c");if(q){inp.value=location.href;check(location.href)}
 })();
 </script>
 <!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->

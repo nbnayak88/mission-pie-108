@@ -58,86 +58,73 @@ footer.pie{text-align:center;margin-top:26px;font-size:12px;color:#6b2145}
 <footer class="pie">PIE: Preaching is the Essence (Srila Prabhupada) · Principle Is Everything · SuccessLabs Academy</footer>
 </div>
 <script src="../qrcode.js"></script>
+<script src="../cert-core.js?v=1"></script>
 <script>
 (function(){
 "use strict";
-const SITE="https://nbnayak88.github.io/mission-pie-108/";
-const HONOUR="I will stay transparent and honest about what I have studied and practised, and I will take guidance from my counsellor, spiritual mentor or coach, if I have one.";
-const ID_RE=/^PIE108-BG-N-\d{4}-[A-Z2-9]{6}$/;
+const K=window.PIE_CERT_CORE;
 const $=s=>document.getElementById(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const id=(new URLSearchParams(location.search).get("id")||"").trim().toUpperCase();
-const verifyUrl=SITE+"certificates/verify/?id="+encodeURIComponent(id);
-const shareUrl=SITE+"certificates/c/"+encodeURIComponent(id)+"/";
-function fromHash(){try{const m=location.hash.match(/d=([A-Za-z0-9_-]+)/);if(!m)return null;let s=m[1].replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";
-  return JSON.parse(decodeURIComponent(escape(atob(s))))}catch{return null}}
-const ist=iso=>{try{return new Date(iso).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return String(iso||"").slice(0,10)}};
-function qrData(text){const q=qrcode(0,"M");q.addData(text);q.make();return q.createDataURL(6,4)}
-function render(c,state){
-  const what="completed an Applied Bhagavad-gītā verse study of <b>"+esc(c.verse)+"</b> as <b>"+esc(c.personaName)+"</b> in PIE 108, working through Discover, Understand and Apply, and committing to one practical application.";
+const code=(new URLSearchParams(location.search).get("c")||"").trim();
+const c=code?K.decode(code):null;
+const ist=d=>{try{return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return d.toISOString().slice(0,10)}};
+function qrData(text){const q=qrcode(0,"L");q.addData(text);q.make();return q.createDataURL(4,4)}
+const plain=h=>h.replace(/<[^>]+>/g,"");
+function render(){
+  const f=K.facts(c),L=K.links(c);
+  const who=f.isChild&&c.child?'<p class="to">with '+esc(c.child)+'</p>':'';
   $("out").innerHTML='<article class="cert" id="cert" aria-label="Certificate of Completion">'+
     '<div class="top"><img src="../sla-logo-160.png" alt="SuccessLabs Academy"><div class="brand"><b>SuccessLabs Academy</b><span>PIE 108 · Principle Is Everything · Applied Bhagavad-gītā</span></div></div>'+
-    '<p class="k">Certificate of Completion</p><h1>'+esc(c.levelName||"Nano · One Verse")+'</h1><span class="lvl">'+(c.level==="nano"?"NANO":esc(String(c.level||"").toUpperCase()))+'</span>'+
-    '<p class="to">This certifies that</p><p class="name">'+esc(c.name)+'</p><p class="what">'+what+'</p>'+
-    (c.honour==="yes"||c.honour===true?'<p class="honour">Code of Honour taken: “'+esc(HONOUR)+'”</p>':'')+
-    '<div class="grid"><div class="facts"><div><b>Certificate ID</b><span>'+esc(c.id)+'</span></div><div><b>Issued</b><span>'+esc(ist(c.issued))+'</span></div>'+
-    '<div><b>Issued from</b><span>'+esc(c.ip||"not recorded")+'</span></div><div><b>Verify at</b><span>'+esc(verifyUrl.replace("https://",""))+'</span></div></div>'+
-    '<div class="qr" id="qr"><span>Scan to verify</span></div></div>'+
+    '<p class="k">Certificate of Completion</p><h1>'+esc(f.level)+'</h1><span class="lvl">'+esc(f.badge)+'</span>'+
+    '<p class="to">This certifies that</p><p class="name">'+esc(c.name)+'</p>'+who+'<p class="what">'+f.what+'</p>'+
+    '<p class="honour">Code of Honour taken: “'+esc(K.HONOUR)+'”</p>'+
+    '<div class="grid"><div class="facts"><div><b>Certificate ID</b><span>'+esc(f.id)+'</span></div><div><b>Issued</b><span>'+esc(ist(f.issued))+'</span></div>'+
+    '<div><b>Issued from</b><span>'+esc(f.ip)+'</span></div><div><b>Check at</b><span>'+esc((K.SITE+"certificates/verify/").replace("https://",""))+'</span></div></div>'+
+    '<div class="qr" id="qr"><span>Scan to check</span></div></div>'+
     '<p class="sign"><b>Dr. Niladri Bihari Nayak</b>, Founder, SuccessLabs Academy</p>'+
-    '<p class="foot">A certificate of completion for study and practice in a SuccessLabs learning programme. It is not a spiritual qualification or title. Verse study follows Śrīla Prabhupāda’s Bhagavad-gītā As It Is on Vedabase.</p></article>';
-  const qi=new Image();qi.src=qrData(verifyUrl);qi.alt="QR code to verify this certificate";$("qr").prepend(qi);
+    '<p class="foot">Made in the learner’s browser on the Code of Honour. A certificate of completion for study and practice in a SuccessLabs learning programme; it is not a spiritual qualification or title. Verse study follows Śrīla Prabhupāda’s Bhagavad-gītā As It Is on Vedabase.</p></article>';
+  const qi=new Image();qi.src=qrData(L.verify);qi.alt="QR code to check this certificate";$("qr").prepend(qi);
   $("bar").hidden=false;
-  const st=$("status");
-  if(state==="valid")st.innerHTML='<span class="pill ok">✓ Verified by SuccessLabs Academy</span>';
-  else if(state==="withdrawn")st.innerHTML='<span class="pill bad">This certificate was withdrawn</span>';
-  else st.innerHTML='<span class="pill wait">Waiting for confirmation by SuccessLabs Academy</span>';
-  if(state==="valid"){
-    const t=c.name+" completed "+(c.levelName||"Nano · One Verse")+" · "+c.verse+" in Applied Bhagavad-gītā (PIE 108, SuccessLabs Academy)";
-    const d=new Date(c.issued);
-    $("s-li").href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(shareUrl);
-    $("s-lip").href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name="+encodeURIComponent("Applied Bhagavad-gītā "+(c.levelName||"Nano")+" · "+c.verse)+
-      "&organizationName="+encodeURIComponent("SuccessLabs Academy")+"&issueYear="+d.getFullYear()+"&issueMonth="+(d.getMonth()+1)+"&certUrl="+encodeURIComponent(verifyUrl)+"&certId="+encodeURIComponent(c.id);
-    $("s-wa").href="https://wa.me/?text="+encodeURIComponent(t+" "+shareUrl);
-    $("s-fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl);
-    $("s-x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(shareUrl);
-    $("s-tg").href="https://t.me/share/url?url="+encodeURIComponent(shareUrl)+"&text="+encodeURIComponent(t);
-    $("share").hidden=false;$("sharenote").hidden=false;$("sharenote").textContent="Instagram doesn’t take links, so use Download image for a story.";
-    $("s-copy").onclick=()=>{const ok=()=>$("msg").textContent="Link copied.";try{navigator.clipboard.writeText(shareUrl).then(ok,()=>$("msg").textContent=shareUrl)}catch{$("msg").textContent=shareUrl}};
-  }else if(state==="pending"){$("sharenote").hidden=false;$("sharenote").textContent="Sharing opens once SuccessLabs Academy confirms this certificate."}
+  $("status").innerHTML=c.intact?'<span class="pill ok">✓ Details intact · issued on the Code of Honour</span>':'<span class="pill bad">This link was changed after the certificate was made</span>';
+  document.title=f.level+" · "+c.name+" · PIE 108";
+  if(c.intact){
+    const t=c.name+" completed "+f.level+" · "+f.scopeLabel+" in Applied Bhagavad-gītā (PIE 108, SuccessLabs Academy)";
+    const d=f.issued,u=L.share;
+    $("s-li").href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(u);
+    $("s-lip").href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name="+encodeURIComponent("Applied Bhagavad-gītā "+f.level+" · "+f.scopeLabel)+
+      "&organizationName="+encodeURIComponent("SuccessLabs Academy")+"&issueYear="+d.getFullYear()+"&issueMonth="+(d.getMonth()+1)+"&certUrl="+encodeURIComponent(L.verify)+"&certId="+encodeURIComponent(f.id);
+    $("s-wa").href="https://wa.me/?text="+encodeURIComponent(t+" "+u);
+    $("s-fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u);
+    $("s-x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(u);
+    $("s-tg").href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t);
+    $("share").hidden=false;$("sharenote").hidden=false;$("sharenote").textContent="Instagram doesn’t take links, so use Download image for a story. Keep this link: it is your certificate.";
+    $("s-copy").onclick=()=>{const ok=()=>$("msg").textContent="Link copied.";try{navigator.clipboard.writeText(u).then(ok,()=>$("msg").textContent=u)}catch{$("msg").textContent=u}};
+  }
   $("print").onclick=()=>window.print();
-  $("png").onclick=()=>image(c,state);
+  $("png").onclick=()=>image(f,L);
 }
 /* story-sized image for Instagram and WhatsApp status */
-function image(c,state){
+function image(f,L){
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext&&cv.getContext("2d");if(!x){$("msg").textContent="Image download isn’t available in this browser. Use Save as PDF.";return}
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fff1f7");g.addColorStop(1,"#fff7ed");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.strokeStyle="#f9a8d4";x.lineWidth=8;x.strokeRect(36,36,W-72,H-72);x.strokeStyle="#fbcfe8";x.lineWidth=3;x.strokeRect(58,58,W-116,H-116);
   const F=(w,s)=>w+" "+s+"px Comfortaa, system-ui, sans-serif";
-  const ctext=(t,y,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign="center";x.fillText(t,W/2,y)};
-  const wrapT=(t,y,f,col,max,lh)=>{x.font=f;const w=t.split(" ");let line="",yy=y;for(const word of w){const tt=(line+" "+word).trim();if(x.measureText(tt).width>max&&line){ctext(line,yy,f,col);line=word;yy+=lh}else line=tt}if(line)ctext(line,yy,f,col);return yy};
+  const ctext=(t,y,ft,col)=>{x.font=ft;x.fillStyle=col;x.textAlign="center";x.fillText(t,W/2,y)};
+  const wrapT=(t,y,ft,col,max,lh)=>{x.font=ft;const w=t.split(" ");let line="",yy=y;for(const word of w){const tt=(line+" "+word).trim();if(x.measureText(tt).width>max&&line){ctext(line,yy,ft,col);line=word;yy+=lh}else line=tt}if(line)ctext(line,yy,ft,col);return yy};
   const done=()=>{
     ctext("CERTIFICATE OF COMPLETION",360,F(700,34),"#be185d");
-    ctext(c.levelName||"Nano · One Verse",440,F(700,66),"#831843");
+    ctext(f.level,440,F(700,58),"#831843");
     ctext("This certifies that",530,F(400,30),"#6b2145");
-    let y=wrapT(c.name,610,F(700,58),"#3b0a24",900,66);
-    y=wrapT("completed an Applied Bhagavad-gītā verse study of "+c.verse+" as "+c.personaName+" in PIE 108",y+70,F(400,32),"#3b0a24",880,44);
-    ctext(c.id,1250,F(700,26),"#831843");ctext("SuccessLabs Academy · PIE 108",1290,F(400,24),"#6b2145");
-    if(state!=="valid")ctext("Waiting for confirmation",320,F(700,24),"#b45309");
-    const qi=new Image();qi.onload=()=>{x.imageSmoothingEnabled=false;x.drawImage(qi,W/2-150,Math.max(y+50,880),300,300);save()};qi.onerror=save;qi.src=qrData(verifyUrl);
+    let y=wrapT(c.name+(f.isChild&&c.child?" with "+c.child:""),610,F(700,54),"#3b0a24",900,64);
+    y=wrapT(plain(f.what).replace(/, working through.*$/,"."),y+64,F(400,30),"#3b0a24",880,42);
+    ctext(f.id,1250,F(700,26),"#831843");ctext("SuccessLabs Academy · PIE 108",1290,F(400,24),"#6b2145");
+    const qi=new Image();qi.onload=()=>{x.imageSmoothingEnabled=false;const s=Math.min(280,1180-Math.max(y+40,880));x.drawImage(qi,W/2-s/2,Math.max(y+40,880),s,s);save()};qi.onerror=save;qi.src=qrData(L.verify);
   };
-  const save=()=>{const a=document.createElement("a");a.download=c.id+".png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
+  const save=()=>{const a=document.createElement("a");a.download=f.id+".png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
   const logo=new Image();logo.onload=()=>{x.drawImage(logo,W/2-110,90,220,220);done()};logo.onerror=done;logo.src="../sla-logo-160.png";
 }
-async function main(){
-  if(!ID_RE.test(id)){$("out").innerHTML='<div class="empty"><p>This link has no valid certificate ID.</p><p><a href="../verify/">Check a certificate</a></p></div>';return}
-  let pub=null;
-  try{const r=await fetch("../c/"+encodeURIComponent(id)+".json",{cache:"no-store"});if(r.ok)pub=await r.json()}catch{}
-  if(pub&&pub.id===id){render(pub,pub.status==="withdrawn"?"withdrawn":"valid");return}
-  const h=fromHash();
-  if(h&&h.id===id&&h.name&&h.verse){render(h,"pending");return}
-  $("out").innerHTML='<div class="empty"><p>We couldn’t find certificate <b>'+esc(id)+'</b>.</p><p>If it was created just now, SuccessLabs Academy may not have confirmed it yet.</p></div>';
-}
-main();
+if(c)render();
+else $("out").innerHTML='<div class="empty"><p>This link doesn’t hold a certificate, or part of it is missing.</p><p>Copy the whole link again, or <a href="../verify/">check a certificate</a>.</p></div>';
 })();
 </script>
 <!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->
