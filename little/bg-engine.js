@@ -758,7 +758,7 @@ window.PIE_GITA=(()=>{
     /* sound drill: three tapped rounds, never claims to hear */
     let r=0;const pr=s.sound.prompts;
     const paint=()=>{q("[data-gl-round]").textContent=pr[r];q("[data-gl-stars]").textContent=[0,1,2].map(i=>i<r?"★":"☆").join(" ");q("[data-gl-said]").disabled=r===3};
-    q("[data-gl-said]").onclick=()=>{if(r<3)r++;paint();if(r===3)q("[data-gl-again]").focus()};
+    q("[data-gl-said]").onclick=()=>{if(r<3)r++;paint();if(r===3){q("[data-gl-again]").focus();try{if(window.PIE_CELEBRATE)PIE_CELEBRATE.fire("task",{el:q("[data-gl-stars]")})}catch{}}};
     q("[data-gl-again]").onclick=()=>{r=0;paint();q("[data-gl-said]").focus()};paint();
     /* take-home card */
     const card=q("[data-gl-card]"),msg=q("[data-gl-cardmsg]");

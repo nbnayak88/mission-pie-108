@@ -41,6 +41,11 @@ window.PIE_LENS=(function(){
     if(!Array.isArray(st.ev))st.ev=[];if(!Array.isArray(st.days))st.days=[];if(!st.grid||typeof st.grid!=="object"||Array.isArray(st.grid))st.grid={};
     const save=()=>store.set(LK,st);
     const q=x=>root.querySelector(x),qa=x=>[...root.querySelectorAll(x)];
+    /* celebrations: a small burst per finished step, a bigger one when the whole verse is done */
+    const gridFull=()=>cfg.grid.cells.every(([k])=>txt(st.grid[k]).trim());
+    const allDone=()=>gridFull()&&!!st.call&&(!ch||!!txt(st.case).trim())&&!!st.rv;
+    let wasDone=allDone();
+    const cheer=el=>{try{if(!window.PIE_CELEBRATE)return;if(!wasDone&&allDone()){wasDone=true;PIE_CELEBRATE.fire("lesson",{el,key,persona:id})}else PIE_CELEBRATE.fire("task",{el,key,persona:id})}catch{}};
     const b=s.setup||{},keys=Object.keys(core()).filter(k=>k.startsWith("bg/")&&isLive(k,id)),i=keys.indexOf(key);
     const step=(n,t,sub)=>'<div class="wl-step"><span class="wl-n" aria-hidden="true">'+n+'</span><div><h3>'+t+'</h3>'+(sub?'<p class="wl-sub">'+sub+'</p>':"")+'</div></div>';
     let h='<header class="wl-hero"><div class="wl-tag">'+esc(label(key))+' · Persona '+esc(cfg.num)+' · '+esc(cfg.name)+' · '+esc(cfg.lensName)+'</div>'+
@@ -83,17 +88,17 @@ window.PIE_LENS=(function(){
     root.innerHTML=h;root.style.setProperty("--wl",cfg.color);root.style.setProperty("--wl2",cfg.accent);
     /* wiring */
     qa("[data-wl-ev]").forEach(cb=>{cb.checked=st.ev.includes(+cb.dataset.wlEv);cb.addEventListener("change",()=>{const n=+cb.dataset.wlEv;st.ev=st.ev.filter(x=>x!==n);if(cb.checked)st.ev.push(n);save()})});
-    qa("[data-wl-grid]").forEach(t=>{t.value=txt(st.grid[t.dataset.wlGrid]);t.addEventListener("input",()=>{st.grid[t.dataset.wlGrid]=t.value.slice(0,400);save();
+    qa("[data-wl-grid]").forEach(t=>{t.value=txt(st.grid[t.dataset.wlGrid]);t.addEventListener("input",()=>{const was=gridFull();st.grid[t.dataset.wlGrid]=t.value.slice(0,400);save();if(!was&&gridFull())cheer(q("[data-wl-gridfb]"));
       const n=cfg.grid.cells.filter(([k])=>txt(st.grid[k]).trim()).length;setMsg(q("[data-wl-gridfb]"),n===cfg.grid.cells.length?cfg.grid.done:n+" of "+cfg.grid.cells.length+" filled.")})});
     const drawCall=()=>{qa("[data-wl-call]").forEach(bt=>{const on=bt.dataset.wlCall===st.call;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")});q("[data-wl-ans]").hidden=!st.call};
-    qa("[data-wl-call]").forEach(bt=>bt.addEventListener("click",()=>{st.call=bt.dataset.wlCall;save();drawCall()}));
+    qa("[data-wl-call]").forEach(bt=>bt.addEventListener("click",()=>{const first=!st.call;st.call=bt.dataset.wlCall;save();drawCall();if(first)cheer(bt)}));
     if(ch){const ct=q("[data-wl-case]");ct.value=txt(st.case);ct.addEventListener("input",()=>{st.case=ct.value.slice(0,600);save()});
-      q("[data-wl-casebtn]").addEventListener("click",()=>{if(!txt(st.case).trim()){ct.focus();return}q("[data-wl-take]").hidden=false})}
+      q("[data-wl-casebtn]").addEventListener("click",()=>{if(!txt(st.case).trim()){ct.focus();return}const tk=q("[data-wl-take]"),first=tk.hidden;tk.hidden=false;if(first)cheer(tk)})}
     const kr=q("[data-wl-kr]");kr.value=txt(st.kr);kr.addEventListener("input",()=>{st.kr=kr.value.slice(0,200);save()});
     const drawWeek=()=>{qa("[data-wl-day]").forEach(cb=>cb.checked=st.days.includes(+cb.dataset.wlDay));qa("[data-wl-rv]").forEach(bt=>{const on=bt.dataset.wlRv===st.rv;bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")})};
     qa("[data-wl-day]").forEach(cb=>cb.addEventListener("change",()=>{if(!txt(st.kr).trim()){cb.checked=false;setMsg(q("[data-wl-krfb]"),"Write your commitment first.");kr.focus();return}
       const n=+cb.dataset.wlDay;st.days=st.days.filter(x=>x!==n);if(cb.checked)st.days.push(n);st.days.sort();save();setMsg(q("[data-wl-krfb]"),st.days.length+" of 5 days.");drawWeek()}));
-    qa("[data-wl-rv]").forEach(bt=>bt.addEventListener("click",()=>{if(!st.days.length){setMsg(q("[data-wl-krfb]"),"Tick at least one day before you review.");return}st.rv=bt.dataset.wlRv;save();
+    qa("[data-wl-rv]").forEach(bt=>bt.addEventListener("click",()=>{if(!st.days.length){setMsg(q("[data-wl-krfb]"),"Tick at least one day before you review.");return}const first=!st.rv;st.rv=bt.dataset.wlRv;save();if(first)cheer(bt);
       setMsg(q("[data-wl-krfb]"),st.rv==="kept"?"Well done. Offer the result and choose next week’s commitment.":st.rv==="partly"?"Honest review. Keep the part that worked next week.":"No blame. Make it smaller and try again next week.");drawWeek()}));
     const drawAnc=()=>setMsg(q("[data-wl-ancn]"),st.anc?"Chanted "+st.anc+(st.anc===1?" time":" times")+" with this verse.":"");
     q("[data-wl-anc]").addEventListener("click",()=>{st.anc=(typeof st.anc==="number"?st.anc:0)+1;save();drawAnc()});
