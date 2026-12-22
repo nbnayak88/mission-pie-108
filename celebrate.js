@@ -27,8 +27,8 @@
   const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 
   /* ---------- only celebrate what the learner just did ---------- */
-  let lastAct=0;
-  ["pointerup","click","keyup","change","input"].forEach(t=>window.addEventListener(t,()=>{lastAct=Date.now()},true));
+  let lastAct=0,lastXY=null;
+  ["pointerup","click","keyup","change","input"].forEach(t=>window.addEventListener(t,e=>{lastAct=Date.now();if(e&&typeof e.clientX==="number"&&(e.clientX||e.clientY))lastXY=[e.clientX,e.clientY]},true));
   const acted=()=>Date.now()-lastAct<2500;
 
   /* ---------- styles, toast ---------- */
@@ -94,6 +94,7 @@
     try{if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect();
       if(r.width||r.height){const x=r.left+r.width/2,y=r.top+Math.min(r.height/2,40);
         if(x>=0&&x<=innerWidth&&y>=0&&y<=innerHeight)return [x,y]}}}catch{}
+    if(lastXY&&Date.now()-lastAct<2500)return lastXY;
     return [innerWidth/2,innerHeight*.55];
   }
 
