@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a certificate · PIE 108 · SuccessLabs Academy</title>
+<meta name="description" content="Check a PIE 108 Applied Bhagavad-gītā Certificate of Completion issued by SuccessLabs Academy.">
+<link rel="icon" href="../sla-logo-160.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Comfortaa,system-ui,sans-serif;color:#3b0a24;background:linear-gradient(180deg,#fff1f7,#fff7ed);min-height:100vh;padding:24px 14px;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto}.head{display:flex;gap:12px;align-items:center}.head img{width:64px;height:64px}.head b{display:block;color:#831843;font-size:18px}.head span{font-size:12px;color:#6b2145}
+h1{font-size:26px;color:#831843;margin:22px 0 8px}form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 240px;min-width:0;padding:12px 14px;border:1.5px solid #f9a8d4;border-radius:12px;font:inherit;text-transform:uppercase}
+button{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;background:#be185d;color:#fff;cursor:pointer}
+.card{margin-top:18px;background:#fff;border-radius:18px;padding:18px;border:2px solid #fbcfe8;line-height:1.6}
+.ok{border-color:#86efac}.bad{border-color:#fca5a5}.badge{display:inline-block;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.ok .badge{background:#dcfce7;color:#14532d}.bad .badge{background:#fee2e2;color:#7f1d1d}.wait .badge{background:#fef3c7;color:#78350f}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0}dt{font-weight:700;color:#831843}dd{margin:0;word-break:break-word}
+a{color:#be185d;font-weight:700}small{display:block;margin-top:18px;color:#6b2145;line-height:1.5}
+footer{text-align:center;margin-top:28px;font-size:12px;color:#6b2145}
+</style></head>
+<body><div class="wrap">
+<div class="head"><img src="../sla-logo-160.png" alt="SuccessLabs Academy"><div><b>SuccessLabs Academy</b><span>PIE 108 · Applied Bhagavad-gītā certificates</span></div></div>
+<h1>Verify a certificate</h1>
+<form id="f"><label for="id" style="position:absolute;left:-9999px">Certificate ID</label><input id="id" placeholder="PIE108-BG-N-2026-XXXXXX" maxlength="30" autocomplete="off"><button>Check</button></form>
+<div id="out" role="status" aria-live="polite"></div>
+<small>Each certificate shows the learner’s IP address partly hidden. The full record is kept privately by SuccessLabs Academy and can be removed on the learner’s request. A certificate of completion records study and practice; it is not a spiritual qualification.</small>
+<footer>PIE: Preaching is the Essence (Srila Prabhupada) · Principle Is Everything · SuccessLabs Academy</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const ID_RE=/^PIE108-BG-N-\d{4}-[A-Z2-9]{6}$/;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ist=iso=>{try{return new Date(iso).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return ""}};
+const out=document.getElementById("out"),inp=document.getElementById("id");
+async function check(id){
+  id=String(id||"").trim().toUpperCase();inp.value=id;
+  if(!ID_RE.test(id)){out.innerHTML='<div class="card bad"><span class="badge">Not a certificate ID</span><p>IDs look like PIE108-BG-N-2026-7K3Q9X.</p></div>';return}
+  out.innerHTML='<div class="card">Checking…</div>';
+  let c=null;try{const r=await fetch("../c/"+encodeURIComponent(id)+".json",{cache:"no-store"});if(r.ok)c=await r.json()}catch{}
+  if(!c||c.id!==id){out.innerHTML='<div class="card bad"><span class="badge">Not found</span><p>No certificate with the ID <b>'+esc(id)+'</b> has been issued. A certificate created in the last few minutes may still be waiting for confirmation.</p></div>';return}
+  const w=c.status==="withdrawn";
+  out.innerHTML='<div class="card '+(w?"bad":"ok")+'"><span class="badge">'+(w?"Withdrawn":"✓ Valid")+'</span>'+
+    '<dl><dt>Issued to</dt><dd>'+esc(c.name)+'</dd><dt>Certificate</dt><dd>'+esc(c.levelName)+'</dd><dt>Work done</dt><dd>'+esc(c.verse)+' as '+esc(c.personaName)+'</dd>'+
+    '<dt>Issued</dt><dd>'+esc(ist(c.issued))+'</dd><dt>Issued from</dt><dd>'+esc(c.ip)+'</dd><dt>Code of Honour</dt><dd>'+(c.honour==="yes"?"Taken":"Not recorded")+'</dd></dl>'+
+    (w?"":'<p><a href="../view/?id='+encodeURIComponent(id)+'">Open the certificate</a></p>')+'</div>';
+}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();check(inp.value)});
+const q=new URLSearchParams(location.search).get("id");if(q)check(q);
+})();
+</script>
+<!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->
+</body></html>

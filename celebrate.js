@@ -115,9 +115,9 @@
   }
 
   /* ---------- fire ---------- */
-  function show(level,el,text){
+  function show(level,el,text,who){
     if(!document.body)return;
-    try{window.dispatchEvent(new CustomEvent("pie:celebrate",{detail:{level}}))}catch{}
+    try{window.dispatchEvent(new CustomEvent("pie:celebrate",{detail:Object.assign({level},who||{})}))}catch{}
     if(reduced()){glow(el);toast(text||(level==="task"?"Task done ✓":""),level==="chapter"||level==="certificate");return}
     if(!canvas()){toast(text,level==="chapter"||level==="certificate");return}
     if(level==="task"||level==="lesson"){const [x,y]=origin(el);burst(x,y,level)}
@@ -131,10 +131,10 @@
     const el=o.el||null,w=el?who(el):{key:"",persona:""},key=o.key||w.key,persona=o.persona||w.persona;
     if(level==="lesson"){
       const c=chapterDone(key,persona);
-      if(c){show("chapter",el,o.text||"Chapter "+c+" complete! Every verse done 🎉");return "chapter"}
-      show("lesson",el,o.text||"Verse complete! 🏅");return "lesson";
+      if(c){show("chapter",el,o.text||"Chapter "+c+" complete! Every verse done 🎉",{key,persona,lesson:true});return "chapter"}
+      show("lesson",el,o.text||"Verse complete! 🏅",{key,persona,lesson:true});return "lesson";
     }
-    show(level,el,o.text||(level==="chapter"?"Chapter complete! 🎉":level==="certificate"?"Certificate earned! 🎓":""));return level;
+    show(level,el,o.text||(level==="chapter"?"Chapter complete! 🎉":level==="certificate"?"Certificate earned! 🎓":""),{key,persona});return level;
   }
 
   /* ---------- watch the lessons ----------
@@ -170,5 +170,6 @@
   }
   if(document.body)watch();else document.addEventListener("DOMContentLoaded",watch);
 
-  window.PIE_CELEBRATE={fire,CH};
+  const isDone=(persona,key)=>{const L=read(LEDGER,{});return !!(L.done&&L.done[persona]&&L.done[persona][key])};
+  window.PIE_CELEBRATE={fire,CH,isDone};
 })();
