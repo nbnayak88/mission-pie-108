@@ -68,6 +68,25 @@ svg.wheel.drag{transition:none;cursor:grabbing}
 footer{padding:16px clamp(14px,3vw,40px) 22px;color:#2a0a18;font-size:12.5px;line-height:1.6}
 footer p{margin-top:6px}footer b{color:#8a1f4a}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a0a18;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+
+.show{position:fixed;inset:0;z-index:1000;background:rgba(20,4,12,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+.shin{background:#fff;color:#2a0a18;border-radius:22px;width:min(1120px,100%);max-height:100%;overflow:auto;padding:22px 28px;border-top:10px solid var(--c,#d9507d);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:#8a1f4a;font-size:14px;flex-wrap:wrap}
+.sl{min-height:42vh;display:flex;flex-direction:column;justify-content:center;padding:18px 4px}
+.sl .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a1f4a;font-weight:700}
+.sl h3{font-size:clamp(26px,3.6vw,46px);line-height:1.25;margin:10px 0}
+.sl .sa2{font-style:italic;font-size:clamp(18px,2vw,26px);color:#8a1f4a}
+.sl .wr{margin-top:18px;background:#fff4f7;border:2px dashed #e99ab4;border-radius:14px;padding:12px 16px;font-size:clamp(15px,1.5vw,20px);line-height:1.5}
+.sl .wr b{color:#8a1f4a}
+.trow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:14px;border-top:2px solid #ffe3ec}
+.ring{--p:100;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8a1f4a calc(var(--p)*1%),#ffe3ec 0);flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 26px 'Comfortaa',sans-serif}
+.tmsg{flex:1;min-width:200px;font-size:15px;line-height:1.5}.tmsg small{display:block;color:#7a5566;font-size:12px;margin-top:4px}
+.dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dctl button{border:1px solid #e99ab4;background:#fff;color:#8a1f4a;border-radius:10px;padding:8px 12px;font:700 13px 'Comfortaa',sans-serif;cursor:pointer}
+.dctl button.pri{background:#d9507d;color:#fff;border-color:#d9507d}.dctl button.on{background:#8a1f4a;color:#fff;border-color:#8a1f4a}
+.dctl button[disabled]{opacity:.45;cursor:default}
+.nav2{display:flex;justify-content:space-between;margin-top:12px}
 @media (max-width:900px){.stage{grid-template-columns:1fr}.wheelcol{order:-1}.life{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:520px){.four{grid-template-columns:1fr}.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){svg.wheel{transition:none}}
@@ -93,7 +112,7 @@ footer p{margin-top:6px}footer b{color:#8a1f4a}
     <div><b>Intention</b><span id="t-i"></span></div>
    </div>
    <div class="days" id="days" aria-label="Days of the week"></div>
-   <div class="act"><a class="cta" id="t-go" href="#">Open my Gītā lessons →</a><button class="ghost" id="copy" type="button">Copy today’s practice</button><button class="ghost" id="setmine" type="button">Make this my stage</button></div>
+   <div class="act"><a class="cta" id="t-go" href="#">Open my Gītā lessons →</a><button class="ghost" id="copy" type="button">Copy today’s practice</button><button class="ghost" id="setmine" type="button">Make this my stage</button><button class="cta" id="session" type="button">▶ Run as a Gītā session</button></div>
   </article>
  </section>
  <div class="wheelcol">
@@ -113,7 +132,7 @@ footer p{margin-top:6px}footer b{color:#8a1f4a}
  <p>PIE: Preaching is the Essence (Śrīla Prabhupāda) · SuccessLabs Academy · Architecting for a Better World</p>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script>
 (function(){
 var P=WT_PERSONAS,V=WT_VERSES,N=P.length,A=360/N,R=200,r0=58,svg=document.getElementById('wheel'),ns='http://www.w3.org/2000/svg';
@@ -190,6 +209,51 @@ document.getElementById('copy').addEventListener('click',function(){
  var s='Womb to Tomb · '+o.n+' · '+WD[day]+'\n'+v[0]+' ('+v[1]+'): '+v[2]+'\nAffirmation: '+x[1]+'\nVisualization: '+x[2]+'\nGratitude: '+x[3]+'\nIntention: '+x[4]+'\n'+vurl(x[0]);
  (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast('Practice copied')},function(){toast('Copy failed: please select the text instead')});
 });
+
+/* Gītā session mode: one slide at a time, 1–4 minute thinking timer, soft music, audience writes every point */
+var SH={len:120,left:120,run:false,music:true,i:0,iv:null,ov:null,ac:null,mus:null};
+function mk(t,a,kids){var e=document.createElement(t);for(var k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(kids||[]).forEach(function(c){e.append(c)});return e}
+function slides(){var o=P[cur],x=o.d[day],v=V[x[0]];return [
+ {k:'Verse · '+v[0],h:v[2],sa:v[1],w:'Write every point you take from this verse: what Kṛṣṇa or the speaker says, what Śrīla Prabhupāda teaches in the purport, and where it meets your life.'},
+ {k:'Affirmation',h:x[1],w:'Say it together once. Then write every point: why it is true, and each moment today when you will need it.'},
+ {k:'Visualization',h:x[2],w:'Picture it quietly while the timer runs. Then write every detail you saw.'},
+ {k:'Gratitude',h:x[3],w:'Write every person, gift and moment you are grateful for today. Keep going until the timer ends.'},
+ {k:'Intention',h:x[4],w:'Write every step that will make this intention happen today: what, when and with whom.'},
+ {k:'Share the points',h:'Each person reads out one point in turn, until every point has been heard.',w:'Add any new point you hear to your own list. Close with one round of the mahā-mantra together.'}]}
+function fmt(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function musicStart(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=SH.ac||(SH.ac=new AC());if(ac.resume)ac.resume();musicStop(true);
+ var out=ac.createGain();out.gain.setValueAtTime(0,ac.currentTime);out.gain.linearRampToValueAtTime(0.9,ac.currentTime+2);var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;lp.connect(out);out.connect(ac.destination);
+ var CH=[[130.81,196,261.63,329.63],[110,164.81,220,329.63],[146.83,220,293.66,369.99],[98,146.83,246.94,293.66]],PN=[523.25,587.33,659.25,783.99,880],k=0;
+ function pad(){var t=ac.currentTime;CH[k++%4].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.045,t+1.4);g.gain.linearRampToValueAtTime(0,t+4.8);o.connect(g);g.connect(lp);o.start(t);o.stop(t+4.9)})}
+ function bell(){if(Math.random()<0.4){var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=PN[Math.floor(Math.random()*PN.length)];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.03,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+2);o.connect(g);g.connect(lp);o.start(t);o.stop(t+2.1)}}
+ pad();SH.mus={out:out,iv:[setInterval(pad,4000),setInterval(bell,1000)]}}catch(e){}}
+function musicStop(now){var m=SH.mus;if(!m)return;m.iv.forEach(clearInterval);try{var t=SH.ac.currentTime;m.out.gain.cancelScheduledValues(t);m.out.gain.setValueAtTime(m.out.gain.value,t);m.out.gain.linearRampToValueAtTime(0,t+(now?0.2:1.5))}catch(e){}SH.mus=null}
+function chime(){try{var ac=SH.ac;if(!ac)return;[880,1318.51].forEach(function(f,j){var t=ac.currentTime+j*0.4,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.0001,t+2.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+2.3)})}catch(e){}}
+function tStop(){clearInterval(SH.iv);SH.iv=null;SH.run=false;musicStop()}
+function tReset(){tStop();SH.left=SH.len}
+function tToggle(){if(SH.run){tStop();drawShow();return}if(SH.left<=0)SH.left=SH.len;SH.run=true;if(SH.music)musicStart();SH.iv=setInterval(function(){SH.left--;if(SH.left<=0){SH.left=0;tStop();chime()}drawShow()},1000);drawShow()}
+function btn(t,f,dis,cls,lab){var b=mk('button',{type:'button','class':cls||null,'aria-label':lab||null});b.textContent=t;if(dis)b.disabled=true;b.addEventListener('click',f);return b}
+function openShow(){SH.i=0;tReset();var ov=mk('div',{'class':'show',role:'dialog','aria-modal':'true','aria-label':'Gītā session'});SH.ov=ov;document.body.append(ov);
+ ov.addEventListener('keydown',showKeys);ov.tabIndex=-1;drawShow();ov.focus();try{if(ov.requestFullscreen)ov.requestFullscreen().catch(function(){})}catch(e){}}
+function closeShow(){tStop();if(SH.ov){SH.ov.remove();SH.ov=null}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}
+function moveShow(d){var n=SH.i+d,L=slides().length;if(n<0||n>=L)return;SH.i=n;tReset();drawShow()}
+function showKeys(e){if(e.key==='Escape'){closeShow();e.preventDefault()}else if(e.key==='ArrowRight'){moveShow(1);e.preventDefault()}else if(e.key==='ArrowLeft'){moveShow(-1);e.preventDefault()}else if(e.key===' '&&!/BUTTON|SELECT/.test(e.target.tagName)){tToggle();e.preventDefault()}else if(e.key==='m'||e.key==='M'){SH.music=!SH.music;if(!SH.music)musicStop();else if(SH.run)musicStart();drawShow()}else if(/^[1-4]$/.test(e.key)&&!SH.run){SH.len=60*+e.key;tReset();drawShow()}}
+function drawShow(){var ov=SH.ov;if(!ov)return;var S=slides(),s=S[SH.i],o=P[cur],done=SH.left<=0;
+ ov.style.setProperty('--c',col(cur));
+ var h=mk('h3');h.textContent=s.h;var k=mk('p',{'class':'k'});k.textContent=s.k;
+ var w=mk('p',{'class':'wr'});var wb=mk('b');wb.textContent='✍️ Audience: ';w.append(wb,s.w);
+ var parts=[k,h];if(s.sa){var sa=mk('p',{'class':'sa2'});sa.textContent=s.sa;parts.splice(1,0,sa)}parts.push(w);
+ var sl=mk('div',{'class':'sl'},parts);
+ var ring=mk('div',{'class':'ring',style:'--p:'+Math.round(SH.left/SH.len*100),role:'timer','aria-live':'off'},[mk('b')]);ring.firstChild.textContent=fmt(SH.left);
+ var mins=mk('div',{'class':'dctl','aria-label':'Thinking time'});[1,2,3,4].forEach(function(m){var b=btn(m+' min',function(){SH.len=60*m;tReset();drawShow()},SH.run,SH.len===60*m?'on':null,m+' minute timer');mins.append(b)});
+ var msg=mk('div',{'class':'tmsg'});msg.textContent=done?'Time’s up. Finish your last point, then move to the next slide.':SH.run?'Think quietly and write every point. The music stops when time is up.':'Choose 1 to 4 minutes, then start the timer.';
+ var sm=mk('small');sm.textContent='Keys: Space starts or pauses, 1–4 sets minutes, M turns music on or off, arrows move, Esc closes.';msg.append(sm);
+ var ctl=mk('div',{'class':'dctl'},[btn(SH.run?'❚❚ Pause':(done?'↻ Start again':'▶ Start timer'),tToggle,false,'pri'),btn('Reset',function(){tReset();drawShow()}),btn('Music: '+(SH.music?'on':'off'),function(){SH.music=!SH.music;if(!SH.music)musicStop();else if(SH.run)musicStart();drawShow()})]);
+ var top=mk('div',{'class':'stop'},[mk('span'),btn('✕ Close',closeShow,false,null,'Close session')]);top.firstChild.textContent=o.e+' '+o.n+' · '+WD[day]+' · Slide '+(SH.i+1)+' of '+S.length;
+ var nav=mk('div',{'class':'dctl nav2'},[btn('◀ Previous',function(){moveShow(-1)},SH.i===0),btn('Next ▶',function(){moveShow(1)},SH.i===S.length-1)]);
+ ov.replaceChildren(mk('div',{'class':'shin'},[top,sl,mk('div',{'class':'trow'},[ring,msg,mins,ctl]),nav]));
+ if(!ov.contains(document.activeElement))ov.focus()}
+document.getElementById('session').addEventListener('click',openShow);
 // drag to spin by hand
 var drag=null;
 function ang(e){var b=svg.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height/2);return Math.atan2(y,x)*180/Math.PI}
