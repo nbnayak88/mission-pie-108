@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Womb to Tomb · Daily Practice Wheel · PIE 108</title>
+<meta name="description" content="Spin the Womb to Tomb wheel of the 16 PIE 108 personas for today's affirmation, visualization, gratitude and intention, each rooted in a verse from Śrīla Prabhupāda's books.">
+<meta property="og:title" content="Womb to Tomb · Daily Practice Wheel · PIE 108">
+<meta property="og:description" content="16 stages of life, one verse a day: affirmation, visualization, gratitude and intention from Bhagavad-gītā, Śrīmad-Bhāgavatam and Caitanya-caritāmṛta.">
+<link rel="icon" href="../certificates/sla-logo-160.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0B0B0B;overflow-x:clip}
+body{overflow-x:hidden;font-family:'Comfortaa',system-ui,Segoe UI,Arial,sans-serif;color:#2a0a18;min-height:100vh;display:flex;flex-direction:column;background:#8a1f4a linear-gradient(160deg,#0B0B0B 0%,#2a0a18 22%,#8a1f4a 55%,#d9507d 80%,#ffd1dc 100%)}
+a{color:inherit}
+:focus-visible{outline:3px solid #FFB3C9;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,40px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;color:#ffd1dc;text-decoration:none}.brand b{font-size:1.3em;color:#fff}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain}
+.motto{background:#FFB3C9;color:#0B0B0B;font-weight:700;border-radius:99px;padding:6px 16px;font-size:clamp(11px,1.2vw,15px)}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:start;padding:8px clamp(14px,3vw,40px) 18px}
+.stage>*{min-width:0}
+.intro h1{color:#fff;font-size:clamp(26px,3.4vw,48px);line-height:1.12}
+.intro h1 em{font-style:normal;color:#FFB3C9}
+.lead{color:#ffe6ee;font-size:clamp(13px,1.15vw,16px);line-height:1.6;margin:12px 0 16px;max-width:38em}
+.today{background:#fff;border-radius:18px;padding:clamp(14px,1.8vw,22px);border-left:8px solid var(--c,#d9507d);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.day{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8a1f4a}
+.today h2{font-size:clamp(20px,2.1vw,28px);line-height:1.2;margin:6px 0 4px}
+.tag{display:inline-block;background:#ffe3ec;color:#8a1f4a;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.verse{margin:14px 0 12px;padding:12px 14px;border-radius:12px;background:#fff4f7;border:1px solid #ffd1dc}
+.verse .ref{font-weight:700;color:#8a1f4a;font-size:13px}
+.verse .sa{font-style:italic;font-size:15px;margin:4px 0;color:#2a0a18}
+.verse .gist{font-size:14px;line-height:1.55;color:#4a2232}
+.verse a{font-size:12.5px;font-weight:700;color:#b3245a}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.four div{background:#fafafa;border-radius:12px;padding:10px 12px;border-top:4px solid var(--c,#d9507d);font-size:13.5px;line-height:1.5}
+.four b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a1f4a;margin-bottom:3px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.days button{border:1px solid #ffc2d4;background:#fff;color:#8a1f4a;border-radius:99px;padding:5px 10px;font:700 12px 'Comfortaa',sans-serif;cursor:pointer}
+.days button.on{background:#8a1f4a;color:#fff;border-color:#8a1f4a}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cta{background:#d9507d;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 20px;font-size:14px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(138,31,74,.3)}
+.cta:hover{background:#c23c69}
+.ghost{background:none;border:1px solid #e99ab4;color:#8a1f4a;border-radius:12px;padding:9px 14px;font:700 13px 'Comfortaa',sans-serif;cursor:pointer;text-decoration:none}
+.wheelcol{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.wheelbox{position:relative;width:min(100%,580px,80vh);aspect-ratio:1}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid #fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));z-index:2}
+svg.wheel{width:100%;height:100%;transition:transform 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 28px rgba(0,0,0,.35));cursor:grab;touch-action:none}
+svg.wheel.drag{transition:none;cursor:grabbing}
+.seg path{stroke:#0B0B0B;stroke-width:1.5;cursor:pointer}
+.seg{outline:none}.seg:hover path{filter:brightness(1.1)}.seg:focus-visible path{stroke:#fff;stroke-width:4}
+.seg text{font-family:'Comfortaa',sans-serif;pointer-events:none;font-weight:700}
+.seg.on path{stroke:#fff;stroke-width:4}
+.hubdot{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:4px solid #FFB3C9;display:grid;place-items:center;z-index:2;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.hubdot img{width:84%;height:84%;object-fit:contain;border-radius:50%}
+.spinrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;text-align:center}
+.spinbtn{background:#FFB3C9;color:#0B0B0B;font:700 15px 'Comfortaa',sans-serif;border:0;border-radius:99px;padding:12px 22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.spinbtn:hover{background:#ffd1dc}.spinbtn[disabled]{opacity:.6;cursor:wait}
+.spinbtn.alt{background:#fff}
+.mine{color:#ffe6ee;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.mine select{font:700 13px 'Comfortaa',sans-serif;border-radius:10px;padding:6px 8px;border:1px solid #FFB3C9;max-width:100%}
+.spinnote{flex-basis:100%;color:#ffe6ee;font-size:12.5px;line-height:1.5;min-height:1.5em}
+.life{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:0 clamp(14px,3vw,40px) 18px}
+.life a{display:flex;flex-direction:column;gap:2px;height:100%;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.92);text-decoration:none;border-top:5px solid var(--c);font-size:12px}
+.life a:hover{background:#fff}.life a.on{background:#fff;box-shadow:0 0 0 3px #FFB3C9,0 8px 18px rgba(0,0,0,.25)}
+.life small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a1f4a;font-weight:700}
+.life b{font-size:13px;line-height:1.25}
+footer{padding:16px clamp(14px,3vw,40px) 22px;color:#2a0a18;font-size:12.5px;line-height:1.6}
+footer p{margin-top:6px}footer b{color:#8a1f4a}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a0a18;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.wheelcol{order:-1}.life{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.four{grid-template-columns:1fr}.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){svg.wheel{transition:none}}
+</style>
+</head><body>
+<header class="top">
+ <a class="brand" href="../"><img src="../certificates/sla-logo-160.png" alt="SuccessLabs Academy"><span><b>PIE 108</b><br>Principle Is Everything</span></a>
+ <span class="motto">Womb to Tomb · one verse a day</span>
+</header>
+<main class="stage">
+ <section class="intro">
+  <h1>Womb to Tomb, <em>one stage of life</em> at a time</h1>
+  <p class="lead">The 16 PIE 108 personas, set around the wheel in the order of a life. Spin for today’s affirmation, visualization, gratitude and intention, each drawn from a verse of Śrīla Prabhupāda’s Bhagavad-gītā, Śrīmad-Bhāgavatam or Caitanya-caritāmṛta.</p>
+  <article class="today" id="today" aria-live="polite">
+   <p class="day" id="t-day"></p>
+   <h2 id="t-name"></h2>
+   <span class="tag" id="t-tag"></span>
+   <div class="verse"><p class="ref" id="t-ref"></p><p class="sa" id="t-sa"></p><p class="gist" id="t-gist"></p><a id="t-src" href="#" target="_blank" rel="noopener">Read Śrīla Prabhupāda’s translation and purport on Vedabase →</a></div>
+   <div class="four">
+    <div><b>Affirmation</b><span id="t-a"></span></div>
+    <div><b>Visualization</b><span id="t-v"></span></div>
+    <div><b>Gratitude</b><span id="t-g"></span></div>
+    <div><b>Intention</b><span id="t-i"></span></div>
+   </div>
+   <div class="days" id="days" aria-label="Days of the week"></div>
+   <div class="act"><a class="cta" id="t-go" href="#">Open my Gītā lessons →</a><button class="ghost" id="copy" type="button">Copy today’s practice</button><button class="ghost" id="setmine" type="button">Make this my stage</button></div>
+  </article>
+ </section>
+ <div class="wheelcol">
+  <div class="wheelbox"><div class="pointer"></div><div class="hubdot"><img src="../certificates/sla-logo-160.png" alt=""></div><svg class="wheel" id="wheel" viewBox="-210 -210 420 420" role="group" aria-label="Womb to Tomb wheel of the 16 PIE 108 personas"></svg></div>
+  <div class="spinrow">
+   <button class="spinbtn" id="spin" type="button">🎡 Spin the whole wheel</button>
+   <button class="spinbtn alt" id="spinmine" type="button">🎯 Spin to my stage</button>
+   <label class="mine">My stage <select id="mysel" aria-label="Choose your stage"></select></label>
+   <p class="spinnote" id="spinnote">Two ways to spin: the whole wheel visits any of the 16 stages of life, or spin to your own stage. You can also drag the wheel.</p>
+  </div>
+ </div>
+</main>
+<ul class="life" id="life" aria-label="The 16 stages, womb to tomb"></ul>
+<footer>
+ <p><b>Womb to Tomb</b> is a framing taught by HG Rambhadra Das Prabhuji, President, ISKCON Gurugram. The 16 stages are the PIE 108 personas.</p>
+ <p>Each verse is from Śrīla Prabhupāda’s books, retold in brief here; follow the link to read his own translation and purport on Vedabase. The daily practice changes with the day of the week on your device, and your chosen stage is saved only in this browser.</p>
+ <p>PIE: Preaching is the Essence (Śrīla Prabhupāda) · SuccessLabs Academy · Architecting for a Better World</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js?v=1"></script>
+<script>
+(function(){
+var P=WT_PERSONAS,V=WT_VERSES,N=P.length,A=360/N,R=200,r0=58,svg=document.getElementById('wheel'),ns='http://www.w3.org/2000/svg';
+var WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var KEY='pie108.wt.mine';
+function col(i){return 'hsl('+((345+i*19)%360)+' 78% '+(i%2?'72%':'64%')+')'}
+function pt(a,rr){a=(a-90)*Math.PI/180;return [rr*Math.cos(a),rr*Math.sin(a)]}
+function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+var moved=false;
+P.forEach(function(o,i){
+ var a0=i*A,a1=a0+A,p0=pt(a0,R),p1=pt(a1,R),q0=pt(a0,r0),q1=pt(a1,r0);
+ var g=el('g',{'class':'seg',tabindex:'0',role:'button','aria-label':(i+1)+'. '+o.n+', '+o.s});g.dataset.i=i;
+ g.appendChild(el('path',{d:'M'+q0+' L'+p0+' A'+R+' '+R+' 0 0 1 '+p1+' L'+q1+' A'+r0+' '+r0+' 0 0 0 '+q0,fill:col(i)}));
+ var mid=a0+A/2,flip=mid>180,rot=flip?mid+90:mid-90;
+ var e=el('text',{'text-anchor':'middle',transform:'translate('+pt(mid,R-16)+') rotate('+mid+')','font-size':'15'});e.textContent=o.e;g.appendChild(e);
+ var c=pt(mid,(R+r0)/2-4),t=el('text',{'text-anchor':'middle','dominant-baseline':'middle',transform:'translate('+c+') rotate('+rot+')','font-size':o.n.length>13?'9.5':'10.5',fill:'#1a0610'});
+ t.textContent=(i+1)+' · '+o.n;g.appendChild(t);
+ svg.appendChild(g);
+ g.addEventListener('click',function(){if(!moved)pick(i,true)});
+ g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(i,true)}});
+});
+var life=document.getElementById('life'),sel=document.getElementById('mysel');
+sel.appendChild(new Option('Choose…',''));
+P.forEach(function(o,i){
+ var li=document.createElement('li');li.innerHTML='<a href="?persona='+o.id+'" data-i="'+i+'" style="--c:'+col(i)+'"><small>'+(i+1)+' · '+o.s+'</small><b>'+o.e+' '+o.n+'</b></a>';life.appendChild(li);
+ sel.appendChild(new Option((i+1)+'. '+o.n+' ('+o.s+')',o.id));
+});
+life.addEventListener('click',function(ev){var a=ev.target.closest('a[data-i]');if(!a)return;ev.preventDefault();pick(+a.dataset.i,true);document.getElementById('today').scrollIntoView({behavior:'smooth',block:'start'})});
+var today=(new Date().getDay()+6)%7,cur=0,day=today,rot=0,spinning=false;
+function idx(id){for(var i=0;i<N;i++)if(P[i].id===id)return i;return -1}
+function mine(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function setMine(id){try{localStorage.setItem(KEY,id)}catch(e){}sel.value=id}
+function setRot(deg,anim){svg.classList.toggle('drag',!anim);svg.style.transform='rotate('+deg+'deg)'}
+var daysEl=document.getElementById('days');
+WD.forEach(function(w,k){var b=document.createElement('button');b.type='button';b.textContent=(k===today?'Today · ':'')+w.slice(0,3);b.dataset.k=k;b.addEventListener('click',function(){day=k;show()});daysEl.appendChild(b)});
+function vurl(k){return 'https://vedabase.io/en/library/'+k+'/'}
+function show(){
+ var o=P[cur],x=o.d[day],v=V[x[0]];
+ document.getElementById('today').style.setProperty('--c',col(cur));
+ document.getElementById('t-day').textContent=(day===today?'Today · ':'')+WD[day]+' · Stage '+(cur+1)+' of 16';
+ document.getElementById('t-name').textContent=o.e+' '+o.n;
+ document.getElementById('t-tag').textContent=o.s;
+ document.getElementById('t-ref').textContent=v[0];
+ document.getElementById('t-sa').textContent=v[1];
+ document.getElementById('t-gist').textContent=v[2];
+ document.getElementById('t-src').href=vurl(x[0]);
+ ['a','v','g','i'].forEach(function(f,j){document.getElementById('t-'+f).textContent=x[j+1]});
+ var go=document.getElementById('t-go');go.href='../'+o.page;go.textContent='Open '+o.n+' Gītā lessons →';
+ daysEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.k===day)});
+ document.getElementById('setmine').hidden=(mine()===o.id);
+}
+function pick(i,user){
+ cur=i;day=today;var target=-(i*A+A/2),diff=((target-rot)%360+540)%360-180;rot+=diff;setRot(rot,true);
+ svg.querySelectorAll('.seg').forEach(function(s){s.classList.toggle('on',+s.dataset.i===i)});
+ life.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',+a.dataset.i===i)});
+ show();
+}
+var note=document.getElementById('spinnote'),b1=document.getElementById('spin'),b2=document.getElementById('spinmine');
+function spinTo(i,msg){
+ if(spinning)return;spinning=true;b1.disabled=b2.disabled=true;
+ var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var target=-(i*A+A/2),diff=((target-rot)%360+360)%360,turns=calm?0:360*(3+Math.floor(Math.random()*3));
+ svg.style.transitionDuration=calm?'0s':'3.6s';note.textContent='Spinning…';
+ rot=rot+diff-turns;setRot(rot,true);
+ setTimeout(function(){svg.style.transitionDuration='';pick(i,true);spinning=false;b1.disabled=b2.disabled=false;note.textContent=msg(i)},calm?50:3700);
+}
+b1.addEventListener('click',function(){var i=Math.floor(Math.random()*N);spinTo(i,function(i){return 'It landed on stage '+(i+1)+', '+P[i].n+'. Today’s practice from this season of life is on the card.'})});
+b2.addEventListener('click',function(){var id=sel.value||mine(),i=idx(id);if(i<0){note.textContent='Choose your stage first, then spin to it.';sel.focus();return}setMine(id);spinTo(i,function(i){return 'Your stage: '+P[i].n+'. Here is your practice for today.'})});
+sel.addEventListener('change',function(){if(sel.value){setMine(sel.value);note.textContent='Saved. Spin to my stage whenever you like.';show()}});
+document.getElementById('setmine').addEventListener('click',function(){setMine(P[cur].id);show();toast('Saved as your stage')});
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1600)}
+document.getElementById('copy').addEventListener('click',function(){
+ var o=P[cur],x=o.d[day],v=V[x[0]];
+ var s='Womb to Tomb · '+o.n+' · '+WD[day]+'\n'+v[0]+' ('+v[1]+'): '+v[2]+'\nAffirmation: '+x[1]+'\nVisualization: '+x[2]+'\nGratitude: '+x[3]+'\nIntention: '+x[4]+'\n'+vurl(x[0]);
+ (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast('Practice copied')},function(){toast('Copy failed: please select the text instead')});
+});
+// drag to spin by hand
+var drag=null;
+function ang(e){var b=svg.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height/2);return Math.atan2(y,x)*180/Math.PI}
+svg.addEventListener('pointerdown',function(e){if(spinning)return;drag={a:ang(e),r:rot};moved=false});
+window.addEventListener('pointermove',function(e){if(!drag)return;var d=ang(e)-drag.a;if(Math.abs(d)>3)moved=true;if(moved){rot=drag.r+d;setRot(rot,false)}});
+window.addEventListener('pointerup',function(){if(!drag)return;drag=null;if(moved){var k=Math.round((-rot-A/2)/A);k=((k%N)+N)%N;pick(k,true);setTimeout(function(){moved=false},0)}});
+// start: ?persona= or saved stage, else stage 1
+var q=new URLSearchParams(location.search).get('persona')||'',start=idx(q);
+if(start>=0)setMine(q);else{start=idx(mine());if(start>=0)sel.value=mine();}
+if(start<0){start=0;note.textContent='Choose your stage, or spin the whole wheel to visit any season of life.'}
+rot=0;setRot(0,false);
+requestAnimationFrame(function(){requestAnimationFrame(function(){rot=-(start*A+A/2)-720;setRot(rot,true);pick(start,false)})});
+})();
+</script>
+<!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->
+</body></html>
