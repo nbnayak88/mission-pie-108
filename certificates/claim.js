@@ -12,7 +12,9 @@
   if(window.PIE_CERT)return;
   const K=window.PIE_CERT_CORE;if(!K)return;
   const IPLOOKUP="https://api64.ipify.org?format=json";
-  const STORE="pie108.certs.v2",NAME="pie108.certs.name";
+  const STORE="pie108.certs.v2",NAME="pie108.certs.name",LOOK="pie108.certs.design";
+  const look=()=>{const d=rd(LOOK,{}).d;return (K.DESIGNS||[]).some(x=>x[0]===d)?d:K.DESIGNS?K.DESIGNS[0][0]:""};
+  const SW={royal:"linear-gradient(135deg,#0f2f6b 45%,#e0b13c 45% 55%,#fff 55%)",peacock:"linear-gradient(135deg,#0b6d70 45%,#e0b13c 45% 55%,#fffefa 55%)",lotus:"linear-gradient(135deg,#be185d 45%,#e0b13c 45% 55%,#fff5fa 55%)",simple:"linear-gradient(135deg,#f9a8d4 12%,#fff 12%)"};
   const ROOTS=[["data-gita-key",()=>"nep-a"],["data-cl-key",()=>"nep-b"],["data-ys-key",()=>"nep-c"],["data-ta-key",()=>"nep-d"],["data-wl-key",el=>el.getAttribute("data-wl-persona")]];
   const LOADING=".glload,.cl-load,.ys-load,.ta-load,.wl-load";
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -26,7 +28,7 @@
   function offers(persona,key){
     const p=key.split("/"),ch=+p[1],cel=C();if(!cel||!cel.chapterComplete)return [];
     const claimed=rd(STORE,{}),out=[];
-    const add=(l,s,earned,need)=>out.push({l,s,earned,need,code:claimed[slot(persona,l,s)]||""});
+    const add=(l,s,earned,need)=>out.push({l,s,earned,need,award:(K.AWARDS&&K.AWARDS[l])||(K.PATHS&&K.PATHS[s])||"",code:claimed[slot(persona,l,s)]||""});
     add("n",ch+"."+p[2],!!cel.isDone(persona,key),"Finish this verse lesson.");
     add("m",String(ch),cel.chapterComplete(persona,ch),cel.chapterCount(persona,ch)+" of "+cel.CH[ch-1]+" verse lessons in Chapter "+ch+" done.");
     const sec=sectionOf(ch),S=K.SECTIONS[sec];let secDone=true;for(let c=S.from;c<=S.to;c++)if(!cel.chapterComplete(persona,c))secDone=false;
@@ -46,6 +48,7 @@
       ".pie-claim input[type=text],.pie-claim textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #f9a8d4;border-radius:10px;font:inherit;background:#fff}"+
       ".pie-claim .tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;background:#fff;border:1px solid #fbcfe8;border-radius:12px;padding:10px 12px;margin:8px 0}"+
       ".pie-claim .tick input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.pie-claim .honour{font-style:italic}"+
+      ".pie-claim .looks{border:0;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pie-claim .looks legend{font-weight:700;font-size:14px;margin-bottom:6px}.pie-claim .looks label{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid #fbcfe8;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer}.pie-claim .looks label:has(:checked){border-color:#be185d;box-shadow:0 0 0 1px #be185d}.pie-claim .looks i{width:34px;height:24px;border-radius:4px;border:1px solid #e5c6d4;flex:0 0 auto}"+
       ".pie-claim .rows{display:grid;gap:10px;margin:12px 0}.pie-claim .row{background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:12px 14px}"+
       ".pie-claim .row.on{border-color:#f472b6}.pie-claim .row.off{opacity:.62}.pie-claim .rt{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}"+
       ".pie-claim .rt b{color:#831843}.pie-claim .rt small{color:#6b2145}.pie-claim .tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fde68a;color:#78350f}"+
@@ -66,7 +69,7 @@
     if(!any){if(box)box.remove();return}
     const sig=list.map(o=>o.l+o.earned+!!o.code).join();
     if(box&&box.dataset.sig===sig)return;
-    styles();if(!box){box=document.createElement("section");box.className="pie-claim";box.setAttribute("aria-label","Certificates of Completion");root.appendChild(box)}
+    styles();if(!box){box=document.createElement("section");box.className="pie-claim";box.setAttribute("aria-label","Certificates of Applied Study");root.appendChild(box)}
     box.dataset.sig=sig;
     const isChild=K.CHILD.includes(persona),open=list.filter(o=>o.earned&&!o.code),uid="pc"+Math.random().toString(36).slice(2,7);
     const row=o=>{const L=K.LEVELS[o.l],dec=o.code?K.decode(o.code):null,f=dec?K.facts(dec):null;
@@ -74,22 +77,24 @@
       if(o.earned&&!o.code&&o.l==="d")extra='<label class="f" for="'+uid+'cap">Capstone case: one real situation, the verses that guide it, what you did and what changed (40 words or more)</label><textarea id="'+uid+'cap" rows="4" maxlength="1500" data-cap></textarea>';
       if(o.earned&&!o.code&&o.l==="f")extra='<label class="tick"><input type="checkbox" data-chro> <span>I kept a 40-day CHRO practice log: Chanting, Hearing, Reading and OmniServices.</span></label>'+
         '<label class="tick"><input type="checkbox" data-taught> <span>I taught one Nano verse study to someone else.</span></label>';
-      return '<div class="row '+(o.earned||o.code?"on":"off")+'"><div class="rt"><div><b>'+esc(L.name)+'</b><br><small>'+esc(scopeText(o))+'</small></div>'+
+      return '<div class="row '+(o.earned||o.code?"on":"off")+'"><div class="rt"><div><b>'+esc(o.award||L.name)+'</b><br><small>'+esc(L.name+" · "+scopeText(o))+'</small></div>'+
         (f?'<span class="tag">Created</span>':o.earned?'<span class="tag">Earned</span>':'')+'</div>'+
-        (f?'<a class="btn g" href="'+esc(K.links(dec).view)+'" target="_blank" rel="noopener">Open certificate '+esc(f.id)+'</a>':
+        (f?'<a class="btn g" data-cert="'+esc(o.code)+'" href="'+esc(K.links(dec,look()).view)+'" target="_blank" rel="noopener">Open certificate '+esc(f.id)+'</a>':
          o.earned?extra+'<button type="button" data-claim="'+o.l+'">Create this certificate</button>':'<small>'+esc(o.need)+'</small>')+'</div>'};
     const saved=rd(NAME,{});
-    box.innerHTML='<div class="k">Applied Bhagavad-gītā · Certificates of Completion</div><h3>🎓 Your certificates</h3>'+
+    box.innerHTML='<div class="k">Applied Bhagavad-gītā · Certificates of Applied Study</div><h3>🎓 Your certificates</h3>'+
       '<p>As '+esc(K.NAMES[K.PERSONAS.indexOf(persona)]||persona)+', you can create the certificates you have earned here. Complimentary for SuccessLabs members.</p>'+
       (open.length?(isChild?
         '<label class="f" for="'+uid+'n">Parent’s name (the certificate is issued in the parent’s name)</label><input type="text" id="'+uid+'n" maxlength="60" autocomplete="name" value="'+esc(saved.name||"")+'">'+
         '<label class="f" for="'+uid+'c">Child’s first name (optional)</label><input type="text" id="'+uid+'c" maxlength="40" value="'+esc(saved.child||"")+'">':
         '<label class="f" for="'+uid+'n">Name for the certificate</label><input type="text" id="'+uid+'n" maxlength="60" autocomplete="name" value="'+esc(saved.name||"")+'">')+
         '<label class="tick"><input type="checkbox" data-h> <span><b>Code of Honour.</b> <span class="honour">'+esc(K.HONOUR)+'</span></span></label>'+
-        '<label class="tick"><input type="checkbox" data-ok> <span><b>Consent'+(isChild?" (parent)":"")+'.</b> I agree that the certificate shows my name and a partly hidden IP address of this device, read once by a free service (ipify). The certificate is kept only in its own link and in this browser.</span></label>':"")+
+        '<label class="tick"><input type="checkbox" data-ok> <span><b>Consent'+(isChild?" (parent)":"")+'.</b> I agree that the certificate shows my name and a partly hidden IP address of this device, read once by a free service (ipify). The certificate is kept only in its own link and in this browser.</span></label>'+
+        (K.DESIGNS?'<fieldset class="looks"><legend>Choose your design (you can change it later)</legend>'+K.DESIGNS.map(x=>'<label><input type="radio" name="'+uid+'d" value="'+x[0]+'"'+(x[0]===look()?" checked":"")+'><i style="background:'+SW[x[0]]+'"></i><span>'+esc(x[1])+'</span></label>').join("")+'</fieldset>':""):"")+
       '<div class="rows">'+list.map(row).join("")+'</div><p class="msg" role="status" aria-live="polite"></p>'+
       '<small class="n">'+(isChild?"A parent completes this with the child. ":"")+'A certificate of completion records study and practice; it is not a spiritual qualification.</small>';
     const q=s=>box.querySelector(s),msg=q(".msg");
+    box.querySelectorAll(".looks input").forEach(r=>r.addEventListener("change",()=>{wr(LOOK,{d:r.value});box.querySelectorAll("a[data-cert]").forEach(a=>a.href=K.links(K.decode(a.dataset.cert),r.value).view)}));
     box.querySelectorAll("[data-claim]").forEach(btn=>btn.addEventListener("click",async()=>{
       const l=btn.getAttribute("data-claim"),o=list.find(x=>x.l===l),rowEl=btn.closest(".row");
       const name=K.clean(q("#"+uid+"n").value),child=isChild?K.clean((q("#"+uid+"c")||{}).value):"";
@@ -104,7 +109,7 @@
       const c=K.make({level:l,scope:o.s,persona,name,child,ip});
       const all=rd(STORE,{});all[slot(persona,l,o.s)]=K.encode(c);wr(STORE,all);wr(NAME,{name,child});
       const f=K.facts(c);
-      try{if(window.PIE_CELEBRATE)PIE_CELEBRATE.fire("certificate",{el:rowEl,text:f.level+" certificate created! 🎓"})}catch{}
+      try{if(window.PIE_CELEBRATE)PIE_CELEBRATE.fire("certificate",{el:rowEl,text:(f.award||f.level)+" certificate created! 🎓"})}catch{}
       card(root,persona,key);
       const m=box.querySelector(".msg");if(m)m.textContent="Certificate "+f.id+" is ready. Open it to download, print or share.";
     }));

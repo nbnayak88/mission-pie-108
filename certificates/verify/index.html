@@ -26,7 +26,7 @@ footer{text-align:center;margin-top:28px;font-size:12px;color:#6b2145}
 <small>PIE 108 certificates are made in the learner’s browser on the Code of Honour. Everything a certificate says is inside its own link, so nothing is kept on a server. This check shows whether the details in the link are the ones it was made with. It can’t prove the study was done; that rests on the learner’s honour. The IP address is partly hidden. A certificate of completion records study and practice; it is not a spiritual qualification.</small>
 <footer>PIE: Preaching is the Essence (Srila Prabhupada) · Principle Is Everything · SuccessLabs Academy</footer>
 </div>
-<script src="../cert-core.js?v=1"></script>
+<script src="../cert-core.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -35,15 +35,16 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const ist=d=>{try{return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"long",year:"numeric"})}catch{return ""}};
 const out=document.getElementById("out"),inp=document.getElementById("id");
 function codeFrom(t){t=String(t||"").trim();const m=t.match(/[?&]c=([A-Za-z0-9_-]+)/);return m?m[1]:/^[A-Za-z0-9_-]{20,}$/.test(t)?t:""}
+const designFrom=t=>{const m=String(t||"").match(/[?&]d=([a-z]+)/);return m?"&d="+m[1]:""};
 function check(t){
   const code=codeFrom(t),c=code?K.decode(code):null;
   if(!c){out.innerHTML='<div class="card bad"><span class="badge">Not a certificate link</span><p>Paste the whole link that opens the certificate. It contains <b>?c=</b> followed by a long code.</p></div>';return}
   const f=K.facts(c),ok=c.intact;
   out.innerHTML='<div class="card '+(ok?"ok":"bad")+'"><span class="badge">'+(ok?"✓ Details intact":"Changed after it was made")+'</span>'+
     (ok?'':'<p>The details in this link don’t match the check code it was made with, so part of it was edited.</p>')+
-    '<dl><dt>Issued to</dt><dd>'+esc(c.name)+(f.isChild&&c.child?" with "+esc(c.child):"")+'</dd><dt>Certificate</dt><dd>'+esc(f.level)+'</dd><dt>Work done</dt><dd>'+esc(f.scopeLabel)+' as '+esc(f.pname)+'</dd>'+
+    '<dl><dt>Issued to</dt><dd>'+esc(c.name)+(f.isChild&&c.child?" with "+esc(c.child):"")+'</dd><dt>Certificate</dt><dd>'+esc(f.award)+' ('+esc(f.level)+')</dd><dt>Work done</dt><dd>'+esc(f.scopeLabel)+' as '+esc(f.pname)+'</dd>'+
     '<dt>Certificate ID</dt><dd>'+esc(f.id)+'</dd><dt>Issued</dt><dd>'+esc(ist(f.issued))+'</dd><dt>Issued from</dt><dd>'+esc(f.ip)+'</dd><dt>Code of Honour</dt><dd>Taken when the certificate was made</dd></dl>'+
-    (ok?'<p><a href="../view/?c='+encodeURIComponent(code)+'">Open the certificate</a></p>':'')+'</div>';
+    (ok?'<p><a href="../view/?c='+encodeURIComponent(code)+designFrom(t)+'">Open the certificate</a></p>':'')+'</div>';
 }
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();check(inp.value)});
 const q=new URLSearchParams(location.search).get("c");if(q){inp.value=location.href;check(location.href)}

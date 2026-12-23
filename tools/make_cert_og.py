@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Make the social preview images (1200x630) and share pages for PIE 108 certificates.
-Usage: python3 tools/make_cert_og.py <comfortaa-latin-400> <comfortaa-latin-700> <comfortaa-latin-ext-400> <comfortaa-latin-ext-700>
+Usage: python3 tools/make_cert_og.py
 Writes certificates/og/<slug>.png and certificates/s/<slug>.html for
 n-chNN and m-chNN (Nano and Micro, per chapter), d-s1..d-s3 (Module, per section) and f (Full Stack).
 Social sites read the page's tags without running scripts, so each page carries a fixed preview for its badge,
-then sends the visitor on to the learner's own certificate (?c=…). Needs Pillow."""
-import sys
+then sends the visitor on to the learner's own certificate (?c=…). Needs Playwright and Pillow."""
+import io
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "certificates" / "og"
-LOGO = ROOT / "certificates" / "sla-logo-160.png"
 SITE = "https://nbnayak88.github.io/mission-pie-108/"
 SECTIONS = {1: (1, 6, "action (karma)"), 2: (7, 12, "devotion (bhakti)"), 3: (13, 18, "knowledge (jñāna)")}
 CHAPTERS = ["Observing the Armies on the Battlefield of Kurukṣetra", "Contents of the Gītā Summarized", "Karma-yoga",
@@ -20,96 +19,38 @@ CHAPTERS = ["Observing the Armies on the Battlefield of Kurukṣetra", "Contents
             "Devotional Service", "Nature, the Enjoyer and Consciousness", "The Three Modes of Material Nature",
             "The Yoga of the Supreme Person", "The Divine and Demoniac Natures", "The Divisions of Faith", "Conclusion — The Perfection of Renunciation"]
 
-_CMAPS = {}
-def _cmap(path):
-    if path not in _CMAPS:
-        from fontTools.ttLib import TTFont
-        _CMAPS[path] = set(TTFont(path).getBestCmap())
-    return _CMAPS[path]
+JOBS = []
 
-def fonts(size, bold):
-    pa, pb = sys.argv[2 if bold else 1], sys.argv[4 if bold else 3]
-    a, b = ImageFont.truetype(pa, size), ImageFont.truetype(pb, size)
-    a.cmap, b.cmap = _cmap(pa), _cmap(pb)
-    return a, b
+def make(slug, award, line1, sub, badge, scope):
+    JOBS.append((slug, dict(award=award, line=line1, sub=sub, badge=badge, scope=scope)))
+    page(slug, award, line1, sub)
 
-def runs(text, f):
-    """Split text into runs by the font that has the glyph. Comfortaa has no ṛ, ṣ, ṇ, ṭ, ḍ, ḥ, ṁ:
-    those are drawn as the base letter with a dot below (marked by a third item True)."""
-    import unicodedata
-    out = []
-    for ch in text:
-        dot = False
-        if ord(ch) in f[0].cmap: use = f[0]
-        elif ord(ch) in f[1].cmap: use = f[1]
-        else:
-            nfd = unicodedata.normalize("NFD", ch)
-            if len(nfd) == 2 and nfd[1] in "\u0323\u0307" and ord(nfd[0]) in f[0].cmap:
-                ch, use, dot = nfd[0], f[0], nfd[1]
-            else: use = f[1]
-        if not dot and out and out[-1][1] is use and not out[-1][2]: out[-1][0] += ch
-        else: out.append([ch, use, dot])
-    return out
-
-def width(text, f):
-    return sum(fn.getlength(t) for t, fn, _ in runs(text, f))
-
-def draw(d, xy, text, f, fill, anchor_center=False):
-    x, y = xy
-    if anchor_center: x -= width(text, f) / 2
-    for t, fn, dot in runs(text, f):
-        d.text((x, y), t, font=fn, fill=fill); w = fn.getlength(t)
-        if dot:
-            l, top, r, bot = fn.getbbox(t)
-            rad = max(2, fn.size * 0.055); cx = x + (l + r) / 2
-            cy = y + bot + rad * 2.2 if dot == "\u0323" else y + top - rad * 2.2
-            d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=fill)
-        x += w
-
-def wrap(text, f, maxw):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        t = (cur + " " + w).strip()
-        if width(t, f) <= maxw: cur = t
-        else: lines.append(cur); cur = w
-    if cur: lines.append(cur)
-    return lines
-
-def make(slug, kicker, name, line1, sub, seal, seal2):
-    W, H = 1200, 630
-    im = Image.new("RGB", (W, H), "#fff1f7"); d = ImageDraw.Draw(im)
-    for y in range(H):  # soft rose to cream gradient
-        t = y / H
-        c = tuple(int(a + (b - a) * t) for a, b in zip((255, 241, 247), (255, 247, 237)))
-        d.line([(0, y), (W, y)], fill=c)
-    d.rounded_rectangle([28, 28, W - 28, H - 28], radius=34, outline="#f9a8d4", width=4)
-    d.rounded_rectangle([44, 44, W - 44, H - 44], radius=26, outline="#fbcfe8", width=2)
-    logo = Image.open(LOGO).convert("RGBA").resize((132, 132))
-    im.paste(logo, (86, 82), logo)
-    draw(d, (250, 98), kicker, fonts(26, True), "#be185d")
-    draw(d, (250, 140), name, fonts(62 if len(name) < 20 else 50, True), "#831843")
-    y = 232
-    for line in wrap(line1, fonts(32, True), 600)[:2]:
-        draw(d, (250, y), line, fonts(32, True), "#3b0a24"); y += 44
-    y += 8
-    for line in wrap(sub, fonts(26, False), 600)[:2]:
-        draw(d, (250, y), line, fonts(26, False), "#6b2145"); y += 38
-    draw(d, (250, 470), "PIE 108 · Principle Is Everything", fonts(26, True), "#9d174d")
-    draw(d, (250, 510), "SuccessLabs Academy · Discover · Understand · Apply", fonts(22, False), "#6b2145")
-    cx, cy, r = 1010, 300, 118  # gold seal
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#f59e0b")
-    d.ellipse([cx - r + 12, cy - r + 12, cx + r - 12, cy + r - 12], outline="#fff7ed", width=4)
-    draw(d, (cx, cy - 34), seal, fonts({4: 44, 5: 40, 6: 34}.get(len(seal), 30), True), "#ffffff", True)
-    draw(d, (cx, cy + 22), seal2, fonts(30, True), "#fff7ed", True)
+def draw():
+    """Draw every preview with certificates/cert-design.js, the same engine as the certificates."""
+    import functools, http.server, threading
+    from playwright.sync_api import sync_playwright
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     OUT.mkdir(parents=True, exist_ok=True)
-    p = OUT / (slug + ".png"); im.save(p, optimize=True)
-    page(slug, name, line1, sub)
-    return p
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
+        pg.route("**/success-ai.js", lambda r: r.abort())
+        pg.goto("http://127.0.0.1:%d/certificates/view/" % srv.server_port)
+        pg.evaluate("PIE_CERT_DESIGN.ready()")
+        for slug, o in JOBS:
+            pg.evaluate("async o=>{document.body.style='margin:0;padding:0';document.body.innerHTML=PIE_CERT_DESIGN.og(o);await document.querySelector('svg image').decode?.()}", o)
+            pg.wait_for_timeout(60)
+            raw = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            raw.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(OUT / (slug + ".png"), optimize=True)  # small enough for WhatsApp
+        b.close()
+    srv.shutdown()
 
 def page(slug, name, line1, sub):
     import html
     e = lambda x: html.escape(str(x), quote=True)
-    title = "Certificate of Completion · %s · %s" % (name, line1)
+    title = "Certificate of Applied Study · %s · %s" % (name, line1)
     desc = "A PIE 108 Applied Bhagavad-gītā certificate from SuccessLabs Academy: %s. Open it to see the learner's certificate and check it." % sub
     img = SITE + "certificates/og/" + slug + ".png"
     sdir = ROOT / "certificates" / "s"; sdir.mkdir(parents=True, exist_ok=True)
@@ -141,11 +82,11 @@ def page(slug, name, line1, sub):
 """, encoding="utf-8")
 
 if __name__ == "__main__":
-    K = "CERTIFICATE OF COMPLETION"
     for ch in range(1, 19):
-        make("n-ch%02d" % ch, K, "Nano · One Verse", "Applied Bhagavad-gītā · Chapter %d" % ch, CHAPTERS[ch - 1], "NANO", "BG %02d" % ch)
-        make("m-ch%02d" % ch, K, "Micro · One Chapter", "Applied Bhagavad-gītā · Chapter %d" % ch, CHAPTERS[ch - 1], "MICRO", "BG %02d" % ch)
+        make("n-ch%02d" % ch, "Verse in Practice", "Applied Bhagavad-gītā · Chapter %d" % ch, CHAPTERS[ch - 1], "NANO", "BG %02d" % ch)
+        make("m-ch%02d" % ch, "Chapter in Practice", "Applied Bhagavad-gītā · Chapter %d" % ch, CHAPTERS[ch - 1], "MICRO", "BG %02d" % ch)
     for n, (a, b, theme) in SECTIONS.items():
-        make("d-s%d" % n, K, "Module · One Section", "Applied Bhagavad-gītā · Chapters %d–%d" % (a, b), "The section on " + theme, "MODULE", "CH %d–%d" % (a, b))
-    make("f", K, "Full Stack · Whole Gītā", "Applied Bhagavad-gītā · All 18 chapters", "Three modules, a 40-day CHRO log and teaching one verse", "FULL", "STACK")
-    print("done")
+        make("d-s%d" % n, ["", "Action", "Devotion", "Knowledge"][n] + " in Practice", "Applied Bhagavad-gītā · Chapters %d–%d" % (a, b), "The section on " + theme, "MODULE", "CH %d–%d" % (a, b))
+    make("f", "Gītā in Practice", "Applied Bhagavad-gītā · All 18 chapters", "Three modules, a 40-day CHRO log and teaching one verse", "FULL STACK", "All 18 Chapters")
+    draw()
+    print("done", len(JOBS))

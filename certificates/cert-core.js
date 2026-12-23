@@ -18,6 +18,11 @@
   const LEVELS={n:{code:"N",name:"Nano · One Verse",badge:"NANO"},m:{code:"M",name:"Micro · One Chapter",badge:"MICRO"},
                 d:{code:"D",name:"Module · One Section",badge:"MODULE"},f:{code:"F",name:"Full Stack · Whole Gītā",badge:"FULL STACK"}};
 
+  /* the certificate's title, and the looks a learner can choose (the first is the default) */
+  const TITLE="Certificate of Applied Study";
+  const DESIGNS=[["royal","Royal Ribbon","Navy and gold"],["peacock","Peacock Jewel","Teal and gold"],["lotus","Rose Lotus","PIE 108 rose"],["simple","Simple","Light, saves ink"]];
+  const AWARDS={n:"Verse in Practice",m:"Chapter in Practice",f:"Gītā in Practice"},PATHS={"1":"Action in Practice","2":"Devotion in Practice","3":"Knowledge in Practice"};
+
   /* FNV-1a, twice, as 8 hex: a check against accidental edits, not a security seal */
   function check(s){let a=0x811c9dc5,b=0x01000193^0x5bd1e995;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0}
     return (a>>>0).toString(16).padStart(8,"0").slice(0,4)+(b>>>0).toString(16).padStart(8,"0").slice(0,4)}
@@ -59,10 +64,12 @@
       what="completed every verse lesson of <b>Bhagavad-gītā Chapters "+S.from+"–"+S.to+"</b>, the section on "+S.theme+", and wrote a capstone case, as <b>"+pname+"</b> in PIE 108."}
     else {scopeLabel="the whole Bhagavad-gītā";slug="f";
       what="completed all eighteen chapters and three modules of Applied Bhagavad-gītā as <b>"+pname+"</b> in PIE 108, kept a 40-day CHRO practice log (Chanting, Hearing, Reading, OmniServices) and taught a verse study to someone else."}
+    const award=c.l==="d"?PATHS[c.s]||"Section in Practice":AWARDS[c.l],S=SECTIONS[c.s];
+    const scopeShort=c.l==="n"?"BG "+c.s:c.l==="m"?"BG Chapter "+c.s:c.l==="d"&&S?"BG Chapters "+S.from+"–"+S.to:"All 18 Chapters";
     const id="PIE108-BG-"+L.code+"-"+year+"-"+c.r;
-    return {id,level:L.name,badge:L.badge,persona,pname,what,scopeLabel,slug,issued:d,ip:showIp(c.ip),child:c.child,isChild:CHILD.includes(persona)};
+    return {id,award,scopeShort,level:L.name,badge:L.badge,persona,pname,what,scopeLabel,slug,issued:d,ip:showIp(c.ip),child:c.child,isChild:CHILD.includes(persona)};
   }
-  const links=c=>{const q="?c="+encode(c),f=facts(c);return {view:SITE+"certificates/view/"+q,verify:SITE+"certificates/verify/"+q,share:SITE+"certificates/s/"+f.slug+".html"+q}};
+  const links=(c,d)=>{const q="?c="+encode(c)+(DESIGNS.some(x=>x[0]===d)?"&d="+d:""),f=facts(c);return {view:SITE+"certificates/view/"+q,verify:SITE+"certificates/verify/"+q,share:SITE+"certificates/s/"+f.slug+".html"+q}};
 
-  window.PIE_CERT_CORE={SITE,HONOUR,PERSONAS,NAMES,CHILD,CHAPTERS,SECTIONS,LEVELS,maskIp,showIp,make,encode,decode,facts,links,clean};
+  window.PIE_CERT_CORE={SITE,TITLE,DESIGNS,AWARDS,PATHS,HONOUR,PERSONAS,NAMES,CHILD,CHAPTERS,SECTIONS,LEVELS,maskIp,showIp,make,encode,decode,facts,links,clean};
 })();
